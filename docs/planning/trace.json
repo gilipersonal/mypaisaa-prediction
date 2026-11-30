@@ -2329,7 +2329,7 @@
    "key": "MP-206",
    "summary": "Write a handover note for where MP stands on 24 November 2026",
    "type": "Task",
-   "status": "In Review",
+   "status": "Done",
    "parent": "MP-4",
    "code": [
     "docs/handover/claude-2026-11-24/README.md",
@@ -2347,6 +2347,81 @@
    "type": "Bug",
    "status": "To Do",
    "parent": "MP-4",
+   "code": []
+  },
+  {
+   "key": "MP-208",
+   "summary": "Analysis-only indicators at no extra cost, grouped on Indicators screens",
+   "type": "Epic",
+   "status": "To Do",
+   "code": []
+  },
+  {
+   "key": "MP-209",
+   "summary": "Write the proposed specification for the no-cost analysis indicators",
+   "type": "Task",
+   "status": "In Progress",
+   "parent": "MP-208",
+   "code": [
+    "docs/planning/analysis-indicators-2026-11-30.md",
+    "docs/planning/ma-reconciliation-2026-11-02/decision-log.md",
+    "docs/planning/trace.json"
+   ]
+  },
+  {
+   "key": "MP-210",
+   "summary": "Show pairs and relative value: how far a named pair's spread has moved and how it behaved before",
+   "type": "Story",
+   "status": "To Do",
+   "parent": "MP-208",
+   "code": []
+  },
+  {
+   "key": "MP-211",
+   "summary": "Score mean-reversion readings from RSI and Bollinger against what followed them",
+   "type": "Story",
+   "status": "To Do",
+   "parent": "MP-208",
+   "code": []
+  },
+  {
+   "key": "MP-212",
+   "summary": "Compare my holdings with equal-weight, risk-parity and minimum-variance what-ifs",
+   "type": "Story",
+   "status": "To Do",
+   "parent": "MP-208",
+   "code": []
+  },
+  {
+   "key": "MP-213",
+   "summary": "Rank listings within a segment by a price-based low-volatility score",
+   "type": "Story",
+   "status": "To Do",
+   "parent": "MP-208",
+   "code": []
+  },
+  {
+   "key": "MP-214",
+   "summary": "Try a small LSTM and a pretrained time-series transformer as CPU challengers",
+   "type": "Story",
+   "status": "To Do",
+   "parent": "MP-208",
+   "code": []
+  },
+  {
+   "key": "MP-215",
+   "summary": "Show end-of-day execution helpers for an order I plan to place elsewhere",
+   "type": "Story",
+   "status": "To Do",
+   "parent": "MP-208",
+   "code": []
+  },
+  {
+   "key": "MP-216",
+   "summary": "Design and build Indicators screens grouped by category",
+   "type": "Story",
+   "status": "To Do",
+   "parent": "MP-208",
    "code": []
   }
  ]

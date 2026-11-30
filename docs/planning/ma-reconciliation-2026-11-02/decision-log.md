@@ -355,4 +355,12 @@ What the second look found, 23 November 2026:
 2. **Twelve Data Pro 610 does not fit.** It is $99 a month, about £95.04 counted as the cost model counts Grow 55, so every month breaks the £100 ceiling. On Pro, NSE, BSE and the LSE are still end of day, and the pricing table still labels Pro "internal display" access, as it does Grow.
 3. **Yahoo's own table** ([exchanges and data providers](https://help.yahoo.com/kb/finance-for-web/sln2310.html)) lists NSE (.NS) as real-time, BSE (.BO) as 15 minutes and the LSE (.L) as 20 minutes, all from ICE Data Services, for its own site. What its unofficial feed returns to a server is not proven; the 30-minute checks need neither.
 
+## 30 November 2026: analysis-only indicators at no extra cost (MP-208, MP-209)
+
+The owner, comparing a general list of trading techniques with MP's plans: "I just need this to provide me analysis and there should screens to show me the details categorized as indicators, based on which I will manually place trades on separate system." Asked "Shall I open an epic and draft this as a proposed spec?", with the choices everything (the paid items as open questions) or only the no-cost ones, the owner answered "Only the no-cost ones".
+
+What it settles: an epic (MP-208) for analysis-only indicators that need no new data source or paid service, shown on screens grouped by indicator category; MP still places no orders. In scope: pairs and relative value, mean-reversion readings from RSI and Bollinger, a portfolio what-if, a price-based low-volatility factor, CPU deep-learning challengers, end-of-day execution helpers and the Indicators screens. Out: fundamentals-based factors and intraday data (paid), arbitrage, market making and reinforcement learning for execution or sizing.
+
+What it does not settle: every method, threshold, module id and the build order in the [proposed card](../analysis-indicators-2026-11-30.md) are the maker's proposals, open as IND-OD-01 to IND-OD-08. No build, training, ADR, design round or plan-pack change is authorised by this answer.
+
 Read [direction summary](direction-summary.md) and [baseline completion plan](baseline-completion-plan.md) for the consolidated choices and remaining work.
