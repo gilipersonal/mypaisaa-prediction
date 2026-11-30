@@ -208,10 +208,10 @@ def check_model(model: dict) -> dict:
     base = ("baseline", "us-east-1")
     tail = ("no_verified_credit_optional_claude_blocked", "central")
     for data, timing, expected, within70, within100 in (
-        ("Grow377_displayed", "ordinary_month", "94.48", False, True),
-        ("Grow377_displayed", "apple_fee_exception_month", "189.52", False, False),
-        ("Grow55_support_candidate", "ordinary_month", "46.48", True, True),
-        ("Grow55_support_candidate", "apple_fee_exception_month", "141.52", False, False),
+        ("Grow377_displayed", "ordinary_month", "95.81", False, True),
+        ("Grow377_displayed", "apple_fee_exception_month", "190.85", False, False),
+        ("Grow55_support_candidate", "ordinary_month", "47.81", True, True),
+        ("Grow55_support_candidate", "apple_fee_exception_month", "142.85", False, False),
     ):
         cash = results[base + (data,) + tail + (timing,)]
         require(cash["cash_gbp"] == expected and cash["within_70_operating"] is within70 and cash["within_100_ceiling"] is within100,
@@ -245,8 +245,8 @@ def check_model(model: dict) -> dict:
         seen.add((month["fx_scenario"], month["claude"], month["timing"], month["scan"]))
     require(len(seen) == len(expected_months["months"]) == 16, "Expected-month coverage changed")
     by_key = {(m["fx_scenario"], m["claude"], m["timing"], m["scan"]): m["cash_gbp"] for m in expected_months["months"]}
-    for claude, scan_label, value in (("claude_off", "without_scan", "46.48"), ("claude_off", "with_scan_allowance_cap", "51.48"),
-                                      ("claude_option_a", "without_scan", "54.73"), ("claude_option_a", "with_scan_allowance_cap", "59.73")):
+    for claude, scan_label, value in (("claude_off", "without_scan", "47.81"), ("claude_off", "with_scan_allowance_cap", "52.81"),
+                                      ("claude_option_a", "without_scan", "56.05"), ("claude_option_a", "with_scan_allowance_cap", "61.05")):
         require(by_key[("central", claude, "ordinary_month", scan_label)] == value, "Expected month known answer mismatch")
     # COST-Q1: option A plus the scan at its cap (GBP13.24 at central) fits the GBP15 Claude allocation.
     claude_with_scan = gross_a * factor(fx_inputs["central"]) + SCAN_CAP_GBP
@@ -354,7 +354,7 @@ def self_test(model: dict, reservation: dict) -> int:
             changed["claude_option_a"]["gross_usd"] = "6.0875"
         elif mutation in ("exception_admits_on_full_month", "exception_admission_flags_full_month",
                           "ordinary_admits_on_remainder"):
-            # A Grow 55 Claude-blocked central row, where the full month (GBP141.52) and remainder (GBP46.48) differ.
+            # A Grow 55 Claude-blocked central row, where the full month (GBP142.85) and remainder (GBP47.81) differ.
             grow55 = next(v for v in result["all_in_run_rate_variants"] if v["data_option"] == "Grow55_support_candidate" and v["credit_scenario"] == "no_verified_credit_optional_claude_blocked" and v["fx_scenario"] == "central")
             g_ordinary = next(c for c in grow55["cash_timing_variants"] if c["timing"] == "ordinary_month")
             g_annual = next(c for c in grow55["cash_timing_variants"] if c["timing"] == "apple_fee_exception_month")
