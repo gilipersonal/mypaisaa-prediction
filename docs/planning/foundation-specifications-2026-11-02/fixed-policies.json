@@ -51,8 +51,8 @@
       "aws_build_minutes": "Kept (owner, 3 Nov 2026, COST-Q2, \"Keep it\"): the $1.50 a month stays in the model as a small margin in case some builds run in AWS CodeBuild",
       "apple_month_optional_jobs_admission": "Owner, 3 Nov 2026 (COST-Q4, \"Judge the month without the fee\"): if the Developer Program is ever bought, optional work in its due month (backfills, challenger models, Claude jobs) runs while the remainder, the month without the fee, stays under 60, 75 and 85 GBP; the fee is the one allowed exception. The fee is still counted as cash in its due month and the full-month total and flags stay recorded (fixed finding R1-C1); every other month admits optional work on the full month",
       "expected_month_gbp": {
-        "claude_blocked": "46.48",
-        "claude_option_a": "54.73",
+        "claude_blocked": "47.81",
+        "claude_option_a": "56.05",
         "plus_top5_scan_up_to": "5.00"
       },
       "expected_month_source": "docs/planning/source-rights-2026-11-02/cost_months.py owner selection (Grow 55, Virginia, Basic dev, domain option none, no Apple fee), every month 1 to 12; its com16 and uk9 domain options are kept for the record only; the cost area owns the model",
@@ -60,7 +60,13 @@
         "docs/planning/ma-reconciliation-2026-11-02/decision-log.md#owner-answers-after-the-mp-10-source-rights-research-2-november-2026",
         "docs/planning/ma-reconciliation-2026-11-02/decision-log.md#owner-answers-for-mp-29-3-november-2026",
         "docs/planning/ma-reconciliation-2026-11-02/decision-log.md#owner-answers-in-the-3-november-2026-decision-round-mp-39"
-      ]
+      ],
+      "expected_month_gbp_before_2026_11_30": {
+        "claude_blocked": "46.48",
+        "claude_option_a": "54.73",
+        "plus_top5_scan_up_to": "5.00"
+      },
+      "expected_month_note_2026_11_30": "AWS training raised to 24 instance-hours a month (owner, 30 Nov 2026, MP-209); cost_months.py rerun."
     },
     "owner_answers_2026_11_05": {
       "source": "docs/planning/owner-question-pack-2026-11-05/answers.json",

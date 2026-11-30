@@ -32,7 +32,7 @@
     "final_test": "quarantine all outcomes/access; one frozen candidate submission; any tuning afterwards marks test spent; new final test requires untouched or newly mature data"
   },
   "search_caps": {
-    "campaigns_per_month": 2,
+    "campaigns_per_month": 4,
     "scope_per_campaign": "one declared task x horizon x market-kind group; all scopes retained but no all-horizon monthly implication",
     "initial_distinct_configurations": 6,
     "illustrative_fit_schedule": {
@@ -63,9 +63,10 @@
     ],
     "max_learned_configurations_catalogue": 24,
     "max_learned_fits_per_campaign_including_all_stages": 96,
-    "max_learned_fits_per_month_across_dev_prod": 192,
+    "max_learned_fits_per_month_across_dev_prod": 384,
     "configuration_bound_meaning": "At most24declared learned configuration alternatives, sixinitially. R1linear/logisticbaselines count. Actually evaluated candidates/folds/heads must fit96cap;24isnot24xallfolds permission. All configurations and inner search declared before outer results.",
-    "illustrative_fit_schedule_note": "FinalfourfitsmeanonefrozenR1learnedbaselineandonepreselectedR2challenger, eachwithrefit/calibrator; finaloutcomesdonotselectwhichfamilywins. Scalarcontinuousheadswithoutcalibrationmayusefewerfits; capneverforcesunneededcalibrators."
+    "illustrative_fit_schedule_note": "FinalfourfitsmeanonefrozenR1learnedbaselineandonepreselectedR2challenger, eachwithrefit/calibrator; finaloutcomesdonotselectwhichfamilywins. Scalarcontinuousheadswithoutcalibrationmayusefewerfits; capneverforcesunneededcalibrators.",
+    "campaigns_per_month_source": "Owner, 30 Nov 2026 (MP-209, IND-OD-07): 'Raise to four a month' for 'All campaigns (Recommended)'; replaces POLICY-008's 2 campaigns and 192 fits. Proposed, not the owner's words: a campaign's comparison accounts for every alternative tried across the month."
   },
   "resource_caps_proposed": {
     "jobs_per_campaign": 3,
@@ -74,7 +75,7 @@
     "wallclock_hours_per_job": 2,
     "input_GiB": 2,
     "portable_artifact_MiB": 100,
-    "maximum_vcpu_hours_per_month": 24,
+    "maximum_vcpu_hours_per_month": 48,
     "actual_billable_minimum": "whole compatible instance billed;4GiB is process target, not provider instance size",
     "deployment": "selective SageMaker training/eval; approved portable Lambda inference; stored daily forecasts; no endpoint",
     "orchestrator": "Python Lambda Durable Functions",
@@ -83,7 +84,8 @@
     "candidate_billable_instance": "ml.m5.large,2vCPU8GiB; data/cost lane pricing candidate, runtime/dependency proof pending",
     "actual_billable_instance_memory_GiB": 8,
     "max_billable_instance_hours_per_campaign": 6,
-    "max_billable_instance_hours_per_month_across_dev_prod": 12
+    "max_billable_instance_hours_per_month_across_dev_prod": 24,
+    "monthly_hours_source": "Owner, 30 Nov 2026 (MP-209): 'Raise AWS to 24 hours'; was 12 instance-hours (24 vCPU-hours). The owner accepted that Claude option A with the scan at its cap then passes the GBP60 warning."
   },
   "metrics": {
     "binary": {
@@ -283,6 +285,20 @@
       "label": "experimental",
       "nature": "simulation for information; no trade, order or instruction",
       "source": "docs/planning/ma-reconciliation-2026-11-02/decision-log.md: 3 Nov round item 20"
+    },
+    "indicator_experimental_predictions": {
+      "status": "owner_selected_2026-11-30",
+      "where": "Indicators screens only (MP-216)",
+      "label": "Experimental",
+      "scored": "in a separate experimental record, never the official track record",
+      "excluded_from": [
+        "top-5 ranking",
+        "alerts",
+        "briefings",
+        "official track record"
+      ],
+      "promotion": "unchanged: the 8 scored weeks in shadow and the owner's promotion still decide; showing a prediction as experimental is not promotion",
+      "source": "docs/planning/analysis-indicators-2026-11-30.md: IND-OD-01 and its scope question (owner, 30 Nov 2026, MP-209)"
     }
   },
   "withdrawal": {

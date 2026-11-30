@@ -152,9 +152,13 @@ screens; real figures arrive with PH-03's market data.
   the owner's Mac until the owner decides on AWS.
 - **Campaigns:** the owner raised the limit to four campaigns a month for all campaigns (IND-OD-07 and its scope
   question): up to 96 fits each, 384 fits a month across dev and prod. This replaces POLICY-008's two campaigns and
-  192 fits. Proposed, not the owner's words: each campaign keeps its six training instance-hours, so the monthly
-  bound becomes 24 instance-hours instead of 12. At the cost specification's ml.m5.large range of $0.115 to $0.133
-  an hour, 12 extra hours add $1.38 to $1.60 a month if they run on AWS, and nothing on the Mac.
+  192 fits. Each campaign keeps its six training instance-hours, and the owner raised the AWS bound to 24
+  instance-hours a month (owner, 30 November 2026, "Raise AWS to 24 hours"), up from 12. In Virginia that adds $1.38
+  (£1.32) a month: the AWS run rate becomes £19.97 ($20.80), leaving £2.03 of the £22 AWS share.
+- **The £60 warning:** with 24 hours, Claude option A with the top-5 scan at its cap is £61.05 a month, £1.05 past
+  the £60 warning (it was £59.73, 27p under), and the adverse-FX month with option A is £61.34. The owner accepted
+  that ("Go to 24, accept the warning"). Ordinary months are £47.81 with Claude off and £56.05 with option A, all
+  inside the £70 plan and below the £75 reduce mark.
 - **The pass bar:** the option the owner picked says the bar is tightened for the extra tries. How is proposed: the
   2% hurdle and the paired 95% block interval stay, and a campaign's comparison accounts for every alternative tried
   across the month, not only within the campaign.
@@ -186,12 +190,12 @@ IND-OD-05b.
 The epic and stories are in Jira (MP-208 to MP-216) and in `trace.json`. The [decision log](ma-reconciliation-2026-11-02/decision-log.md)
 records the owner's words.
 
-IND-OD-07 changes a standing rule, POLICY-008, so every record that states the two-campaign ceiling must change with
-it (lesson 4), and "two campaigns a month" becomes a retired fact (lesson 21). Those records are not changed on this
-branch: they follow through `mp-plan-sync`, with the owner's yes. They are the root documents (`ARCHITECTURE.md`,
-`TECH-STACK.md`), the forecasting specification with its model catalogue, open decisions and acceptance cases, the
-cost specification and cost model, the policy discussion, the PH-04 and PH-09 story records, the Confluence generator
-and its PH-04, PH-09 and forecasting pages, the Lucid architecture drawing, the architecture explainer, the Market
-Agent page and the admin design's models journey. The signed baseline sign-off pack stays frozen, and the MP-64 review
-records stay as history. IND-OD-01's experimental display also lands in the evaluation protocol's live display
-policies through the same sync.
+IND-OD-07 changed a standing rule, POLICY-008. With the owner's yes ("Yes, apply both", 30 November 2026) every record
+that states the campaign ceiling or the costs built on the training hours was changed on this branch (lesson 4): the
+root documents, the forecasting specification with its evaluation protocol, model catalogue, open decisions and
+acceptance cases, the cost specification, model, acceptance cases and checkers, the policy discussion, the policy
+evidence register, the MP-10 month-by-month calculator and its evidence, the PH-04 story record, the Confluence
+generator and its pages, the Lucid drawings, the motion GIFs, the Market Agent and architecture explainer pages, and
+the design pages and built web screens that show the month. IND-OD-01's experimental display is in the evaluation
+protocol's live display policies. Dated records keep their history: the signed baseline sign-off pack, the
+5 November question pack, the 2 November handover, the 3 November Region pack and the review records.

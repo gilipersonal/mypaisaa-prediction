@@ -1,13 +1,13 @@
 {
  "slug": "rec-cost",
  "page_id": "6291529",
- "version": 9,
- "sent_sha256": "9b79f36d4bad9bf5b60423974847a6bf27938bf5138bcb928ece1ed1c762c269",
- "readback_sha256": "99af43a238fc3b84db00f5ee62e264fa4e17d61af1f6eacfb3a6d1fc1e2cbd79",
- "canonical_sha256": "d57e1fe6a584a25886234f11852f01b3489e035cd4eec18572c86f1c084108f5",
+ "version": 10,
+ "sent_sha256": "bbb902e58505a8357781d825aa332dad7581904e1ff988173932325d56859e38",
+ "readback_sha256": "fe4e4a138d57df5386908f89557a1a72aa2ab6ed35efc6f616e5189c4a0a2f52",
+ "canonical_sha256": "18d305957e151c59ff642153df1bdcbc640ebfa227fd66428d6cfbc766c04c1c",
  "parts": 163,
  "verdict": "match",
  "differences": [],
  "id_checked": true,
- "read_at": "2026-11-24T11:09:46Z"
+ "read_at": "2026-11-30T21:40:54Z"
 }

@@ -56,7 +56,7 @@
     "monitor_slots_reference": 16,
     "training_cpu_instance": "ml.m5.large:2vCPU and8GiB allocated and billed as a whole instance; workload working-set target is at most4GiB.",
     "baseline_training_instance_hours_dev_plus_prod": 24,
-    "training_campaign_cap": "Proposed project-wide cap:2 campaigns/month, at most96 total learned fits/campaign and192/month; default scalar illustration92 fits. Each campaign has one task/horizon/market-kind scope, at most3 jobs of2 hours. Dev and prod share12 instance-hours (24vCPU-hours). Qualification may defer scopes; no automatic multiplication across7 horizons.",
+    "training_campaign_cap": "Project-wide cap (owner, 30 Nov 2026, MP-209, replacing 2 campaigns, 192 fits and 12 instance-hours):4 campaigns/month, at most96 total learned fits/campaign and384/month; default scalar illustration92 fits. Each campaign has one task/horizon/market-kind scope, at most3 jobs of2 hours. Dev and prod share24 instance-hours (48vCPU-hours). Qualification may defer scopes; no automatic multiplication across7 horizons.",
     "stress_training_is_not_admissible": true,
     "SSE_transport_not_selected": "REST request charge used conservatively; actual streaming adapter, auth and timeout compatibility require proof.",
     "unpriced_ancillary_allowance_is_not_a_fee_cap": true,
@@ -13257,8 +13257,9 @@
   "budget_verdict": {
     "status": "live_proof_pending",
     "verdict": "CONDITIONAL_UNPROVEN",
-    "meaning": "The owner selected Virginia, Twelve Data Grow 55 for prod with Basic in dev, removed the domain line (mypaisapp.com is renewed outside MP), left the Apple fee unbought, kept GitHub Actions at USD0 and secrets in SSM (owner, 2 and 3 Nov 2026). At central FX/tax a month is GBP46.48 with Claude off and GBP54.73 with Claude option A, plus up to GBP5 for the top-5 scan (at most GBP51.48 and GBP59.73): under the GBP70 plan and GBP60 warning. The Apple fee month, if ever bought, is the one allowed exception (GBP141.52 or GBP149.77). The verdict stays conditional: the USD29 Grow 55 price and terms, listing rights and coverage, runtime, measured workload and the shared Claude credit remain unproven. No complete architecture or budget approval; nothing bought.",
-    "meaning_before_2026_11_03": "Grow 79 plus AWS already exceeds GBP 70 planned operation under central FX/tax assumptions; optional Claude blocked without verified credit. Support-reported Grow 55 could fit numerically, but current price, exact rights/coverage, runtime and workload remain unproven. No complete architecture or budget approval. Amortised run rates are not invoice cash. The proposed USD15 annual-domain invoice would make central Grow79/blocked-Claude cash GBP108.88/109.14/109.35 in the due month, above GBP100; conditional Grow55 remains GBP60.88/61.14/61.35, below GBP70, but no purchase or due date is established."
+    "meaning": "The owner selected Virginia, Twelve Data Grow 55 for prod with Basic in dev, removed the domain line (mypaisapp.com is renewed outside MP), left the Apple fee unbought, kept GitHub Actions at USD0 and secrets in SSM (owner, 2 and 3 Nov 2026). With AWS training at 24 instance-hours a month (owner, 30 Nov 2026, MP-209), at central FX/tax a month is GBP47.81 with Claude off and GBP56.05 with Claude option A, plus up to GBP5 for the top-5 scan (at most GBP52.81 and GBP61.05): under the GBP70 plan; option A with the scan at its cap passes the GBP60 warning by GBP1.05, which the owner accepted. The Apple fee month, if ever bought, is the one allowed exception (GBP142.85 or GBP151.09). The verdict stays conditional: the USD29 Grow 55 price and terms, listing rights and coverage, runtime, measured workload and the shared Claude credit remain unproven. No complete architecture or budget approval; nothing bought.",
+    "meaning_before_2026_11_03": "Grow 79 plus AWS already exceeds GBP 70 planned operation under central FX/tax assumptions; optional Claude blocked without verified credit. Support-reported Grow 55 could fit numerically, but current price, exact rights/coverage, runtime and workload remain unproven. No complete architecture or budget approval. Amortised run rates are not invoice cash. The proposed USD15 annual-domain invoice would make central Grow79/blocked-Claude cash GBP108.88/109.14/109.35 in the due month, above GBP100; conditional Grow55 remains GBP60.88/61.14/61.35, below GBP70, but no purchase or due date is established.",
+    "meaning_before_2026_11_30": "The owner selected Virginia, Twelve Data Grow 55 for prod with Basic in dev, removed the domain line (mypaisapp.com is renewed outside MP), left the Apple fee unbought, kept GitHub Actions at USD0 and secrets in SSM (owner, 2 and 3 Nov 2026). At central FX/tax a month is GBP46.48 with Claude off and GBP54.73 with Claude option A, plus up to GBP5 for the top-5 scan (at most GBP51.48 and GBP59.73): under the GBP70 plan and GBP60 warning. The Apple fee month, if ever bought, is the one allowed exception (GBP141.52 or GBP149.77). The verdict stays conditional: the USD29 Grow 55 price and terms, listing rights and coverage, runtime, measured workload and the shared Claude credit remain unproven. No complete architecture or budget approval; nothing bought."
   },
   "proposed_allocations_gbp": {
     "data": 30,
@@ -13393,7 +13394,7 @@
     "apple_fee_usd": "99",
     "scan_allowance_max_gbp": "5",
     "github_actions_worst_case_gbp_central": "3.00",
-    "reproduces": "docs/planning/source-rights-2026-11-02/cost_months.py owner selection, domain option none, every month 1 to 12 (GBP46.48 Claude blocked; GBP54.73 Claude option A)",
+    "reproduces": "docs/planning/source-rights-2026-11-02/cost_months.py owner selection, domain option none, every month 1 to 12 (GBP47.81 Claude blocked; GBP56.05 Claude option A, with 24 training instance-hours a month)",
     "months": [
       {
         "fx_scenario": "central",

@@ -8,7 +8,7 @@
   "jira": "MP-34",
   "status": "Owner-selected directions (ARC-01 to ARC-12, ARC-06b) and policy answers drawn as proposed design; pages 2, 8 and 9 are PROPOSED. Nothing is deployed: only the FastAPI health/SSE starter and CI exist",
   "source": "lucid_spec.py writes spec.json (Lucid Standard Import, created with use_assisted_layout false); regenerate and re-import rather than editing exports",
-  "spec_sha256": "c2efbbb1825c203b8b73c77904d2244604d08559df1ffd4cc4e65458ca749917",
+  "spec_sha256": "c98fa8aa3e00ee7e2919d5154fe7b27a9cb6b36ddd07ee0afd53e2067db97470",
   "refresh_2026_11_03": "MP-20 refresh: pages 1 and 7 edited in place in the same Lucid document (URL unchanged) to match lucid_spec.py: page 1 Secrets Manager icon replaced by SSM Parameter Store (ResAWSSystemsManagerParameterStoreAWS2024); page 7 Infrastructure as code now 'Terraform only (owner, 3 Nov 2026)' and Region 'Virginia (us-east-1), owner-selected 2 November 2026'. Only 01-system-on-aws.png and 07-environments-delivery.png were re-exported; the other seven PNGs are unchanged from version 388. MP-20 round 2 fix (R2-d8): page 7 edited in place again with Lucid's script API (URL unchanged, version 590): the CI table lists the nine required checks in .github/main-protection.json (Plan sync and Confluence receipts added), connector 3 reads 'run 9 checks', Infrastructure as code moved left of main's column, and a new route main to 'Release workflow only the owner can start (OWNER-SELECTED 3 Nov 2026)' to prod (connectors 8 and 9). Only 07-environments-delivery.png was re-exported.",
   "supersedes": [
     {
@@ -44,6 +44,10 @@
     {
       "document_id": "3a7df418-73f3-4401-88e7-c4adb5d5ca0c",
       "reason": "page 7 from 24 Nov 2026 (MP-199, version 72): 'Release workflow only the owner can start' and connector 'owner starts' (route A); replaced by 3164e576 in MP-203 (MP203-08); not edited"
+    },
+    {
+      "document_id": "65667c0c-9413-4c63-863d-a60b6e67ba26",
+      "reason": "page 3 only, until 30 Nov 2026 (version 590): 'at most two campaigns a month' (POLICY-008); replaced by 4217c7a9 in MP-209 because the connector cannot edit it; the document still holds pages 1, 2, 4 to 6, 8 and 9 and was not edited"
     }
   ],
   "pages": [
@@ -88,9 +92,14 @@
         2420,
         1756
       ],
-      "sha256": "913bfd9c1f24c898326b69bc1def3633f6a9e6ef77b9b591e286aee00f8671ed",
-      "bytes": 302418,
-      "status": "Owner-selected directions, drawn as proposed design"
+      "sha256": "df2ac48011fdbca8ed3854ce9871af8cac255d31bd67f3f3ef77e8940e4c90a1",
+      "bytes": 302496,
+      "status": "Owner-selected directions, drawn as proposed design",
+      "document_id": "4217c7a9-b971-4080-9eb7-7b800b8cfff9",
+      "document_url": "https://lucid.app/lucidchart/4217c7a9-b971-4080-9eb7-7b800b8cfff9/edit",
+      "document_version": 86,
+      "export_date_utc": "2026-11-30",
+      "source_commit": "uncommitted on MP-209-no-cost-indicators-spec at export (branch head 29303b5)"
     },
     {
       "page_number": 4,
@@ -188,5 +197,6 @@
     }
   ],
   "sync": "manual: exports are snapshots of the Lucid document at the version above; Lucid edits do not reach the repo until re-exported",
-  "refresh_2026_11_24": "MP-199: page 7 now lives in its own Lucid document, 3a7df418-73f3-4401-88e7-c4adb5d5ca0c (version 72), created from `lucid_spec.py --page 7` because the Lucid connector refused in-place edits (read access only); owner: \"editing existing may not work, try recreating\". The table lists the ten required checks (CodeQL added) and connector 3 reads 'run 10 checks'. Pages 1-6, 8 and 9 stay in 65667c0c-9413-4c63-863d-a60b6e67ba26 at version 590, whose own page 7 is now superseded and was not edited. MP-203 (owner's \"All four\", 24 Nov 2026): page 7 re-imported again as 3164e576-4540-41df-ba13-fb90c852ed1d (version 72) from `lucid_spec.py --page 7`, for MP203-08 \"An environment replaces route A\": the release box reads 'GitHub production environment: waits for the owner's approval (OWNER-SELECTED 24 Nov 2026)', connector 8 'release starts' and connector 9 'owner approves: to prod'. Read back by metadata, text search and PNG export; the payload matched the generator's output byte for byte (14230 bytes). 3a7df418 is superseded and was not edited."
+  "refresh_2026_11_24": "MP-199: page 7 now lives in its own Lucid document, 3a7df418-73f3-4401-88e7-c4adb5d5ca0c (version 72), created from `lucid_spec.py --page 7` because the Lucid connector refused in-place edits (read access only); owner: \"editing existing may not work, try recreating\". The table lists the ten required checks (CodeQL added) and connector 3 reads 'run 10 checks'. Pages 1-6, 8 and 9 stay in 65667c0c-9413-4c63-863d-a60b6e67ba26 at version 590, whose own page 7 is now superseded and was not edited. MP-203 (owner's \"All four\", 24 Nov 2026): page 7 re-imported again as 3164e576-4540-41df-ba13-fb90c852ed1d (version 72) from `lucid_spec.py --page 7`, for MP203-08 \"An environment replaces route A\": the release box reads 'GitHub production environment: waits for the owner's approval (OWNER-SELECTED 24 Nov 2026)', connector 8 'release starts' and connector 9 'owner approves: to prod'. Read back by metadata, text search and PNG export; the payload matched the generator's output byte for byte (14230 bytes). 3a7df418 is superseded and was not edited.",
+  "refresh_2026_11_30": "MP-209: page 3 now lives in its own Lucid document, 4217c7a9-b971-4080-9eb7-7b800b8cfff9 (version 86, title '3 The forecast pipeline (MP-34)'), created from `lucid_spec.py --page 3` with assisted layout off, because the Lucid connector cannot edit the existing documents (owner, MP-199: \"editing existing may not work, try recreating\"). The Training band reads 'at most four campaigns a month; 96 fits and 6 instance-hours each' (was two). Authority: the owner's MP-209 answers of 30 Nov 2026 (IND-OD-07, \"Raise to four a month\" and \"All campaigns\"), the cost model recomputed at 24 training instance-hours a month (commit 29303b5), and the owner's yes to update the Lucid drawings that state these facts. Read back by metadata, a text search (four campaigns found, two campaigns absent) and the PNG export; the import's preflight reported 0 errors and advisory clearance warnings only; the submitted payload matched the generator's output byte for byte (21100 bytes). Pages 1, 2 and 4 to 6, 8 and 9 stay in 65667c0c-9413-4c63-863d-a60b6e67ba26 at version 590, whose own page 3 is now superseded and was not edited; page 7 stays in 3164e576."
 }

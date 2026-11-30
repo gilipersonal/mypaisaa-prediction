@@ -7,7 +7,7 @@
   "jira": "MP-36",
   "status": "PROPOSED. Today's ten required checks are drawn as IMPLEMENTED; the ARC directions and the owner's decisions of 2 and 3 November 2026 (Terraform, SSM Parameter Store, Organizations with the cost-guard SCP, N0, free Apple builds) and of 24 November 2026 (MP203-08, the GitHub production environment replacing route A; MP203-11, Apple build and XCTest in CI) as OWNER-SELECTED; nothing is deployed",
   "source": "lucid_spec.py writes spec.json (Lucid Standard Import); `--page N` is the one-page document each drawing was imported from, with use_assisted_layout false. Regenerate and re-import rather than editing exports",
-  "spec_sha256": "78c47449c92b114c59c90becb4756e83953a1d4748cff8b7df4e49c3fbbd800e",
+  "spec_sha256": "d8272fdba7c0bafe00e0e05933247b0176422890fec40166f0f1c8442deebe6d",
   "pages": [
     {
       "page_number": 1,
@@ -51,13 +51,13 @@
       "page_number": 4,
       "title": "Apple testing and the private beta",
       "filename": "04-apple-testing.png",
-      "document_id": "b7fe765a-d566-4820-833f-333e30d0bf41",
-      "document_url": "https://lucid.app/lucidchart/b7fe765a-d566-4820-833f-333e30d0bf41/edit",
+      "document_id": "87d911b8-59b4-40c4-970a-76c62638cdea",
+      "document_url": "https://lucid.app/lucidchart/87d911b8-59b4-40c4-970a-76c62638cdea/edit",
       "document_version": 73,
-      "sha256": "cf4347b79c82b98e479305854b1a4a8a7e3bbc81186cc9fe87db0e4d57674ab2",
-      "export_date_utc": "2026-11-24",
-      "source_commit": "uncommitted on MP-203-open-questions at export (branch head 27cf310)",
-      "bytes": 452649,
+      "sha256": "9e4312186006a0c3a6b91a80c087dbe62fc18736517ac51a2d901f1cb582a546",
+      "export_date_utc": "2026-11-30",
+      "source_commit": "uncommitted on MP-209-no-cost-indicators-spec at export (branch head 29303b5)",
+      "bytes": 452716,
       "dimensions": [
         2420,
         1568
@@ -68,17 +68,18 @@
       "page_number": 5,
       "title": "The perimeter, and the optional lockdown",
       "filename": "05-perimeter.png",
-      "document_id": "f98164da-9b5e-4706-9c4f-6bd47e2f2b5b",
-      "document_url": "https://lucid.app/lucidchart/f98164da-9b5e-4706-9c4f-6bd47e2f2b5b/edit",
+      "document_id": "afbc9cd9-1613-42d9-adfc-e4184ab6ac25",
+      "document_url": "https://lucid.app/lucidchart/afbc9cd9-1613-42d9-adfc-e4184ab6ac25/edit",
       "document_version": 94,
-      "sha256": "05e303b6a78545a43bcf1085ab3aa874101f4f0729ff5e4f730a34d15090fa86",
-      "export_date_utc": "2026-11-03",
-      "bytes": 480385,
+      "sha256": "ae4f07f18f9817c727d84748426ebf25480d5bf12b93907bd475c8013c8586d0",
+      "export_date_utc": "2026-11-30",
+      "bytes": 479131,
       "dimensions": [
         2420,
         1768
       ],
-      "status": "PROPOSED; today's CI checks drawn as IMPLEMENTED and owner choices as OWNER-SELECTED"
+      "status": "PROPOSED; today's CI checks drawn as IMPLEMENTED and owner choices as OWNER-SELECTED",
+      "source_commit": "uncommitted on MP-209-no-cost-indicators-spec at export (branch head 29303b5)"
     },
     {
       "page_number": 6,
@@ -173,7 +174,16 @@
     {
       "document_id": "3c72b163-da4b-46a5-b999-62f13aa86606",
       "reason": "MP-203 first import of drawing 4: the macOS runner price cell clipped its last word; cell shortened in lucid_spec.py and re-imported as b7fe765a"
+    },
+    {
+      "document_id": "b7fe765a-d566-4820-833f-333e30d0bf41",
+      "reason": "drawing 4 until 30 Nov 2026 (version 73): Apple fee month about £141.52 with Grow 55; replaced by 87d911b8 in MP-209 (24 training instance-hours a month) by re-import; not edited"
+    },
+    {
+      "document_id": "f98164da-9b5e-4706-9c4f-6bd47e2f2b5b",
+      "reason": "drawing 5 until 30 Nov 2026 (version 94): baseline AWS run rate £18.64 ($19.42), leaving £3.36 of the £22 AWS share; replaced by afbc9cd9 in MP-209 by re-import because the connector cannot edit it; not edited"
     }
   ],
-  "refresh_2026_11_24": "MP-203: drawings 3 and 4 re-imported as new Lucid documents from `lucid_spec.py --page 3` and `--page 4` (assisted layout off, validated first), because the Lucid connector cannot edit the existing documents; owner, MP-199: \"editing existing may not work, try recreating\". Authority: the owner's \"All four\" (24 Nov 2026). Drawing 3 now shows MP203-08 \"An environment replaces route A\": a merge to main starts the release, which waits in the GitHub production environment for the owner's approval; route A (a release workflow the owner alone dispatched, 3 Nov 2026) is drawn as replaced; administrators can bypass environment rules by default; the prod role trusting only that environment is marked proposed. Drawing 4 now shows MP203-11 \"Build and unit tests in CI\": pull requests that touch the Apple app build it and run XCTest on a free macOS runner; Maestro journeys and real-device builds stay on the owner's Mac; the macOS runner row reads \u00a30 while public, about \u00a35.95 per 100 minutes if private. Each new document was read back (metadata, a text search for the new and the retired wording, and the PNG export); the submitted payloads matched the generator's output byte for byte (29095 and 23545 bytes). Drawings 1, 2, 5 and 6 are unchanged."
+  "refresh_2026_11_24": "MP-203: drawings 3 and 4 re-imported as new Lucid documents from `lucid_spec.py --page 3` and `--page 4` (assisted layout off, validated first), because the Lucid connector cannot edit the existing documents; owner, MP-199: \"editing existing may not work, try recreating\". Authority: the owner's \"All four\" (24 Nov 2026). Drawing 3 now shows MP203-08 \"An environment replaces route A\": a merge to main starts the release, which waits in the GitHub production environment for the owner's approval; route A (a release workflow the owner alone dispatched, 3 Nov 2026) is drawn as replaced; administrators can bypass environment rules by default; the prod role trusting only that environment is marked proposed. Drawing 4 now shows MP203-11 \"Build and unit tests in CI\": pull requests that touch the Apple app build it and run XCTest on a free macOS runner; Maestro journeys and real-device builds stay on the owner's Mac; the macOS runner row reads \u00a30 while public, about \u00a35.95 per 100 minutes if private. Each new document was read back (metadata, a text search for the new and the retired wording, and the PNG export); the submitted payloads matched the generator's output byte for byte (29095 and 23545 bytes). Drawings 1, 2, 5 and 6 are unchanged.",
+  "refresh_2026_11_30": "MP-209: drawings 4 and 5 re-imported as new Lucid documents from `lucid_spec.py --page 4` and `--page 5` (assisted layout off), following the re-import practice of MP-199 and MP-203. Drawing 4's ceiling note reads the Apple fee month 'about £142.85 with Grow 55' (was £141.52); drawing 5's budget note reads 'The baseline AWS run rate for both accounts is £19.97 ($20.80) in Virginia, leaving £2.03 of the £22 AWS share' (was £18.64, $19.42, £3.36). Authority: the owner's MP-209 answers of 30 Nov 2026 (IND-OD-07, \"Raise to four a month\" and \"All campaigns\"), the cost model recomputed at 24 training instance-hours a month (commit 29303b5), and the owner's yes to update the Lucid drawings that state these facts. Each new document was read back (metadata, a text search for the new figures with the old ones absent, and the PNG export); each import's preflight reported 0 errors and advisory clearance warnings only; the submitted payloads matched the generator's output byte for byte (23545 and 24839 bytes). Drawings 1, 2, 3 and 6 are unchanged."
 }

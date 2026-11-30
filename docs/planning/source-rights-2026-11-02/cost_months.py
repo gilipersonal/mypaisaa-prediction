@@ -71,28 +71,30 @@ NEW_LINES = [
 # ---- Conclusions drawn from the printed tables (central FX/tax, Virginia unless stated) ----------
 # Restated 3 Nov 2026 for the owner's domain answer (mypaisapp.com renewed outside MP): the owner's selection has no
 # domain line, so M1 equals M2 to M12. The statements they replace are kept, word for word, in "superseded_2026_11_03".
+# Restated 30 Nov 2026 (MP-209): AWS training raised from 12 to 24 instance-hours a month, so every month below rose
+# by about GBP 1.32 (Virginia); the earlier figures are in the git history and the cost specification's "was" columns.
 CONCLUSIONS = {
     "fits": [
         "Grow 55 at USD 29 monthly (conditional price), Basic in dev, Claude blocked, no domain line, no Apple fee: every "
-        "month GBP 46.48 (London GBP 46.95), under GBP 70 and under the GBP 60 warning.",
-        "Grow 55 monthly with Claude option A at the ARC-06b planned volume (USD 8.59): every month GBP 54.73 (London "
-        "GBP 55.19), under GBP 70 and the GBP 60 warning.",
-        "Grow 55 monthly, Claude A-lite (Sonnet event analysis, USD 6.09): every month GBP 52.33.",
+        "month GBP 47.81 (London GBP 48.48), under GBP 70 and under the GBP 60 warning.",
+        "Grow 55 monthly with Claude option A at the ARC-06b planned volume (USD 8.59): every month GBP 56.05 (London "
+        "GBP 56.72), under GBP 70 and the GBP 60 warning; with the top-5 scan at its GBP 5 cap, GBP 61.05, past the warning.",
+        "Grow 55 monthly, Claude A-lite (Sonnet event analysis, USD 6.09): every month GBP 53.65.",
         "Grow 79 monthly (or the 17%-off annual price if it could be paid monthly), Claude blocked: every month under GBP 100 "
-        "(GBP 94.48 and GBP 81.59), but always past the GBP 85 pause or GBP 75 reduce line and over the GBP 70 plan.",
+        "(GBP 95.81 and GBP 82.92), but always past the GBP 85 pause or GBP 75 reduce line and over the GBP 70 plan.",
     ],
     "does_not_fit": [
         "The Apple Developer Program fee (USD 99, GBP 95.04 with 20% tax) breaches GBP 100 in whatever month it is paid, "
-        "with every data tier, even Basic only (GBP 113.68 Virginia), and even in a dev-only month before paid data "
-        "(GBP 101.36). The owner answered with a rule (owner_answers below): its month is the one allowed exception "
-        "(GBP 141.52 Claude blocked, GBP 149.77 Claude A), and it is not bought for now.",
-        "Grow 79 monthly with Claude A planned: every month over GBP 100 (GBP 102.73).",
-        "Grow 79 monthly with Claude blocked: every month over GBP 70 and past the GBP 85 pause line (GBP 94.48).",
-        "Any annual data plan paid upfront: M1 GBP 774.01 (Grow 79) or GBP 295.93 (Grow 55), far over GBP 100.",
-        "The busy-month Claude stress (USD 74.88) breaks GBP 100 every month even with Grow 55 (GBP 118.36): the chat "
+        "with every data tier, even Basic only (GBP 115.01 Virginia), and even in a dev-only month before paid data "
+        "(GBP 101.58). The owner answered with a rule (owner_answers below): its month is the one allowed exception "
+        "(GBP 142.85 Claude blocked, GBP 151.09 Claude A), and it is not bought for now.",
+        "Grow 79 monthly with Claude A planned: every month over GBP 100 (GBP 104.05).",
+        "Grow 79 monthly with Claude blocked: every month over GBP 70 and past the GBP 85 pause line (GBP 95.81).",
+        "Any annual data plan paid upfront: M1 GBP 775.34 (Grow 79) or GBP 297.26 (Grow 55), far over GBP 100.",
+        "The busy-month Claude stress (USD 74.88) breaks GBP 100 every month even with Grow 55 (GBP 119.69): the chat "
         "caps, not the model choice, decide this.",
-        "Grow 144: price unknown. It keeps ordinary months under GBP 100 only at or below USD 84.75 (Claude blocked) or "
-        "USD 76.16 (Claude A), and under GBP 70 only at or below USD 53.50 or USD 44.91.",
+        "Grow 144: price unknown. It keeps ordinary months under GBP 100 only at or below USD 83.37 (Claude blocked) or "
+        "USD 74.78 (Claude A), and under GBP 70 only at or below USD 52.12 or USD 43.53.",
     ],
     "levers": [
         "Biggest: the data tier. Grow 79 to Grow 55 cuts USD 50, GBP 48.00 a month, every month.",
@@ -100,7 +102,7 @@ CONCLUSIONS = {
         "Annual data billing saves 17% but only helps cash if it can be paid monthly; paid upfront it is the largest "
         "single breach in the year. The page does not say which.",
         "Claude: option A adds GBP 8.24 a month; A-lite GBP 5.84; blocked GBP 0. Daily chat caps bound the busy month.",
-        "Region: London costs GBP 0.46 a month more than Virginia; not a lever for fit.",
+        "Region: London costs GBP 0.67 a month more than Virginia; not a lever for fit.",
     ],
     "owner_questions": [
         "Is there a payment method on the GitHub organisation? If not, Actions stop at the USD 12 shared allowance; if "
@@ -283,9 +285,9 @@ def main():
 
     # Known-answer check against the spec: Virginia Grow79, Claude blocked, USD15 domain month = GBP108.88.
     k = months_for(model, "us-east-1", plans["Grow79_monthly"], D(0), None, model["domain_allowance"], D(0), "central")
-    assert gbp(k[0]) == 108.88 and gbp(k[1]) == 94.48, (k[0], k[1])
+    assert gbp(k[0]) == 110.21 and gbp(k[1]) == 95.81, (k[0], k[1])  # 24 training hours since 30 Nov 2026 (MP-209)
     k = months_for(model, "us-east-1", plans["Grow55_monthly"], D(0), None, model["domain_allowance"], D(0), "central")
-    assert gbp(k[0]) == 60.88 and gbp(k[1]) == 46.48
+    assert gbp(k[0]) == 62.21 and gbp(k[1]) == 47.81
 
     claude = {
         "blocked": D(0),
@@ -326,7 +328,7 @@ def main():
     # The owner's selection (Virginia, Grow 55 monthly, Basic in dev, no domain line, GitHub planned USD 0):
     # with no domain line, M1 equals M2 to M12. The Apple fee is not bought; M7 shows the month it would be due.
     owner_selection = {}
-    for cl, every, apple_m7 in (("blocked", 46.48, 141.52), ("A_planned", 54.73, 149.77)):
+    for cl, every, apple_m7 in (("blocked", 47.81, 142.85), ("A_planned", 56.05, 151.09)):
         none_row = pick("Virginia", "Grow55_monthly", cl, "none")
         apple_row = pick("Virginia", "Grow55_monthly", cl, "M7")
         assert none_row["months"] == [every] * MONTHS, (cl, none_row["months"])

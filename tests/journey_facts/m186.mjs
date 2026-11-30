@@ -50,8 +50,8 @@ const shown = (pill) => pill.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<span 
 const said = (pill) => textOf(pill);
 const amounts = (t) => t.replace(/£([\d,]+) £\1 \.(\d\d)/g, '£$1.$2');   // money() draws the pounds and the pence apart
 const esc = (t) => t.replace(/[.£+]/g, (c) => `\\${c}`);
-const PILL = { default: '£46 of £100', loading: 'Last good £46', empty: '£28 of £100', error: '£38 · collector failed', stale: '£46 · billing 39 h old', offline: '£46 · saved', noModel: '£39 of £100', disagreement: '£46.73 · bill differs', abstention: '£39 · part unknown' };
-const MONTH = { default: '£46.42 committed so far', loading: '£46.42 committed so far', empty: '£27.84 committed so far', error: '£37.69 last reconciled', stale: '£46.42 committed so far', offline: '£46.42 committed so far', noModel: '£39.02 committed so far', disagreement: '£46.73 with the bill', abstention: '£39.36 known so far' };
+const PILL = { default: '£47 of £100', loading: 'Last good £47', empty: '£28 of £100', error: '£38 · collector failed', stale: '£47 · billing 39 h old', offline: '£47 · saved', noModel: '£40 of £100', disagreement: '£47.53 · bill differs', abstention: '£40 · part unknown' };
+const MONTH = { default: '£47.22 committed so far', loading: '£47.22 committed so far', empty: '£27.84 committed so far', error: '£38.44 last reconciled', stale: '£47.22 committed so far', offline: '£47.22 committed so far', noModel: '£39.82 committed so far', disagreement: '£47.53 with the bill', abstention: '£40.16 known so far' };
 // every Home: a top-level Portfolio frame on a phone, in any journey, and Home B's top 5 in place
 const HOMES = { home: ['a-portfolio', 'a-12m', 'a-launch', 'a-action', 'b-ledger', 'b-12m', 'b-launch', 'b-open', 'b-top5', 'b-top5-uslarge', 'b-top5-n50', 'b-top5-midcap', 'b-top5-usetf', 'b-top5-uketf', 'b-top5-inetf', 'b-top5-metals'], cost: ['cost-a-home', 'cost-b-home', 'cost-b-sheet'], approvals: ['ab-home'], privacy: ['privacy-b-home'] };
 

@@ -187,7 +187,7 @@
       "id": "COST-AT-15",
       "spec_id": "COST-04",
       "given": "The domain line is removed (owner, 3 Nov 2026) and the conditional USD 99 Apple Developer Program fee is due once in its own month; central Virginia with Claude blocked.",
-      "expected": "Keep 108 monthly run-rate variants separate from 216 cash timing variants (ordinary month and Apple fee exception month). Grow79 ordinary-month cash is GBP94.48 and its Apple month GBP189.52; Grow55 ordinary-month cash is GBP46.48, below GBP70 with no threshold reached, and its Apple month GBP141.52, above GBP100. The full fee is in its due month, never amortised; no domain cash appears in any month. No purchase, invoice date or subscription approval is implied.",
+      "expected": "Keep 108 monthly run-rate variants separate from 216 cash timing variants (ordinary month and Apple fee exception month). Grow79 ordinary-month cash is GBP95.81 and its Apple month GBP190.85; Grow55 ordinary-month cash is GBP47.81, below GBP70 with no threshold reached, and its Apple month GBP142.85, above GBP100. The full fee is in its due month, never amortised; no domain cash appears in any month. No purchase, invoice date or subscription approval is implied.",
       "evidence_kind": "offline",
       "status": "proposed",
       "task_refs": [
@@ -199,6 +199,10 @@
         "given": "The proposed USD15 annual domain allowance is due once in an illustrative setup/renewal month; central Virginia with Claude blocked.",
         "expected": "Keep 108 amortised monthly run-rate variants separate from 216 cash timing variants. Grow79 annual invoice cash is GBP108.88 and exceeds GBP100, versus ordinary-month GBP94.48; conditional Grow55 annual invoice cash is GBP60.88, below GBP70 with warning reached. Full due commitment replaces USD1.25 amortisation. No purchase, invoice date or subscription approval is implied.",
         "reason": "Owner, 3 Nov 2026: mypaisapp.com is renewed outside MP, so the domain line and its invoice month are gone."
+      },
+      "superseded_2026_11_30": {
+        "expected": "Keep 108 monthly run-rate variants separate from 216 cash timing variants (ordinary month and Apple fee exception month). Grow79 ordinary-month cash is GBP94.48 and its Apple month GBP189.52; Grow55 ordinary-month cash is GBP46.48, below GBP70 with no threshold reached, and its Apple month GBP141.52, above GBP100. The full fee is in its due month, never amortised; no domain cash appears in any month. No purchase, invoice date or subscription approval is implied.",
+        "reason": "Owner, 30 Nov 2026 (MP-209): AWS training raised to 24 instance-hours a month."
       }
     },
     {
@@ -247,13 +251,17 @@
       "id": "COST-AT-19",
       "spec_id": "COST-04",
       "given": "The owner's selection: Virginia, Grow 55 in prod, Basic in dev, no domain line, GitHub Actions USD0, SSM secrets, central FX/tax.",
-      "expected": "Recompute from model lines: GBP46.48 a month with Claude off and GBP54.73 with ARC-06b option A (USD8.5875), at most GBP51.48 and GBP59.73 with the scan cap; telemetry is counted once inside AWS. Grow 55's price stays conditional until checkout.",
+      "expected": "Recompute from model lines: GBP47.81 a month with Claude off and GBP56.05 with ARC-06b option A (USD8.5875), at most GBP52.81 and GBP61.05 (past the GBP60 warning, accepted by the owner) with the scan cap; telemetry is counted once inside AWS. Grow 55's price stays conditional until checkout.",
       "evidence_kind": "offline",
       "status": "proposed",
       "task_refs": [
         "MP-20",
         "MP-39"
-      ]
+      ],
+      "superseded_2026_11_30": {
+        "expected": "Recompute from model lines: GBP46.48 a month with Claude off and GBP54.73 with ARC-06b option A (USD8.5875), at most GBP51.48 and GBP59.73 with the scan cap; telemetry is counted once inside AWS. Grow 55's price stays conditional until checkout.",
+        "reason": "Owner, 30 Nov 2026 (MP-209): AWS training raised to 24 instance-hours a month."
+      }
     }
   ]
 }

@@ -13,7 +13,7 @@ const row = (text, label) => { const i = text.indexOf(label); return i < 0 ? '' 
 
 export default {
   'R1-a1': ({ each, lacks, has }) => {
-    for (const screen of COSTS_LINES) each({ journey: 'costs', screen, state: 'error' }, (v) => { lacks(v.text, /£0\.00/, 'an unknown column reads as zero'); has(v.text, /At least £44\.40|at least £44\.40/); });
+    for (const screen of COSTS_LINES) each({ journey: 'costs', screen, state: 'error' }, (v) => { lacks(v.text, /£0\.00/, 'an unknown column reads as zero'); has(v.text, /At least £45\.15|at least £45\.15/); });
     each({ journey: 'costs', screen: 'ca-lines', state: 'error', surface: WIDE }, (v) => has(row(v.text, 'The month'), /Not added/));
   },
   'R1-a2': ({ each, has, must }) => {
@@ -31,7 +31,7 @@ export default {
   'R1-a3': ({ each, view, has, lacks }) => {
     for (const [o, screen, budget, credit] of [['a', 'ca-change', 'ca-budget', 'ca-credit'], ['b', 'cb-change', 'cb-budget', 'cb-credit']]) {
       const d = view('costs', o, screen, 'web', 'default');
-      for (const re of [/Warn line/, /£60/, /£55/, /Budgets version/, /Against £100/, /£4\.73 past it/, /This approval is bound to/, /Payload hash/, /Budgets v2/, /Expires/, /A rollback makes v4 equal to v2/]) has(d.text, re);
+      for (const re of [/Warn line/, /£60/, /£55/, /Budgets version/, /Against £100/, /£6\.05 past it/, /This approval is bound to/, /Payload hash/, /Budgets v2/, /Expires/, /A rollback makes v4 equal to v2/]) has(d.text, re);
       has(d.html, /data-act="A34"/);
       has(view('costs', o, screen, 'web', 'empty').text, /Applied/);
       has(view('costs', o, screen, 'web', 'conflict').text, /Refused/);
@@ -108,7 +108,7 @@ export default {
     const l = view('costs', 'a', 'ca-lines', 'web', 'error').text;
     lacks(l, /Not read while the collector/); has(l, /not added to (this|the) lower bound/); has(l, /Held back/);
     const h = view('costs', 'a', 'ca-held', 'web', 'error').text;
-    lacks(h, /did not load/); has(h, /£0\.34/); has(h, /not added to the lower bound/); has(h, /At least £44\.40/);
+    lacks(h, /did not load/); has(h, /£0\.34/); has(h, /not added to the lower bound/); has(h, /At least £45\.15/);
   },
   'R1-a15': ({ each, view, has, lacks }) => {
     for (const screen of ['ca-lines', 'ca-line', 'ca-held', 'ca-credit', 'ca-budget', 'ca-change', 'cb-spikes', 'cb-credit', 'cb-budget', 'cb-change']) each({ journey: 'costs', screen }, (v, at) => {
@@ -188,7 +188,7 @@ export default {
     for (const journey of ['approvals', 'costs']) each({ journey, surface: PHONE }, (v, at) => must(!liveBtn(v.html, /start again|choose a setting|propose a change|draft it again|change a line/i).length, `${at.screen} ${at.state}: a draft starts on a phone`));
   },
   'R2-a11': ({ each, has }) => {
-    for (const screen of ['ca-credit', 'cb-credit']) each({ journey: 'costs', screen, state: ['default', 'offline', 'error', 'expired'], surface: 'web' }, (v) => { for (const re of [/If you withdraw paid use/, /£46\.48/, /Chat and research/, /Open reservations/, /How this can end/, /Withdrawn/]) has(v.text, re); });
+    for (const screen of ['ca-credit', 'cb-credit']) each({ journey: 'costs', screen, state: ['default', 'offline', 'error', 'expired'], surface: 'web' }, (v) => { for (const re of [/If you withdraw paid use/, /£47\.81/, /Chat and research/, /Open reservations/, /How this can end/, /Withdrawn/]) has(v.text, re); });
     for (const screen of ['aa-policies']) each({ journey: 'approvals', screen, state: ['default', 'stale', 'empty'], surface: 'web' }, (v) => { for (const re of [/If you withdraw S10/, /Stops at once/, /Unavailable for that use/, /Disposition pending/, /How this can end/]) has(v.text, re); });
   },
   'R2-m10-a': ({ each, view, has }) => {
@@ -219,16 +219,16 @@ export default {
     for (const [o, screen] of [['a', 'ca-credit'], ['b', 'cb-credit']]) {
       {
         const r = row(view('costs', o, screen, 'web', 'error').text, "This month's forecast");
-        has(r, /£54\.73 At least £53\.19/, 'Failed: what is spent stays in the month, and £6.71 is a lower bound'); lacks(r, /at most/); has(r, /later calls are not added/);
+        has(r, /£56\.05 At least £54\.52/, 'Failed: what is spent stays in the month, and £6.71 is a lower bound'); lacks(r, /at most/); has(r, /later calls are not added/);
       }
       for (const [state, used] of [['default', 7.06], ['stale', 7.06], ['expired', 7.06]]) {
-        const v = view('costs', o, screen, 'web', state).text, to = 46.48 + used, r = row(v, "This month's forecast");
-        has(r, new RegExp(`£54\\.73 £${to.toFixed(2).replace('.', '\\.')}`), `${state}: the row does not tie to the Claude already spent`);
+        const v = view('costs', o, screen, 'web', state).text, to = 47.81 + used, r = row(v, "This month's forecast");
+        has(r, new RegExp(`£56\\.05 £${to.toFixed(2).replace('.', '\\.')}`), `${state}: the row does not tie to the Claude already spent`);
         has(r, new RegExp(`at most £${(to + 0.34).toFixed(2).replace('.', '\\.')}`));
       }
-      has(row(view('costs', o, screen, 'web', 'empty').text, "This month's forecast"), /£46\.48/);
-      has(row(view('costs', o, screen, 'web', 'default').text, 'A full month'), /£54\.73 £46\.48/);
-      has(row(view('costs', o, screen, 'web', 'denied').text, 'A full month'), /£46\.48 £54\.73/);
+      has(row(view('costs', o, screen, 'web', 'empty').text, "This month's forecast"), /£47\.81/);
+      has(row(view('costs', o, screen, 'web', 'default').text, 'A full month'), /£56\.05 £47\.81/);
+      has(row(view('costs', o, screen, 'web', 'denied').text, 'A full month'), /£47\.81 £56\.05/);
       lacks(view('costs', o, screen, 'web', 'denied').text, /Month forecast/);
     }
   },
@@ -274,10 +274,10 @@ export default {
   },
   // Round 4.
   'R4-a1': ({ each, has }) => {
-    for (const screen of ['ca-credit', 'cb-credit']) each({ journey: 'costs', screen, state: ['default', 'stale', 'error', 'expired', 'partial', 'offline'], surface: 'web' }, (v) => has(v.text, /£54\.73 is before the scan at its cap\. The month's forecast, up to £59\.73, falls to £53\.(54|19)\./));
+    for (const screen of ['ca-credit', 'cb-credit']) each({ journey: 'costs', screen, state: ['default', 'stale', 'error', 'expired', 'partial', 'offline'], surface: 'web' }, (v) => has(v.text, /£56\.05 is before the scan at its cap\. The month's forecast, up to £61\.05, falls to £54\.(87|52)\./));
   },
   'R4-a2': ({ each, has, lacks }) => {
-    each({ journey: 'costs', state: 'error' }, (v) => { lacks(v.text, /Up to £6\.71/, 'a lower bound reads as a ceiling'); lacks(v.text, /at most £53/); });
+    each({ journey: 'costs', state: 'error' }, (v) => { lacks(v.text, /Up to £6\.71/, 'a lower bound reads as a ceiling'); lacks(v.text, /at most £54/); });
     for (const screen of ['ca-credit', 'cb-credit']) each({ journey: 'costs', screen, state: 'error', surface: 'web' }, (v) => has(row(v.text, 'Cash Counted'), /At least £6\.71/));
   },
   'R4-a3': ({ each, has }) => {

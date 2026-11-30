@@ -120,11 +120,11 @@ const placed = (ctx, place, spec, from) => (wideKind(ctx) ? { ...spec, side: pla
    The month as Cost states it, state by state: [committed, its word, its status, the forecast]. The cost journey passes its own month, and a
    fact holds the two equal on every Home. Whole pounds where it must be short; a bill that differs by 31p keeps its pence. */
 const PILLM = {
-  default: ['46.42', 'committed so far', 'On plan', 'up to £59.73'], loading: ['46.42', 'committed so far', 'Refreshing · last good 22:15', 'up to £59.73'],
-  empty: ['27.84', 'committed so far', 'New month', 'up to £59.73, the plan'], error: ['37.69', 'last reconciled', 'Stale · 39 h old', 'up to £59.73, estimated only'],
-  stale: ['46.42', 'committed so far', 'Billing 39 h old', 'up to £59.73'], offline: ['46.42', 'committed so far', 'Offline · from 22:15', 'up to £59.73'],
-  noModel: ['39.02', 'committed so far', 'Claude off', '£46.48'], disagreement: ['46.73', 'with the bill', 'Estimate and bill differ', 'up to £60.04'],
-  abstention: ['39.36', 'known so far', 'Claude unknown', 'Not shown']
+  default: ['47.22', 'committed so far', 'On plan', 'up to £61.05'], loading: ['47.22', 'committed so far', 'Refreshing · last good 22:15', 'up to £61.05'],
+  empty: ['27.84', 'committed so far', 'New month', 'up to £61.05, the plan'], error: ['38.44', 'last reconciled', 'Stale · 39 h old', 'up to £61.05, estimated only'],
+  stale: ['47.22', 'committed so far', 'Billing 39 h old', 'up to £61.05'], offline: ['47.22', 'committed so far', 'Offline · from 22:15', 'up to £61.05'],
+  noModel: ['39.82', 'committed so far', 'Claude off', '£47.81'], disagreement: ['47.53', 'with the bill', 'Estimate and bill differ', 'up to £61.36'],
+  abstention: ['40.16', 'known so far', 'Claude unknown', 'Not shown']
 };
 function costPillOf(ctx, m) {
   const st = ctx.state, [so, word, status, fc] = m || PILLM[st] || PILLM.default, whole = `£${Math.round(parseFloat(so))}`, ceil = '<span class="sr"> of £100</span>';
@@ -506,7 +506,7 @@ function fitCombos() {
 const SETTLED = [
   ['Does a kept flip cover one screen or the whole journey, and is "per device" the phone in your hand or the frame drawn here? The owner\'s words were "A, kept per device". (MP-182)', 'Settled, 5 Nov 2026 ("Whole journey", OWN-01a): flip once anywhere in a journey and every screen in that journey opens in that view on that device. Settled, 5 Nov 2026 ("Your real devices only", OWN-01b): in the app, each iPhone, iPad and browser keeps its own choice, and the review page stays as it is: the strip turns one frame at a time, and a flip kept in this browser shows on every drawn device.'],
   ['MP-144 lets a candidate be labelled buy or watch, and MP never trades. Which word?', 'Settled, 5 Nov 2026 ("Watch only", OWN-03): every candidate reads Watch, and MP-144 drops the word buy.'],
-  ['Is Claude on or off at launch? Admissible credit is zero today.', 'Settled, 5 Nov 2026 ("Approve paid Claude at launch", OWN-04): you approve paid use, so chat, research and explanations can run from day one, each route after passing its evaluation. Ready shows Claude on, £54.73. Claude off is the No model state.'],
+  ['Is Claude on or off at launch? Admissible credit is zero today.', 'Settled, 5 Nov 2026 ("Approve paid Claude at launch", OWN-04): you approve paid use, so chat, research and explanations can run from day one, each route after passing its evaluation. Ready shows Claude on, £56.05. Claude off is the No model state.'],
   ['How much cost shows on Home, and may a card sit before the holdings on a phone?', 'Settled, 5 Nov 2026 ("Pill on every Home", OWN-06): a pill in the top bar shows the month on every Home, whichever way Cost is flipped, and the row after the holdings goes. The meter sits inside Cost, at the top of This month. No cost card sits before the holdings. Proposed: with amounts hidden, the pill\'s pounds are masked with the rest and its bar stays.'],
   ['Scenario returns (SCI-D06)', 'Settled, 5 Nov 2026 ("Sourced proposal, then approve", OWN-10): a separate piece of work proposes each template value with its evidence, and you approve them. The drawn figures are placeholders, and Empty is the state today.'],
   ['Billing data and freshness (MP40-Q5, MP40-Q6)', 'Settled, 5 Nov 2026 ("Adopt the key", MP40-Q5): the prod collector alone reads it from secure storage every six hours and fills the Claude line, and Ready stands. Settled, 5 Nov 2026 ("Approve all three", MP40-Q6): past 36 hours relevant optional work waits, credit counts only with proof under 30 minutes old, and the £15 above the £85 pause stays for sign-in, ledger reads, audit and recovery. The £15 kept above £85 now also holds daily forecasts (the owner, 5 Nov 2026: "Yes, add them").'],

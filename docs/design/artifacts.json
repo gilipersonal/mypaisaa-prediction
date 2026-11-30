@@ -41,44 +41,44 @@
    "jira": "MP-203"
   },
   {
-   "slug": "architecture-explainer",
-   "source": "docs/architecture-explainer/index.html",
-   "artifact_url": "https://claude.ai/artifact/JLvu61vugzR6ydEkQ5RFr2",
-   "published_sha256": "51d4e58e37c82fc502ba75057a7cdedec07a43a061538e1f9d3e0fce5bab858e",
-   "published_at": "2026-11-24",
-   "jira": "MP-203"
-  },
-  {
    "slug": "market-agent",
    "source": "docs/market-agent/index.html",
    "artifact_url": "https://claude.ai/artifact/35U4jqLeGqG2VgKtsgnmXK",
-   "published_sha256": "bc1d6ce49473122d3da4aa2654b7ca02db6c766246deceac9e3e5469df4d4950",
-   "published_at": "2026-11-24",
-   "jira": "MP-203"
+   "published_sha256": "a48fc62b2a2a27e63aeef7a79061c40cd0dab0122a64b46a8037e8d092a2efdb",
+   "published_at": "2026-11-30",
+   "jira": "MP-209"
   },
   {
-   "slug": "ds-option-b-prism",
-   "source": "docs/design/prism/index.html",
-   "artifact_url": "https://claude.ai/artifact/JNjSL7QearPap1zGHBTPGu",
-   "published_sha256": "27a6b86206814d3a3d729a970ff05217281e0c28977acf3d7ba6354e46f016f0",
-   "published_at": "2026-11-24",
-   "jira": "MP-66"
-  },
-  {
-   "slug": "ds-admin",
-   "source": "docs/design/admin/index.html",
-   "artifact_url": "https://claude.ai/artifact/TSrmRb5RpjhGE1iqrZkejf",
-   "published_sha256": "829163788db625584805e78cb7b863a5d1a7dacc2a8045c5b530b94e42769355",
-   "published_at": "2026-11-24",
-   "jira": "MP-66"
+   "slug": "architecture-explainer",
+   "source": "docs/architecture-explainer/index.html",
+   "artifact_url": "https://claude.ai/artifact/JLvu61vugzR6ydEkQ5RFr2",
+   "published_sha256": "e44e345e1289110d8535a46bbad0849521832c9d549dd82d8ef45a7eee6bade3",
+   "published_at": "2026-11-30",
+   "jira": "MP-209"
   },
   {
    "slug": "ds-journeys",
    "source": "docs/design/journeys/index.html",
    "artifact_url": "https://claude.ai/artifact/UXvLXTKyH9zd1r7CtXG2Kq",
-   "published_sha256": "6cfcb3a1b2d1f19622245c1a90169f0af740f54dbf0f84e47ae9787e7fa5c982",
-   "published_at": "2026-11-24",
-   "jira": "MP-205"
+   "published_sha256": "615681d15718338b0ee2c7faa98fe79e2a04f2031ddd58b82fd7c02846d4f09d",
+   "published_at": "2026-11-30",
+   "jira": "MP-209"
+  },
+  {
+   "slug": "ds-admin",
+   "source": "docs/design/admin/index.html",
+   "artifact_url": "https://claude.ai/artifact/TSrmRb5RpjhGE1iqrZkejf",
+   "published_sha256": "deef8b809b3ae694e2b8ef60d027ddaa22434c93ecaa2181dbd2db0aca44a8de",
+   "published_at": "2026-11-30",
+   "jira": "MP-209"
+  },
+  {
+   "slug": "ds-option-b-prism",
+   "source": "docs/design/prism/index.html",
+   "artifact_url": "https://claude.ai/artifact/JNjSL7QearPap1zGHBTPGu",
+   "published_sha256": "e416a2d807c4c5ce843e48e110af5265fc11f2adbccfefc6308b5b0307163d72",
+   "published_at": "2026-11-30",
+   "jira": "MP-209"
   }
  ]
 }

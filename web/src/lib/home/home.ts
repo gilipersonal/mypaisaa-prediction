@@ -145,12 +145,12 @@ export function freshOf(st: DesignState): Fresh[] {
 /* ---------- the cost pill (shell.js: PILLM, costPillOf; Prism: costPill) ---------- */
 /** The month as Cost states it: [committed, its word, its status, the forecast]. */
 export const PILLM: Record<DesignState, readonly [string, string, string, string]> = {
-  default: ['46.42', 'committed so far', 'On plan', 'up to £59.73'],
-  loading: ['46.42', 'committed so far', 'Refreshing · last good 22:15', 'up to £59.73'],
-  empty: ['27.84', 'committed so far', 'New month', 'up to £59.73, the plan'],
-  error: ['37.69', 'last reconciled', 'Stale · 39 h old', 'up to £59.73, estimated only'],
-  stale: ['46.42', 'committed so far', 'Billing 39 h old', 'up to £59.73'],
-  offline: ['46.42', 'committed so far', 'Offline · from 22:15', 'up to £59.73']
+  default: ['47.22', 'committed so far', 'On plan', 'up to £61.05'],
+  loading: ['47.22', 'committed so far', 'Refreshing · last good 22:15', 'up to £61.05'],
+  empty: ['27.84', 'committed so far', 'New month', 'up to £61.05, the plan'],
+  error: ['38.44', 'last reconciled', 'Stale · 39 h old', 'up to £61.05, estimated only'],
+  stale: ['47.22', 'committed so far', 'Billing 39 h old', 'up to £61.05'],
+  offline: ['47.22', 'committed so far', 'Offline · from 22:15', 'up to £61.05']
 };
 export interface Pill {
   /** What shows, in order; a part marked sr is read, not shown. */

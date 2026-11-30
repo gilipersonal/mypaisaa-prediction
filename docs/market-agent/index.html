@@ -690,7 +690,7 @@ footer p { max-width: 90ch; }
       <rect class="boxa" x="770" y="520" width="196" height="88" rx="14"/>
       <text class="t" x="786" y="546">SageMaker training</text>
       <text class="s" x="786" y="565">CPU, network isolated,</text>
-      <text class="s" x="786" y="582">2 campaigns a month</text>
+      <text class="s" x="786" y="582">4 campaigns a month</text>
       <text class="k" x="786" y="600">ARC-04 · POLICY-008</text>
       <path class="ar" d="M868,500 L868,518" marker-start="url(#ah)" marker-end="url(#ah)"/>
 
@@ -833,7 +833,7 @@ footer p { max-width: 90ch; }
     </div>
     <div class="tgchat" aria-label="Illustrative request in the MyPrediction app's chat, asking the owner about a paid source">
       <div class="tg-head"><span class="tg-av">£</span><div>MyPrediction<small>app chat · data health · illustrative</small></div></div>
-      <div class="tg-bub"><b>Data health asks</b><br>Grow 55 returned no NAV for your UK fund in its first-month test, so it is valued from your statements. EODHD's fund listing has a daily NAV.<br><b>Switch on EODHD at £19.99 a month?</b><br><span class="tg-sub">This month's plan: £54.73, then about £74.72, just under the £75 reduce line.<br>Undo: switch it off; nothing else changes.</span><div class="tg-time">08:02</div></div>
+      <div class="tg-bub"><b>Data health asks</b><br>Grow 55 returned no NAV for your UK fund in its first-month test, so it is valued from your statements. EODHD's fund listing has a daily NAV.<br><b>Switch on EODHD at £19.99 a month?</b><br><span class="tg-sub">This month's plan: £56.05, then about £76.04, over the £75 reduce line.<br>Undo: switch it off; nothing else changes.</span><div class="tg-time">08:02</div></div>
       <div class="tg-btns two"><span class="tg-btn">Approve</span><span class="tg-btn">Reject</span><span class="tg-btn">Why?</span><span class="tg-btn">Later</span></div>
     </div>
   </div>
@@ -1140,7 +1140,7 @@ footer p { max-width: 90ch; }
     <div class="mh"><h3>5 · Direction and range</h3><span class="ph">F5 · PROPOSED</span></div>
     <div class="g2" style="margin-top:4px">
       <dl><dt>Asks</dt><dd>For each horizon: the chance of being up, the likely range (10th, 50th and 90th percentile, an 80% central interval, not a guaranteed bound), and the main drivers.</dd>
-      <dt>Method</dt><dd>A rung at a time. R0: the zero-return baseline and the historical return distribution. R1: ridge regression for returns and logistic classifiers for events. R2: histogram gradient-boosted mean, quantile and event models. A sigmoid map, fitted on its own chronological block, calibrates each event. Conformal intervals are retained but not the first choice. As in MA, the R2 model may combine the other modules' outputs (regime, risk, similar days, event studies, patterns) and the matched news as inputs, each admitted only when an ablation shows it adds value (SCI-06; <span class="ph">PROPOSED · adapted from MA</span>). It is refitted on a monthly schedule inside the two campaigns a month, and each refit is a new candidate for the owner. Each version is a <code>ModelVersion</code> record with its test scores.</dd>
+      <dt>Method</dt><dd>A rung at a time. R0: the zero-return baseline and the historical return distribution. R1: ridge regression for returns and logistic classifiers for events. R2: histogram gradient-boosted mean, quantile and event models. A sigmoid map, fitted on its own chronological block, calibrates each event. Conformal intervals are retained but not the first choice. As in MA, the R2 model may combine the other modules' outputs (regime, risk, similar days, event studies, patterns) and the matched news as inputs, each admitted only when an ablation shows it adds value (SCI-06; <span class="ph">PROPOSED · adapted from MA</span>). It is refitted on a monthly schedule inside the four campaigns a month, and each refit is a new candidate for the owner. Each version is a <code>ModelVersion</code> record with its test scores.</dd>
       <dt>Status</dt><dd><span class="ph">PROPOSED</span> The least reliable piece; it does the least.</dd>
       <dt>Trust</dt><dd><span class="trust" aria-label="Expected trust: Modest, the least reliable piece"><i class="on"></i><i></i><i></i><span>Modest, the least reliable piece</span></span></dd></dl>
       <div>
@@ -1186,10 +1186,10 @@ footer p { max-width: 90ch; }
       <h3>Where it runs</h3>
       <ul class="list small">
         <li>Daily forecasts run in a <span class="aws">Lambda</span> from approved, versioned artefacts, coordinated by Lambda Durable Functions in Python. No always-on endpoint.</li>
-        <li>Training runs in capped <span class="aws">SageMaker</span> CPU jobs: at most two campaigns a month across dev and prod, each one declared task, horizon and market group, with up to 96 fits and 6 instance-hours (POLICY-008, OWNER-SELECTED). Baselines run in ordinary compute.</li>
+        <li>Training runs in capped <span class="aws">SageMaker</span> CPU jobs: at most four campaigns a month across dev and prod (owner, 30 Nov 2026, replacing POLICY-008's two), each one declared task, horizon and market group, with up to 96 fits and 6 instance-hours (OWNER-SELECTED). Baselines run in ordinary compute.</li>
         <li>Daily grading and the in-band calibration adjustments are deterministic code in an ordinary Lambda: no training job and no agent. A one-off backfill of event history (GDELT, rights unverified) would run as a capped job, as in MA (<span class="ph">PROPOSED</span>).</li>
         <li>Artefacts sit in private S3, behind <code>ModelVersion</code> records: task, horizon, training cutoff, folds, calibrator, scores and state.</li>
-        <li>The 12 training instance-hours a month cost about $1.38 at the Virginia ml.m5.large rate of $0.115 an hour. Claude routes are priced in the cost model, inside the £100 all-in ceiling.</li>
+        <li>The 24 training instance-hours a month (20 prod, 4 dev) cost about $2.76 at the Virginia ml.m5.large rate of $0.115 an hour. Claude routes are priced in the cost model, inside the £100 all-in ceiling.</li>
       </ul>
     </div>
   </div>
@@ -1744,9 +1744,9 @@ footer p { max-width: 90ch; }
     </div>
     <div class="card">
       <p class="over">Expected · Virginia, Grow 55 in prod, Basic in dev</p>
-      <h3>About £46.48 a month, or £54.73 with Claude</h3>
+      <h3>About £47.81 a month, or £56.05 with Claude</h3>
       <p class="small ink2">From the MP-10 twelve-month cash view, taken forward in MP-29. Cash counts in the month an invoice is due.</p>
-      <div class="meter" role="img" aria-label="Expected all-in spend of £54.73 with Claude option A against the £100 ceiling, with steps at £60, £75 and £85."><span class="fill" style="width:54.73%"></span><span class="lim" style="left:60%"></span><span class="lim" style="left:75%"></span><span class="lim" style="left:85%"></span><span class="lim" style="left:100%"></span></div>
+      <div class="meter" role="img" aria-label="Expected all-in spend of £56.05 with Claude option A against the £100 ceiling, with steps at £60, £75 and £85."><span class="fill" style="width:56.05%"></span><span class="lim" style="left:60%"></span><span class="lim" style="left:75%"></span><span class="lim" style="left:85%"></span><span class="lim" style="left:100%"></span></div>
       <div class="band-l" aria-hidden="true"><span style="left:0;transform:none">£0</span><span style="left:60%">£60</span><span style="left:75%">£75</span><span style="left:85%">£85</span><span style="left:100%;transform:translateX(-100%)">£100</span></div>
       <ul class="list small" style="margin-top:0">
         <li><strong>£60</strong>: the owner is warned in the app.</li>
@@ -1764,7 +1764,7 @@ footer p { max-width: 90ch; }
       <tbody>
         <tr><td>Twelve Data Grow 55 for prod, $29 <span class="key">OWNER-SELECTED</span></td><td>£27.84</td><td>data, ≤ £30</td></tr>
         <tr><td>Twelve Data Basic for dev; Yahoo Finance alongside</td><td>£0</td><td>data</td></tr>
-        <tr><td>AWS, both accounts in Virginia: Lambda and durable functions, SQS, DynamoDB, S3, CloudFront, Cognito, capped SageMaker campaigns</td><td>£18.64 ($19.42) a month; the domain is renewed outside MP</td><td>AWS, ≤ £22, leaving £3.36</td></tr>
+        <tr><td>AWS, both accounts in Virginia: Lambda and durable functions, SQS, DynamoDB, S3, CloudFront, Cognito, capped SageMaker campaigns</td><td>£19.97 ($20.80) a month; the domain is renewed outside MP</td><td>AWS, ≤ £22, leaving £2.03</td></tr>
         <tr><td>Of which telemetry: logs, 12 custom metrics, 8 alarms, X-Ray</td><td>about £4.74</td><td>the AWS figure</td></tr>
         <tr><td>Claude, option A: Haiku triage, Opus on at most three events a day, both batched; Sonnet live</td><td>£8.24 in a normal month, about £13.24 with the top-5 scan</td><td>Claude, ≤ £15</td></tr>
         <tr><td>SSM Parameter Store SecureString secrets</td><td>£0, no per-secret fee</td><td>AWS</td></tr>
@@ -1772,9 +1772,9 @@ footer p { max-width: 90ch; }
         <tr><td>GitHub Actions</td><td>£0 planned; about £3 at worst</td><td>the free allowance</td></tr>
         <tr><td>Daily grading and in-band calibration: ordinary Lambda runs, no training job</td><td>inside the AWS figure</td><td>AWS</td></tr>
         <tr><td>Not in the model yet: Terraform state buckets; internet data out</td><td>a few pence; about $0.16</td><td>AWS</td></tr>
-        <tr><td><strong>Total, Claude off</strong></td><td><strong>£46.48</strong></td><td>under £70 every month</td></tr>
-        <tr><td><strong>Total, Claude option A</strong></td><td><strong>£54.73</strong></td><td>under £70 every month</td></tr>
-        <tr><td>The Apple Developer fee month, only once the Developer Program is bought ($99 a year); not planned for now (owner, 3 Nov 2026)</td><td>about £141.52, or £149.77 with Claude</td><td>the one allowed exception</td></tr>
+        <tr><td><strong>Total, Claude off</strong></td><td><strong>£47.81</strong></td><td>under £70 every month</td></tr>
+        <tr><td><strong>Total, Claude option A</strong></td><td><strong>£56.05</strong></td><td>under £70 every month</td></tr>
+        <tr><td>The Apple Developer fee month, only once the Developer Program is bought ($99 a year); not planned for now (owner, 3 Nov 2026)</td><td>about £142.85, or £151.09 with Claude</td><td>the one allowed exception</td></tr>
       </tbody>
     </table>
   </div>

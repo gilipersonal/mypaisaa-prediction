@@ -400,9 +400,9 @@ def budget() -> tuple[str, int, int, float, float]:
             f'<text x="{X(gbp)}" y="{122 - 18 * (i % 2)}" text-anchor="middle" fill="{C[col]}" font-size="12" font-weight="700">£{gbp} {label}</text></g>'
         )
     scenarios = [  # the owner's selection: Virginia, Grow 55 (costs/specification.md)
-        ("An ordinary month, Claude off", 46.48, "mint"),
-        ("Claude option A, with the top-5 scan at its £5 cap", 59.73, "mint"),
-        ("The Apple fee month, only if the owner joins: the one allowed exception", 141.52, "rose"),
+        ("An ordinary month, Claude off", 47.81, "mint"),
+        ("Claude option A, with the top-5 scan at its £5 cap: past the £60 warning", 61.05, "saffron"),
+        ("The Apple fee month, only if the owner joins: the one allowed exception", 142.85, "rose"),
     ]
     bars = ""
     for i, (label, gbp, col) in enumerate(scenarios):
@@ -1228,7 +1228,7 @@ def perimeter_layers() -> tuple[str, int, int, float, float]:
     def X(gbp: float) -> float:
         return x0 + gbp * s
 
-    base = 18.64
+    base = 19.97
     bars_in = [  # label, extra on the baseline, colour, time
         ("Baseline perimeter, no VPC", 0.0, "mint", 0.9),
         ("L1 private jobs only", 0.0, "mint", 4.4),
@@ -1284,7 +1284,7 @@ def perimeter_layers() -> tuple[str, int, int, float, float]:
   <g class="rise" {at(7.6)}>
     <text x="{x0}" y="486" fill="{C['text']}" font-size="14" font-weight="700">The perimeter itself costs about £0;</text>
     <text x="{x0}" y="506" fill="{C['muted']}" font-size="13">its KMS keys are already in the cost model.</text>
-    <text x="{x0}" y="534" fill="{C['text']}" font-size="14" font-weight="700">The baseline leaves £3.36 of the £22 AWS share.</text>
+    <text x="{x0}" y="534" fill="{C['text']}" font-size="14" font-weight="700">The baseline leaves £2.03 of the £22 AWS share.</text>
     <text x="{x0}" y="554" fill="{C['muted']}" font-size="13">Every paid step overruns it. L3 and L4 alone pass £100.</text>
     <text x="{x0}" y="582" fill="{C['muted']}" font-size="13">The cost-guard SCP denies NAT and endpoints until an ADR lifts it.</text>
   </g>

@@ -26,22 +26,24 @@ export default {
     for (const [o, s, step] of [['a', 'aa-budget', 'aa-budget-step'], ['b', 'ab-budget', 'ab-budget-step']]) {
       each({ journey: 'approvals', option: o, screen: s, state: 'default' }, (v, at) => {
         const w = `${s} ${at.surface}`;
-        for (const re of [/Raise the warning line/, /£60 to £65 · code drafted this · cost month, day 18 of 30/, /Code drafted/, /You decide/, /Cost a month £0/, /How to roll it back A new version/, /A rollback makes v4 equal to v2/, /The £100 ceiling, the £70 plan, the £30 reserve, £75, £85 and the £15 kept above £85 stay as they are/, /needs a fresh sign-in/, /Proposed · CT-13 How code sizes a raise is not recorded/]) has(v.text, re, `${w}: ${re}`);
+        for (const re of [/Raise the warning line/, /£60 to £67 · code drafted this · cost month, day 18 of 30/, /Code drafted/, /You decide/, /Cost a month £0/, /How to roll it back A new version/, /A rollback makes v4 equal to v2/, /The £100 ceiling, the £70 plan, the £30 reserve, £75, £85 and the £15 kept above £85 stay as they are/, /needs a fresh sign-in/, /Proposed · CT-13 How code sizes a raise is not recorded/]) has(v.text, re, `${w}: ${re}`);
         must(live(v.html, 'Approve') && live(v.html, 'Refuse'), `${w}: the decision is not live`);
-        // the figures beside their inputs are computed from them (lesson 37): £65 clears the adverse month, £64.89, and the forecast sits £5.27 under it
+        // the figures beside their inputs are computed from them (lesson 37): £67 clears the adverse month, £66.34, and the forecast sits £5.95 under it
+        // (MP-209: four campaigns a month, 24 training instance-hours, took the forecast £1.05 past £60)
         const fc = pounds(v.text.match(/forecast for the month is up to (£[\d.]+)/)[1]), adv = pounds(v.text.match(/the scan at its cap reach (£[\d.]+)/)[1]);
-        must(fc === 59.73 && adv === 64.89, `${w}: the inputs moved: ${fc}, ${adv}`);
-        must(Math.ceil(adv) === 65 && adv > 60, `${w}: £65 is not the first whole pound above the adverse month`);
-        has(v.text, new RegExp(`£${(65 - fc).toFixed(2)} under it`), `${w}: the margin is not computed from the forecast`);
-        has(v.text, new RegExp(`${Math.round((60 - fc) * 100)}p from the line`), `${w}: the distance to £60 is not computed`);
+        must(fc === 61.05 && adv === 66.34, `${w}: the inputs moved: ${fc}, ${adv}`);
+        must(Math.ceil(adv) === 67 && adv > 60, `${w}: £67 is not the first whole pound above the adverse month`);
+        has(v.text, new RegExp(`Why £${Math.ceil(adv)} .*£${Math.ceil(adv)} is the first whole pound above it`), `${w}: the raise is not the first whole pound above the adverse month`);
+        has(v.text, new RegExp(`£${(67 - fc).toFixed(2)} under it`), `${w}: the margin is not computed from the forecast`);
+        has(v.text, new RegExp(`£${(fc - 60).toFixed(2)} past the line`), `${w}: the distance past £60 is not computed`);
         n++;
       });
       // the inputs are the cost journey's own: the forecast on day 18 and the adverse month
-      has(view('cost', 'a', 'cost-a-month', 'web', 'default').text, /Forecast up to £59\.73/, 'the cost journey no longer shows £59.73');
-      has(view('cost', 'a', 'cost-a-fit', 'web', 'default').text, /reach £64\.89/, 'the cost journey no longer shows the adverse month');
+      has(view('cost', 'a', 'cost-a-month', 'web', 'default').text, /Forecast up to £61\.05/, 'the cost journey no longer shows £61.05');
+      has(view('cost', 'a', 'cost-a-fit', 'web', 'default').text, /reach £66\.34/, 'the cost journey no longer shows the adverse month');
       each({ journey: 'approvals', option: o, screen: step, state: 'default' }, (v, at) => {
         must(v.html.includes('aria-modal="true"'), `${step} ${at.surface}: no sheet`);
-        for (const re of [/Approve with a fresh sign-in/, /Drafted by Code/, /Change £60 to £65/, /Current version Budgets v2/, /Expires Tomorrow, 18:00/]) has(v.text, re, `${step} ${at.surface}: ${re}`);
+        for (const re of [/Approve with a fresh sign-in/, /Drafted by Code/, /Change £60 to £67/, /Current version Budgets v2/, /Expires Tomorrow, 18:00/]) has(v.text, re, `${step} ${at.surface}: ${re}`);
         must(live(v.html, 'Continue with passkey'), `${step} ${at.surface}: the step-up cannot be pressed`);
       });
       // a proposal never flips, in any state

@@ -1,13 +1,13 @@
 {
  "slug": "rec-perimeter",
  "page_id": "6390123",
- "version": 7,
- "sent_sha256": "298a70c1ad17c5f38fdfc0800c4eb8d338939eb2a3538c023c10ac1b2383059b",
- "readback_sha256": "1f2a45f8a88f851280d18b95a47cdcf6094a1e69e729d40104eebefa94e63deb",
- "canonical_sha256": "39a9bdcd980a0bf9a3694f0eeb121bf989e4c1442a502b1f0d114bb4f70a8702",
+ "version": 8,
+ "sent_sha256": "2f65a7b993f37bf74ce7eef3dfa41810dd375ae16e45be2b4f8f80613198138e",
+ "readback_sha256": "c3da4e9c6d5fc23d565e92ab3be748eb7c072f09e95ae8e59744711076c4e71e",
+ "canonical_sha256": "2db8e42b5d3f27afca4026234666b177fdf9845b1102543c653be8cb5db08742",
  "parts": 640,
  "verdict": "match",
  "differences": [],
  "id_checked": true,
- "read_at": "2026-11-24T11:19:48Z"
+ "read_at": "2026-11-30T21:42:50Z"
 }

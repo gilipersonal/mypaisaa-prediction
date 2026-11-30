@@ -162,8 +162,10 @@ every transform, imputer and calibrator fitted inside its training fold, and lab
 
 Scores report hit rate alongside calibration, error, interval coverage, turnover and the benchmark. Ranked actions
 combine growth, protection and opportunity at 35, 40 and 25, and only when all three are eligible; a missing score is
-neither zero nor a reason to reweight. Training is capped at two campaigns a month across dev and prod, each at most
-96 fits and six training-instance hours.
+neither zero nor a reason to reweight. Training is capped at four campaigns a month across dev and prod, each at most
+96 fits and six training-instance hours, 384 fits and 24 instance-hours a month in all (owner, 30 November 2026,
+MP-209; this replaces two campaigns). Indicator predictions that have not qualified show only on the Indicators
+screens, labelled Experimental, and never in the ranking, alerts, briefings or the track record (MP-208).
 
 **Event and analog research (F4), owner, 3 November 2026:** the first event wave covers all seven event kinds: rate
 surprises, inflation surprises, tariffs, conflict, earnings, OPEC+ decisions and elections, across the US, UK and India,
@@ -273,8 +275,9 @@ the lag stated: internal estimates live, Anthropic usage every six hours, AWS bi
 
 The ceiling is £100 a month all-in, planned as £70 of operation and a £30 reserve, warning at £60, reducing optional
 work at £75 and pausing it at £85. These controls cannot stop every AWS charge instantly, so hard caps on requests,
-concurrency, timeouts and retention back them. With the owner's choices a month is about £46.48, or £54.73 with Claude on,
-plus up to £5 for the top-5 scan (at most £59.73);
+concurrency, timeouts and retention back them. With the owner's choices a month is about £47.81, or £56.05 with Claude on,
+plus up to £5 for the top-5 scan (at most £61.05, which passes the £60 warning; the owner accepted that with 24 training
+hours a month on 30 November 2026, MP-209);
 [TECH-STACK.md](TECH-STACK.md#9-monthly-cost) shows the earlier drafts and why Grow 55 fits.
 
 **The owner's cost picks, 5 November 2026 (MP-184):** OWN-36 "Cut in a set order": the option read "Code cuts backfills first, then challenger models, then Claude jobs, and says which step it reached." OWN-25 "Daily forecasts keep running": the option read "At £85 optional paid work stops and daily forecasts carry on. Cost paused shows only where a forecast needs that paid work." MP40-Q6 "Approve all three": the option read "Past 36 hours relevant optional work waits. Credit counts only with proof under 30 minutes old. The £15 above the £85 pause stays for sign-in, ledger reads, audit and recovery." The owner, 5 November 2026 (MP-184), asked whether daily forecasts run inside the £15 kept above £85: "Yes, add them". The list of what the £15 covers now also holds daily forecasts.

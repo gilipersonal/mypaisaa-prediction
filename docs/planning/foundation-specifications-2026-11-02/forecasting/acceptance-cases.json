@@ -308,13 +308,14 @@
       "title": "All fits spend one project cap",
       "given": "A92fit scalar campaign and attempt three quantile heads",
       "when": "Attempt replay retries/newheads/devprod campaign",
-      "then": "Count all learnedfits including R1linear/logit baselines; stop at96percampaign,192permonth and two campaigns acrossdev/prod; never multiply bysevenhorizons silently.",
+      "then": "Count all learnedfits including R1linear/logit baselines; stop at96percampaign,384 per month and four campaigns across dev/prod (owner, 30 Nov 2026, MP-209); never multiply bysevenhorizons silently.",
       "later_test_status": "not_run_specification_only",
       "contract": "CT-15",
       "delivery_tasks": [
         "MP-21",
         "MP-24"
-      ]
+      ],
+      "superseded_2026_11_30_then": "Count all learnedfits including R1linear/logit baselines; stop at96percampaign,192permonth and two campaigns acrossdev/prod; never multiply bysevenhorizons silently."
     },
     {
       "id": "SCI-05-AC04",

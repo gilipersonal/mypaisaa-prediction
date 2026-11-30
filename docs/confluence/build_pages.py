@@ -428,7 +428,7 @@ def rec_forecast(s: str) -> str:
                 ["R1 regularised", "Ridge for returns, logistic for events", "Fold-local transforms, purge and embargo, matured labels"],
                 ["R2 challengers", "Histogram gradient-boosted, quantile and event models", "Beat the baseline, then shadow, then owner promotion"]])
             + ul(["Never a random split: walk-forward folds sized to the horizon.",
-                  "Two experiment campaigns a month at most across dev and prod, each up to 96 fits and 6 instance-hours (POLICY-008).",
+                  "Four experiment campaigns a month at most across dev and prod, each up to 96 fits and 6 instance-hours, 24 instance-hours a month in all (POLICY-008 as raised by the owner, 30 November 2026, MP-209).",
                   "The combined score needs all three of growth, protection and opportunity at 35, 40 and 25 (POLICY-006).",
                   "An affected scope pauses itself on an approved trigger and restarts only with the owner's approval (POLICY-003).",
                   "Bounded self-correction (owner, 3 November 2026): code, never an agent, makes small calibration and weighting adjustments inside bands the owner approved on 3 November 2026 (at most 5 percentage points a week on a probability, 10% a month on a signal\'s weight), and rolls back automatically if scores worsen. New models need 8 weeks in shadow and the owner\'s yes; a promoted model that slips reverts by itself and notifies the owner.",
@@ -538,9 +538,9 @@ def rec_cost(s: str) -> str:
             + gif(s, "budget", "The ceiling, the £70 plan and the selected months.")
             + table(["Part of the £70 plan", "Up to"], [["Market data", "£30"], ["AWS, both accounts", "£22"], ["Claude and evaluations", "£15"], ["Forecast and price uncertainty", "£3"]])
             + table(["Month, Virginia, Grow 55 (cost specification)", "Cash in the month"], [
-                ["An ordinary month, Claude off", "£46.48"], ["An ordinary month, Claude option A", "£54.73"],
-                ["Either, with the top-5 scan at its £5 cap", "£51.48 or £59.73"],
-                ["The Apple fee month, only if the owner joins (the one allowed exception)", "about £141.52 or £149.77, over the ceiling"]])
+                ["An ordinary month, Claude off", "£47.81"], ["An ordinary month, Claude option A", "£56.05"],
+                ["Either, with the top-5 scan at its £5 cap", "£52.81 or £61.05 (the latter past the £60 warning, accepted by the owner, 30 November 2026)"],
+                ["The Apple fee month, only if the owner joins (the one allowed exception)", "about £142.85 or £151.09, over the ceiling"]])
             + ul(["Warn at £60, reduce optional work at £75, pause it at £85.",
                   "The owner's picks of 5 November 2026 (MP-184): OWN-36 &quot;Cut in a set order&quot;: the option read &quot;Code cuts backfills first, then challenger models, then Claude jobs, and says which step it reached.&quot; OWN-25 &quot;Daily forecasts keep running&quot;: the option read &quot;At £85 optional paid work stops and daily forecasts carry on. Cost paused shows only where a forecast needs that paid work.&quot; MP40-Q6 &quot;Approve all three&quot;: the option read &quot;Past 36 hours relevant optional work waits. Credit counts only with proof under 30 minutes old. The £15 above the £85 pause stays for sign-in, ledger reads, audit and recovery.&quot;",
                   "The owner, 5 November 2026 (MP-184), asked whether daily forecasts run inside the £15 kept above £85: &quot;Yes, add them&quot;. The list of what the £15 covers now also holds daily forecasts.",
@@ -663,7 +663,7 @@ def rec_observability(s: str) -> str:
                 ["X-Ray traces read", "$0.50 per million", "30,000", "10,000", "$0.020"],
                 ["<strong>Total</strong>", "", "", "", "<strong>$4.94, about £4.74</strong>"]])
             + cols(card("bar_chart", "#DEEBFF", "Against the £22",
-                        "About a fifth of the £22 AWS share. It is already counted inside the cost model's AWS total of $19.42 (£18.64), which leaves £3.36. "
+                        "About a fifth of the £22 AWS share. It is already counted inside the cost model's AWS total of $20.80 (£19.97, with 24 training hours a month), which leaves £2.03. "
                         "Custom metrics are three quarters of it: dropping dev's four saves about £1.15."),
                    card("gift", "#E3FCEF", "What is free",
                         "Powertools, OpenTelemetry and the ADOT layer are free; they add a few cents of Lambda time by estimate. A CloudWatch free tier would lower the total, but is not counted."))
@@ -1051,7 +1051,7 @@ def rec_apple_testing(s: str) -> str:
                 ["Apple Developer Program", "99 USD a membership year, charged in local currency at enrolment", "£95.04 in the month it is paid", lozenge("open")]])
             + panel("warning", "#FFEBE6",
                     "<p>MP counts cash in the month an invoice is due. If the owner joins, the Apple fee on top of an ordinary Grow 55 month "
-                    "makes about £141.52 with Claude off, or £149.77 with Claude on: over the £100 ceiling. "
+                    "makes about £142.85 with Claude off, or £151.09 with Claude on: over the £100 ceiling. "
                     "The owner allowed that one month a year above £100, for this fee only (2 November 2026), and has not joined for now (3 November 2026). "
                     "Push, Sign in with Apple and passkeys on a real device most likely need the membership too, so this is a cost of the Apple door itself, not only of TestFlight.</p>")
             + "<p>The repository is public, so GitHub's standard runners, macOS included, cost nothing (GitHub docs, checked 24 November 2026). "
@@ -1144,11 +1144,11 @@ def rec_perimeter(s: str) -> str:
                 ["L3 Managed lockdown", "$36.73", "$73.23", "$109.77 (£105.38)", "$120.75 (£115.92)"],
                 ["L4 Strict lockdown", "$65.98", "$131.68", "$197.43 (£189.53)", "$217.17 (£208.48)"]])
             + table(["Against the budget", "Virginia", "London"], [
-                ["Baseline AWS, both accounts (cost specification)", "£18.64", "£19.11"],
-                ["Left in the £22 AWS share", "£3.36", "£2.89"],
+                ["Baseline AWS, both accounts (cost specification, 24 training hours a month)", "£19.97", "£20.64"],
+                ["Left in the £22 AWS share", "£2.03", "£1.36"],
                 ["Cheapest paid step: L2 with one zone in each account", "£14.12", "£15.02"],
-                ["The ordinary month (Grow 55, Claude off), plus L2 (dev 1 zone, prod 2 zones)", "£46.48 + £21.19 = £67.67, past the £60 warning", "£46.95 + £22.53 = £69.48, past the warning"]])
-            + ul(["The baseline leaves about £3 of the £22 AWS share, so every paid step overruns it. L3 and L4 alone pass the £100 ceiling, whatever data plan is chosen.",
+                ["The ordinary month (Grow 55, Claude off), plus L2 (dev 1 zone, prod 2 zones)", "£47.81 + £21.19 = £69.00, past the £60 warning", "£48.48 + £22.53 = £71.01, past the £70 plan"]])
+            + ul(["The baseline leaves about £2 of the £22 AWS share, so every paid step overruns it. L3 and L4 alone pass the £100 ceiling, whatever data plan is chosen.",
                   "The floor is fixed: a NAT Gateway or an endpoint bills every hour it exists, busy or idle.",
                   "Not priced here: a DNS firewall, AWS WAF, GuardDuty, flow logs and a network firewall. Each is its own costed decision.",
                   "Not offered: IPv6-only egress through a free egress-only gateway. It works only if every destination answers on IPv6, which is unverified."])
@@ -1158,7 +1158,7 @@ def rec_perimeter(s: str) -> str:
                 "Interface endpoint: $0.01 per zone-hour in Virginia, $0.011 in London, plus $0.01 per GB. Gateway endpoints for S3 and DynamoDB: no charge.",
                 "NAT instance: t4g.nano at $0.0042 an hour in Virginia, $0.0047 in London; an 8 GB gp3 disk at $0.08 or $0.0928 per GB-month; one public IPv4 address.",
                 "Assumed traffic: 5 GB a month through the NAT in prod and 1 GB in dev; four interface endpoints. More traffic adds per-GB charges.",
-                "Baseline AWS run rates are the cost specification's: $19.42 in Virginia and $19.90 in London, with no free tier deducted."]))
+                "Baseline AWS run rates are the cost specification's: $20.80 in Virginia and $21.50 in London (24 training hours a month, owner, 30 November 2026), with no free tier deducted."]))
 
             + "<h2>🧭 The recommendation</h2>"
             + panel("white_check_mark", "#E3FCEF", "<p>Build the baseline perimeter, with no VPC (N0). "

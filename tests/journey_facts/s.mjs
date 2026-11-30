@@ -4,7 +4,7 @@ const PHONES = ['iphone', 'pwa'];
 const OVER_SCREENS = [['a', 'cost-a-warned'], ['a', 'cost-a-reduced'], ['a', 'cost-a-paused'], ['b', 'cost-b-warned'], ['b', 'cost-b-reduced'], ['b', 'cost-b-paused']];
 const count = (s, re) => (s.match(re) || []).length;
 const here = (at) => `${at.screen} ${at.surface} ${at.state}`;
-// money() draws a rolling figure twice and its pence apart, so "£37 £37 .69" in the text is the amount £37.69
+// money() draws a rolling figure twice and its pence apart, so "£38 £38 .44" in the text is the amount £38.44
 const amounts = (t) => t.replace(/£([\d,]+) £\1 \.(\d\d)/g, '£$1.$2');
 const SURFACES = ['iphone', 'ipad', 'web', 'pwa'];
 const STATES = ['default', 'loading', 'empty', 'error', 'stale', 'offline', 'noModel', 'disagreement', 'abstention'];
@@ -16,7 +16,7 @@ const percents = (t) => t.match(/[+−]\d+(?:\.\d+)?%/g) || [];
 // the pill as a reader sees it, with the words only a screen reader hears taken out
 const pillOf = (html) => (html.match(/<button class="chip glass cost-pill"[\s\S]*?<\/button>/) || [''])[0];
 const shown = (pill) => pill.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<span class="sr">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const PILL = { default: '£46 of £100', loading: 'Last good £46', empty: '£28 of £100', error: '£38 · collector failed', stale: '£46 · billing 39 h old', offline: '£46 · saved', noModel: '£39 of £100', disagreement: '£46.73 · bill differs', abstention: '£39 · part unknown' };
+const PILL = { default: '£47 of £100', loading: 'Last good £47', empty: '£28 of £100', error: '£38 · collector failed', stale: '£47 · billing 39 h old', offline: '£47 · saved', noModel: '£40 of £100', disagreement: '£47.53 · bill differs', abstention: '£40 · part unknown' };
 // the burn-up's own scale, read from its £60 and £100 lines: where the forecast line ends, and the band at day 30
 function burnEnd(html, must, where) {
   const svg = (html.match(/<svg class="cx"[^>]*aria-label="Spend by day[\s\S]*?<\/svg>/) || [])[0];
@@ -29,13 +29,13 @@ function burnEnd(html, must, where) {
 }
 // what The lines states in each state, which Limits must state too: its own sentence, and how far the first line is
 const SAYS = {
-  default: /Forecast up to £59\.73\. That is 27p under the £60 warning/, loading: /Last good: £46\.42 committed, forecast up to £59\.73/, empty: /Only the data invoice so far/,
-  error: /The AWS collector failed at 06:10 .*the month is at least £44\.40/, stale: /AWS has sent no new bill for 39 hours\. Past 36, optional work waits/, offline: /Nothing updates until you reconnect/,
-  noModel: /so every Claude call is refused/, disagreement: /The bill counts, which takes the forecast past £60/, abstention: /stays unknown, never £0\. Its £15 allocation is held/,
+  default: /Forecast up to £61\.05\. That is £1\.05 over the £60 warning/, loading: /Last good: £47\.22 committed, forecast up to £61\.05/, empty: /Only the data invoice so far/,
+  error: /The AWS collector failed at 06:10 .*the month is at least £45\.15/, stale: /AWS has sent no new bill for 39 hours\. Past 36, optional work waits/, offline: /Nothing updates until you reconnect/,
+  noModel: /so every Claude call is refused/, disagreement: /The bill counts, which takes the forecast to £61\.36/, abstention: /stays unknown, never £0\. Its £15 allocation is held/,
 };
 const FIRST_LINE = {
-  default: /£60 Warn 27p away/, loading: /£60 Warn Last good: 27p away/, empty: /£60 Warn Plan: 27p away/, error: /£60 Warn Estimated: 27p away/, stale: /£60 Warn 27p away/, offline: /£60 Warn 27p away/,
-  noModel: /£60 Warn £13\.52 away/, disagreement: /£60 Warn Reached/, abstention: /£60 Warn Not known/,
+  default: /£60 Warn Reached/, loading: /£60 Warn Last good: reached/, empty: /£60 Warn Plan: reached/, error: /£60 Warn Estimated: reached/, stale: /£60 Warn Reached/, offline: /£60 Warn Reached/,
+  noModel: /£60 Warn £12\.19 away/, disagreement: /£60 Warn Reached/, abstention: /£60 Warn Not known/,
 };
 // where the page states the late-price rule in its own words, outside the provider chips every frame carries
 const PRICE_RULE = /(?:Late|Stale): last price|left out until|inside the freshness limit|past the freshness limit|HSBC price is (?:late|stale)/;
@@ -100,8 +100,8 @@ export default {
 
   // The collector fails: the last reconciled figure with its age and a stale label, and the sum is a floor.
   'R1-s7': ({ each, has, lacks }) => {
-    for (const [option, screen] of [['a', 'cost-a-month'], ['b', 'cost-b-burn']]) each({ journey: 'cost', option, screen, state: 'error' }, (v, at) => { has(amounts(v.text), /£37\.69/, here(at)); has(v.text, /last reconciled/, here(at)); has(v.text, /Stale · 39 h old/, here(at)); lacks(amounts(v.text), /£44\.40 last reconciled/, here(at)); });
-    each({ journey: 'cost', option: 'a', screen: 'cost-a-sources', state: 'error' }, (v, at) => { has(v.text, /At least £44\.40/, here(at)); lacks(v.text, /(?<!At least )£44\.40/, `${here(at)}: a flat sum with a part not shown`); });
+    for (const [option, screen] of [['a', 'cost-a-month'], ['b', 'cost-b-burn']]) each({ journey: 'cost', option, screen, state: 'error' }, (v, at) => { has(amounts(v.text), /£38\.44/, here(at)); has(v.text, /last reconciled/, here(at)); has(v.text, /Stale · 39 h old/, here(at)); lacks(amounts(v.text), /£45\.15 last reconciled/, here(at)); });
+    each({ journey: 'cost', option: 'a', screen: 'cost-a-sources', state: 'error' }, (v, at) => { has(v.text, /At least £45\.15/, here(at)); lacks(v.text, /(?<!At least )£45\.15/, `${here(at)}: a flat sum with a part not shown`); });
     each({ journey: 'cost', option: 'a', screen: 'cost-a-home', state: 'error', surface: PHONES }, (v, at) => has(v.text, /Stale · 39 h old/, here(at)));
   },
 
@@ -192,9 +192,9 @@ export default {
     for (const [option, screen] of [['a', 'privacy-a-devices'], ['b', 'privacy-b-devices']]) each({ journey: 'privacy', option, screen, state: 'disagreement' }, (v, at) => { has(v.text, /clears when it next connects/, here(at)); lacks(v.text, /cannot be read/, here(at)); has(v.text, /stops showing after the offline time-out/, here(at)); has(v.text, /Time-out not set · OWN-37/, here(at)); lacks(v.text, /Proposed · MP40-Q12/, here(at)); });
   },
 
-  // The fit is conditional in Ready, and the 27p margin says what it leaves out.
+  // The fit is conditional in Ready, and the £1.05 over the warning says what it leaves out (MP-209: four campaigns a month took the month past £60).
   'R1-s22': ({ each, has }) => {
-    for (const [option, screen] of [['a', 'cost-a-fit'], ['b', 'cost-b-fit']]) each({ journey: 'cost', option, screen, state: 'default' }, (v, at) => { has(v.text, /conditional on the Grow 55 checkout price, listing rights and the measured workload/, here(at)); has(v.text, /27p under the warning/, here(at)); has(v.text, /£0\.15 of data transfer/, here(at)); });
+    for (const [option, screen] of [['a', 'cost-a-fit'], ['b', 'cost-b-fit']]) each({ journey: 'cost', option, screen, state: 'default' }, (v, at) => { has(v.text, /conditional on the Grow 55 checkout price, listing rights and the measured workload/, here(at)); has(v.text, /£1\.05 over the warning/, here(at)); has(v.text, /£0\.15 of data transfer/, here(at)); });
     each({ journey: 'cost', option: 'a', screen: 'cost-a-month', state: 'default' }, (v, at) => has(v.text, /about £0\.15 of transfer/, here(at)));
   },
 
@@ -202,15 +202,15 @@ export default {
   'R1-s24': ({ each, has, lacks }) => {
     each({ journey: 'cost', option: 'a', screen: 'cost-a-month', state: 'empty' }, (v, at) => { has(v.text, /day 1 of 30/, here(at)); lacks(v.text, /day 18 of 30/, here(at)); });
     each({ journey: 'cost', option: 'b', screen: 'cost-b-burn', state: 'empty' }, (v, at) => { has(v.text, /day 1 of 30/, here(at)); lacks(v.text, /Day 18/, here(at)); });
-    each({ journey: 'cost', option: 'a', screen: 'cost-a-paused', state: 'loading' }, (v, at) => { has(v.text, /day 24 of 30/, here(at)); has(v.text, /£71\.20/, here(at)); lacks(v.text, /£46\.42/, here(at)); lacks(v.text, /day 18/, here(at)); });
-    each({ journey: 'cost', option: 'a', screen: 'cost-a-paused', state: 'empty' }, (v, at) => { has(v.text, /Committed £27\.84/, here(at)); lacks(v.text, /£46\.42/, here(at)); });
+    each({ journey: 'cost', option: 'a', screen: 'cost-a-paused', state: 'loading' }, (v, at) => { has(v.text, /day 24 of 30/, here(at)); has(v.text, /£71\.20/, here(at)); lacks(v.text, /£47\.22/, here(at)); lacks(v.text, /day 18/, here(at)); });
+    each({ journey: 'cost', option: 'a', screen: 'cost-a-paused', state: 'empty' }, (v, at) => { has(v.text, /Committed £27\.84/, here(at)); lacks(v.text, /£47\.22/, here(at)); });
   },
 
   // Figures that agree across a state.
   'R1-s26': ({ each, has, lacks }) => {
-    each({ journey: 'cost', option: 'a', screen: 'cost-a-month', state: 'disagreement' }, (v, at) => { has(v.text, /Forecast £18\.95/, here(at)); lacks(v.text, /Forecast £18\.64/, here(at)); });
+    each({ journey: 'cost', option: 'a', screen: 'cost-a-month', state: 'disagreement' }, (v, at) => { has(v.text, /Forecast £20\.28/, here(at)); lacks(v.text, /Forecast £19\.97/, here(at)); });
     each({ journey: 'cost', option: 'a', screen: 'cost-a-limits', state: 'abstention' }, (v, at) => { lacks(v.text, /Not reached/, here(at)); has(v.text, /Not known/, here(at)); });
-    each({ journey: 'privacy', option: 'a', screen: 'privacy-a-centre', state: 'default' }, (v, at) => { lacks(v.text, /Forecast passed £60/, here(at)); has(v.text, /Forecast up to £59\.73/, here(at)); });
+    each({ journey: 'privacy', option: 'a', screen: 'privacy-a-centre', state: 'default' }, (v, at) => { lacks(v.text, /Forecast passed £60/, here(at)); has(v.text, /Forecast up to £61\.05/, here(at)); });
   },
 
   // The meter does not reuse the US and UK colours of the allocation bar.
@@ -397,9 +397,9 @@ export default {
 
   // The log dates a figure by where it stops, as the burn-up does.
   'R3-s14': ({ each, has, lacks }) => {
-    each({ journey: 'cost', option: 'b', screen: 'cost-b-log', state: 'error' }, (v, at) => { has(v.text, /Last reconciled November · day 16 of 30 £37\.69/, here(at)); lacks(v.text, /day 18 of 30/, here(at)); });
+    each({ journey: 'cost', option: 'b', screen: 'cost-b-log', state: 'error' }, (v, at) => { has(v.text, /Last reconciled November · day 16 of 30 £38\.44/, here(at)); lacks(v.text, /day 18 of 30/, here(at)); });
     each({ journey: 'cost', option: 'b', screen: 'cost-b-burn', state: 'error' }, (v, at) => has(v.text, /Figures stop at 16 Nov/, here(at)));
-    each({ journey: 'cost', option: 'b', screen: 'cost-b-log', state: 'default' }, (v, at) => has(v.text, /Committed so far November · day 18 of 30 £46\.42/, here(at)));
+    each({ journey: 'cost', option: 'b', screen: 'cost-b-log', state: 'default' }, (v, at) => has(v.text, /Committed so far November · day 18 of 30 £47\.22/, here(at)));
   },
 
   // The late-price rule cites DATA-DEC-02 wherever a screen states it, Stale and both sides of a flip included. MP40-Q6 stays on billing data and cost freshness.
