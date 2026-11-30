@@ -588,7 +588,7 @@ def page_apple() -> dict:
     ], header_fill="#EFE7FD", fills={(1, 3): "#E6EEFF", (2, 3): "#FFF1D6", (3, 3): "#F5F7FC", (4, 3): "#F5F7FC", (5, 3): "#E6EEFF"}))
     s.append(note("warn", 1280, 1304, 1060, 96,
                   f'<b>Against the £100 ceiling</b> {tag("sel")}: nothing is paid for now. If the owner ever buys the membership, its fee month is the one '
-                  f'month a year allowed above £100, for this fee only (owner, 2 Nov 2026): about £141.52 with Grow 55. TestFlight, Apple push and Sign in '
+                  f'month a year allowed above £100, for this fee only (owner, 2 Nov 2026): about £142.85 with Grow 55. TestFlight, Apple push and Sign in '
                   f'with Apple wait for it.'))
     s += legend("leg", 60, 1440, W - 60, "Box colours: purple shared IDs and accessibility, teal test runners, amber builds, rose Apple's paid service, blue the owner's choice and devices.")
     for sh in s[3:]:  # everything under the header 30 px lower, so the Mac panel's title tab clears the subtitle
@@ -682,7 +682,7 @@ def page_perimeter() -> dict:
         ["L4 Strict lockdown", "As L3, plus four interface endpoints: SSM, SQS, STS, KMS", "N1-E", "$197.43 (£189.53)", "$217.17 (£208.48)", "OPEN"],
     ], header_fill="#FFF1D6", fills={(1, 5): "#FDE7EE", (2, 5): "#FDE7EE", (3, 5): "#FDE7EE", (4, 5): "#FDE7EE"}))
     s.append(note("budget", 60, 1520, 1130, 110,
-                  "<b>Against the budget.</b> The baseline AWS run rate for both accounts is £18.64 ($19.42) in Virginia, leaving £3.36 of the £22 AWS share, so every paid "
+                  "<b>Against the budget.</b> The baseline AWS run rate for both accounts is £19.97 ($20.80) in Virginia, leaving £2.03 of the £22 AWS share, so every paid "
                   "step overruns it, and the cost-guard SCP denies NAT and interface endpoints until an ADR lifts it. L3 and L4 alone pass the £100 ceiling. "
                   "Extra cost a month, from AWS price lists checked 2 Nov 2026, at £0.80 to the dollar and 20% tax; 5 GB a month through the NAT in prod, 1 GB in dev."))
     s.append(box("rec", 1230, 1520, W - 1230, 110, "Chosen: the baseline, with no VPC (N0)",

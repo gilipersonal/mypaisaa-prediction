@@ -1,13 +1,13 @@
 {
  "slug": "ph-04",
  "page_id": "6127802",
- "version": 5,
- "sent_sha256": "943232770b8fb93887da303e5f588f0c49b8226c2e5720db71f907c0fdb090c8",
- "readback_sha256": "d7d3a830003c9c2a85c4188bb6e608aa48800352fd74c10859be4f7eff23963d",
- "canonical_sha256": "1b624ea4f580fe78c5026904c5d291ebe35d988e32c90b2057eb0c7db9f98887",
+ "version": 6,
+ "sent_sha256": "76128f233bc811a697eb23459d1971e06a7222d92ead7a0ea3c04ef8326b9806",
+ "readback_sha256": "98acff460694fbe965b1a6e9c0255e1ad467366dc34ec550874428e34d22962b",
+ "canonical_sha256": "a62de59b2f4aeee0c29cf56a87854502aa91bd195e03477415f5399273daab44",
  "parts": 1782,
  "verdict": "match",
  "differences": [],
  "id_checked": true,
- "read_at": "2026-11-24T14:40:04Z"
+ "read_at": "2026-11-30T21:46:20Z"
 }

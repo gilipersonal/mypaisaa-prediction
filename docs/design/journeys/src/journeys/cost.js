@@ -24,19 +24,19 @@
   const skCard = (t, n = 3) => box(`${head(t, chipOf(['fresh', 'Last good 22:15']))}<div style="display:grid;gap:10px">${Array.from({ length: n }, (_, i) => sk(`${92 - i * 12}%`)).join('')}</div>`);
 
   /* ---------- the month, in every state ---------- */
-  const BARS = [[C.data, 27.84], [C.aws, 11.18], [C.claude, 7.06], [C.held, 0.34]];
-  const KEYS = [[C.data, 'Market data', '£27.84'], [C.aws, 'AWS', '£11.18'], [C.claude, 'Claude', '£7.06'], [C.held, 'Reserved', '£0.34']];
-  const BASE = { so: '46.42', word: 'committed so far', fc: 'up to £59.73', to: 59.73, bars: BARS, keys: KEYS, day: 18 };
+  const BARS = [[C.data, 27.84], [C.aws, 11.98], [C.claude, 7.06], [C.held, 0.34]];
+  const KEYS = [[C.data, 'Market data', '£27.84'], [C.aws, 'AWS', '£11.98'], [C.claude, 'Claude', '£7.06'], [C.held, 'Reserved', '£0.34']];
+  const BASE = { so: '47.22', word: 'committed so far', fc: 'up to £61.05', to: 61.05, bars: BARS, keys: KEYS, day: 18 };
   const MONTH = {
-    default: { ...BASE, st: ['fresh', 'On plan'], say: 'Forecast up to £59.73. That is 27p under the £60 warning, before about £0.15 of transfer and other lines not yet modelled.' },
+    default: { ...BASE, st: ['fresh', 'On plan'], say: 'Forecast up to £61.05. That is £1.05 over the £60 warning, before about £0.15 of transfer and other lines not yet modelled.' },
     loading: { ...BASE, st: ['fresh', 'Refreshing · last good 22:15'], say: 'Showing the last good figures, from 22:15.' },
-    empty: { ...BASE, so: '27.84', day: 1, fc: 'up to £59.73, the plan', bars: [BARS[0]], keys: [KEYS[0]], st: ['', 'New month', 'clock'], say: 'Only the data invoice so far. AWS arrives tomorrow, Claude within six hours.' },
-    error: { ...BASE, so: '37.69', word: 'last reconciled', fc: 'up to £59.73, estimated only', last: 16, unk: 6.71, bars: [BARS[0], [C.aws, 9.85]], keys: [KEYS[0], [C.aws, 'AWS', '£9.85'], [C.held, 'Claude, not reconciled', '£6.71']], st: ['stale', 'Stale · 39 h old', 'clock'], st2: ['error', 'Collector failed', 'alert'], say: 'The AWS collector failed at 06:10 and retries at the next window. Figures stop at 16 Nov. With Claude usage to 18:00, the month is at least £44.40.' },
+    empty: { ...BASE, so: '27.84', day: 1, fc: 'up to £61.05, the plan', bars: [BARS[0]], keys: [KEYS[0]], st: ['', 'New month', 'clock'], say: 'Only the data invoice so far. AWS arrives tomorrow, Claude within six hours.' },
+    error: { ...BASE, so: '38.44', word: 'last reconciled', fc: 'up to £61.05, estimated only', last: 16, unk: 6.71, bars: [BARS[0], [C.aws, 10.60]], keys: [KEYS[0], [C.aws, 'AWS', '£10.60'], [C.held, 'Claude, not reconciled', '£6.71']], st: ['stale', 'Stale · 39 h old', 'clock'], st2: ['error', 'Collector failed', 'alert'], say: 'The AWS collector failed at 06:10 and retries at the next window. Figures stop at 16 Nov. With Claude usage to 18:00, the month is at least £45.15.' },
     stale: { ...BASE, st: ['stale', 'Billing 39 h old', 'clock'], say: 'AWS has sent no new bill for 39 hours. Past 36, optional work waits until it is reconciled.', q: 'MP40-Q6' },
     offline: { ...BASE, st: ['offline', 'Offline · from 22:15', 'wifi-off'], say: 'Nothing updates until you reconnect.' },
-    noModel: { ...BASE, so: '39.02', fc: '£46.48', to: 46.48, bars: [BARS[0], BARS[1]], keys: [KEYS[0], KEYS[1], [C.claude, 'Claude', 'off']], st: ['', 'Claude off', 'ban'], say: 'No verified credit and no paid approval, so every Claude call is refused.' },
-    disagreement: { ...BASE, so: '46.73', word: 'with the bill', fc: 'up to £60.04', to: 60.04, bars: [BARS[0], [C.aws, 11.49], BARS[2], BARS[3]], keys: [KEYS[0], [C.aws, 'AWS', '£11.49'], KEYS[2], KEYS[3]], st: ['stale', 'Estimate and bill differ', 'split'], say: '17 Nov: estimate £0.71, bill £1.02. The bill counts, which takes the forecast past £60.' },
-    abstention: { ...BASE, so: '39.36', word: 'known so far', fc: 'Not shown', to: 0, unk: 15, bars: [BARS[0], BARS[1], BARS[3]], keys: [KEYS[0], KEYS[1], KEYS[3], [C.held, 'Claude', 'unknown']], st: ['', 'Claude unknown', 'ban'], say: 'Claude usage is not collected, so it stays unknown, never £0. Its £15 allocation is held.', q: 'MP40-Q5' }
+    noModel: { ...BASE, so: '39.82', fc: '£47.81', to: 47.81, bars: [BARS[0], BARS[1]], keys: [KEYS[0], KEYS[1], [C.claude, 'Claude', 'off']], st: ['', 'Claude off', 'ban'], say: 'No verified credit and no paid approval, so every Claude call is refused.' },
+    disagreement: { ...BASE, so: '47.53', word: 'with the bill', fc: 'up to £61.36', to: 61.36, bars: [BARS[0], [C.aws, 12.29], BARS[2], BARS[3]], keys: [KEYS[0], [C.aws, 'AWS', '£12.29'], KEYS[2], KEYS[3]], st: ['stale', 'Estimate and bill differ', 'split'], say: '17 Nov: estimate £0.71, bill £1.02. The bill counts, which takes the forecast to £61.36.' },
+    abstention: { ...BASE, so: '40.16', word: 'known so far', fc: 'Not shown', to: 0, unk: 15, bars: [BARS[0], BARS[1], BARS[3]], keys: [KEYS[0], KEYS[1], KEYS[3], [C.held, 'Claude', 'unknown']], st: ['', 'Claude unknown', 'ban'], say: 'Claude usage is not collected, so it stays unknown, never £0. Its £15 allocation is held.', q: 'MP40-Q5' }
   };
   const month = ctx => MONTH[ctx.state] || MONTH.default;
 
@@ -56,7 +56,7 @@
   const statusOf = m => `<div class="cost-status">${chipOf(m.st)}${m.st2 ? chipOf(m.st2) : ''}${m.q ? settled(m.q) : ''}<p class="small muted">${m.say}</p></div>`;
   const askOf = m => (m.q ? `<div class="cost-chips">${settled(m.q)}</div>` : '');
   const dayOf = m => `November · day ${m.day} of 30`;
-  const lastGood = 'Last good: £46.42 committed, forecast up to £59.73. This view reads saved figures, so refreshing never calls billing.';
+  const lastGood = 'Last good: £47.22 committed, forecast up to £61.05. This view reads saved figures, so refreshing never calls billing.';
 
   function hero(ctx) {
     const m = month(ctx);
@@ -76,17 +76,17 @@
     const s = ctx.state;
     if (s === 'loading') return skel(3);
     const aws = {
-      empty: ['First collection tomorrow', '£0.00', 0], error: ['Last reconciled 16 Nov · collector failed 06:10', '£9.85', 9.85],
-      stale: ['Last bill 39 hours ago · estimate since then', '£11.18', 11.18], disagreement: ['Bill £1.02, estimate £0.71 on 17 Nov', '£11.49', 11.49, '£18.95'],
-      offline: ['From 22:15 · Dev £2.96 · Prod £7.80 · Shared £0.42', '£11.18', 11.18]
-    }[s] || ['Dev £2.96 · Prod £7.80 · Shared £0.42', '£11.18', 11.18];
+      empty: ['First collection tomorrow', '£0.00', 0], error: ['Last reconciled 16 Nov · collector failed 06:10', '£10.60', 10.60],
+      stale: ['Last bill 39 hours ago · estimate since then', '£11.98', 11.98], disagreement: ['Bill £1.02, estimate £0.71 on 17 Nov', '£12.29', 12.29, '£20.28'],
+      offline: ['From 22:15 · Dev £3.09 · Prod £8.47 · Shared £0.42', '£11.98', 11.98]
+    }[s] || ['Dev £3.09 · Prod £8.47 · Shared £0.42', '£11.98', 11.98];
     const cl = {
       empty: ['First usage report within six hours', '£0.00', 0, '£13.24'], error: ['Usage to 18:00 · top-5 scan £2.12 of £5', '£6.71', 6.71, '£13.24'],
       noModel: ['Off · nothing is spent · no calls run', '£0.00', 0, '£0.00'], abstention: ['Unknown · never counted as £0', 'Unknown', -1, '£15'],
       offline: ['From 18:00 · Dev £1.20 · Prod £5.46 · Local £0.40', '£7.06', 7.06, '£13.24']
     }[s] || ['Dev £1.20 · Prod £5.46 · Local £0.40', '£7.06', 7.06, '£13.24'];
-    const foot = s === 'noModel' ? 'Claude off: the month forecast is £46.48. Forecasts and figures run as usual, because Claude only explains.' : 'Plan £70: these three plus £3 for forecast and price uncertainty. Reserve £30, untouched. Allocations are limits, not separate pots.';
-    return `<div class="card" data-mo="card" style="min-width:0">${part(C.data, 'D', 'Market data', 'Twelve Data Grow 55', s === 'offline' ? 'From 22:15 · Prod £27.84 · Dev £0.00' : 'Prod £27.84 · Dev £0.00', '£27.84', 30, 27.84, '£27.84')}${part(C.aws, 'A', 'AWS', 'Dev and prod accounts', aws[0], aws[1], 22, aws[2], aws[3] || '£18.64')}${part(C.claude, 'C', 'Claude and evaluations', 'Anthropic', cl[0], cl[1], 15, cl[2], cl[3])}<div class="t5foot">${foot}</div></div>`;
+    const foot = s === 'noModel' ? 'Claude off: the month forecast is £47.81. Forecasts and figures run as usual, because Claude only explains.' : 'Plan £70: these three plus £3 for forecast and price uncertainty. Reserve £30, untouched. Allocations are limits, not separate pots.';
+    return `<div class="card" data-mo="card" style="min-width:0">${part(C.data, 'D', 'Market data', 'Twelve Data Grow 55', s === 'offline' ? 'From 22:15 · Prod £27.84 · Dev £0.00' : 'Prod £27.84 · Dev £0.00', '£27.84', 30, 27.84, '£27.84')}${part(C.aws, 'A', 'AWS', 'Dev and prod accounts', aws[0], aws[1], 22, aws[2], aws[3] || '£19.97')}${part(C.claude, 'C', 'Claude and evaluations', 'Anthropic', cl[0], cl[1], 15, cl[2], cl[3])}<div class="t5foot">${foot}</div></div>`;
   }
 
   /* ---------- the scan cap, and Claude on and off ---------- */
@@ -104,8 +104,8 @@
       : s === 'abstention' ? 'Credit is unknown. A reported credit is not proof, so admissible credit stays at zero.'
         : 'Claude on means you approved paid use or credit is verified. Admissible credit is zero until a bill proves it.';
     return box(`${head('Claude', chipOf(off ? ['', 'Off', 'ban'] : ['fresh', 'On']))}<div class="cost-two">
-      <div class="${off ? '' : 'on'}"><span class="t">On</span><b>£54.73</b><p>A month, up to £59.73 with the scan at its cap. Chat, research and explanations run.</p></div>
-      <div class="${off ? 'on' : ''}"><span class="t">Off</span><b>£46.48</b><p>A month. No Claude calls. Chat and research show as unavailable, with the reason.</p></div></div><p class="small muted">${foot}</p>`);
+      <div class="${off ? '' : 'on'}"><span class="t">On</span><b>£56.05</b><p>A month, up to £61.05 with the scan at its cap. Chat, research and explanations run.</p></div>
+      <div class="${off ? 'on' : ''}"><span class="t">Off</span><b>£47.81</b><p>A month. No Claude calls. Chat and research show as unavailable, with the reason.</p></div></div><p class="small muted">${foot}</p>`);
   }
 
   /* ---------- the thresholds ---------- */
@@ -117,16 +117,17 @@
     ['£85', 'Pause', 'New optional paid work pauses, and each pause shows its reason. Daily forecasts carry on, inside the £15 kept above £85.'],
     ['£100', 'Ceiling', 'The limit of the month. It is not an instant AWS shut-off: hard caps on requests, concurrency, timeouts and retention back it.']
   ];
-  const firstOf = s => ({ default: '27p away', stale: '27p away', offline: '27p away', loading: 'Last good: 27p away', empty: 'Plan: 27p away', noModel: '£13.52 away', error: 'Estimated: 27p away', disagreement: 'Reached' }[s] || 'Not known');
+  const firstOf = s => ({ default: 'Reached', stale: 'Reached', offline: 'Reached', loading: 'Last good: reached', empty: 'Plan: reached', noModel: '£12.19 away', error: 'Estimated: reached', disagreement: 'Reached' }[s] || 'Not known');
+  const reachedOf = f => /^(.+: )?reached$/i.test(f);
   const rungHead = (v, t, status, reached) => `<span class="v">${v}</span><span class="t">${t}</span><span class="chip ${reached ? 'stale' : 'illus'}">${status}</span>`;
   function rungs(ctx) {
     const first = firstOf(ctx.state), rest = first === 'Not known' ? 'Not known' : 'Not reached';
-    return RUNGS.map(([v, t, p], i) => `<div class="cost-rung" data-mo="rise">${rungHead(v, t, i === 0 ? first : rest, i === 0 && first === 'Reached')}<p>${p}</p></div>`).join('');
+    return RUNGS.map(([v, t, p], i) => `<div class="cost-rung" data-mo="rise">${rungHead(v, t, i === 0 ? first : rest, i === 0 && reachedOf(first))}<p>${p}</p></div>`).join('');
   }
   /* Limits holds what The lines holds: the state's own sentence and how far the first line is, in every state */
   function whereYouAre(ctx) {
     const m = month(ctx), load = ctx.state === 'loading', first = firstOf(ctx.state), [v, t] = RUNGS[0];
-    return box(`${head('Where you are', chipOf(m.st))}${load ? sk('100%', 12) : lad(m)}<div class="cost-rung" data-mo="rise">${rungHead(v, t, first, first === 'Reached')}</div><p class="small muted">${load ? lastGood : m.say}</p>${askOf(m)}`);
+    return box(`${head('Where you are', chipOf(m.st))}${load ? sk('100%', 12) : lad(m)}<div class="cost-rung" data-mo="rise">${rungHead(v, t, first, reachedOf(first))}</div><p class="small muted">${load ? lastGood : m.say}</p>${askOf(m)}`);
   }
   const miniRungs = () => RUNGS.slice(0, 3).map(([v, t, p]) => `<div class="cost-rung mini" data-mo="rise"><span class="v">${v}</span><span class="t">${t}</span><p>${p}</p></div>`).join('');
   /* the £15 above £85 also holds daily forecasts (the owner, 5 Nov 2026: "Yes, add them"). The window itself stays labelled until MP-192 */
@@ -153,13 +154,13 @@
   function committedCard(ctx, o = {}) {
     const s = ctx.state;
     if (s === 'loading') return skCard('What committed adds up to', 4);
-    const usual = [['Settled', 'Bills paid or reconciled', '£38.40'], ['Not yet reconciled', 'Usage £6.71, estimates £0.97', '£7.68'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Open reservations', 'Held at worst case', '£0.34'], '£46.42'];
+    const usual = [['Settled', 'Bills paid or reconciled', '£39.15'], ['Not yet reconciled', 'Usage £6.71, estimates £1.02', '£7.73'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Open reservations', 'Held at worst case', '£0.34'], '£47.22'];
     const d = {
       empty: [['Settled', 'Nothing reconciled yet', '£0.00'], ['Not yet reconciled', 'Nothing collected yet', '£0.00'], ['Future fixed', 'Twelve Data, due now', '£27.84'], ['Open reservations', 'None', '£0.00'], '£27.84'],
-      error: [['Settled', 'Reconciled to 16 Nov', '£37.69'], ['Not yet reconciled', 'Claude usage to 18:00', '£6.71'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Since 16 Nov', 'AWS not collected', 'Not shown'], 'At least £44.40'],
-      noModel: [['Settled', 'Bills paid or reconciled', '£38.40'], ['Not yet reconciled', 'AWS estimates only', '£0.62'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Open reservations', 'None. Claude is off', '£0.00'], '£39.02'],
-      disagreement: [['Settled', 'With the 17 Nov bill', '£38.71'], ['Not yet reconciled', 'Usage £6.71, estimates £0.97', '£7.68'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Open reservations', 'Held at worst case', '£0.34'], '£46.73'],
-      abstention: [['Settled', 'Bills paid or reconciled', '£38.40'], ['Not yet reconciled', 'AWS estimates only', '£0.62'], ['Claude usage', 'Not collected', 'Unknown'], ['Open reservations', 'Held at worst case', '£0.34'], 'At least £39.36']
+      error: [['Settled', 'Reconciled to 16 Nov', '£38.44'], ['Not yet reconciled', 'Claude usage to 18:00', '£6.71'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Since 16 Nov', 'AWS not collected', 'Not shown'], 'At least £45.15'],
+      noModel: [['Settled', 'Bills paid or reconciled', '£39.15'], ['Not yet reconciled', 'AWS estimates only', '£0.67'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Open reservations', 'None. Claude is off', '£0.00'], '£39.82'],
+      disagreement: [['Settled', 'With the 17 Nov bill', '£39.46'], ['Not yet reconciled', 'Usage £6.71, estimates £1.02', '£7.73'], ['Future fixed', 'Nothing more due this month', '£0.00'], ['Open reservations', 'Held at worst case', '£0.34'], '£47.53'],
+      abstention: [['Settled', 'Bills paid or reconciled', '£39.15'], ['Not yet reconciled', 'AWS estimates only', '£0.67'], ['Claude usage', 'Not collected', 'Unknown'], ['Open reservations', 'Held at worst case', '£0.34'], 'At least £40.16']
     }[s] || usual;
     return box(`${head('What committed adds up to', illus())}${list(d.slice(0, 4).map(x => li('', x[0], x[1], x[2])).concat(li('', 'Committed', '', d[4], { cls: 'cost-sum' })))}${o.forecast ? `<div class="cost-row"><span class="small muted">Forecast for the month</span><b>${month(ctx).fc}</b></div>` : ''}`);
   }
@@ -186,7 +187,7 @@
 
   /* ---------- a line reached: warned, reduced or paused. Every degraded mode shows here with its reason and how it ends ---------- */
   const OVERS = {
-    warn: { line: '£60', noun: 'warning', head: 'What changes', day: 20, when: '20 Nov at 06:14', so: '51.06', fc: 61.20, aws: 14.60, cl: 8.28, off: [23.22, 60.90], bill: 59.80, st: ['stale', 'Warned at £60', 'alert'], does: 'Nothing stops.', back: 'so the warning clears at the next check.', none: 'No warning this month', noneSay: 'The forecast is under £60. A notice reaches you the moment it passes, and this page then says how far the next line is.' },
+    warn: { line: '£60', noun: 'warning', head: 'What changes', day: 20, when: '20 Nov at 06:14', so: '51.06', fc: 61.20, aws: 14.60, cl: 8.28, off: [23.22, 60.90], bill: 59.80, st: ['stale', 'Warned at £60', 'alert'], does: 'Nothing stops.', back: 'so the warning clears at the next check.', none: 'Warned on the plan', noneIcon: 'alert', noneSay: 'The plan is up to £61.05, £1.05 over £60, so a notice reaches you. Nothing stops, and nothing is collected yet.' },
     reduce: { line: '£75', noun: 'reduction', head: 'Reduced', day: 23, when: '23 Nov at 06:14', so: '64.86', fc: 76.10, aws: 24.10, cl: 12.58, off: [36.90, 75.70], bill: 74.30, st: ['stale', 'Reduced at £75', 'trim'], does: 'Code cut backfills first, step 1 of 3.', back: 'so optional work is back in full at the next check.', none: 'Nothing is reduced this month', noneSay: 'Every optional job runs in full. A reduction would show here with its reason, the moment one starts.' },
     pause: { line: '£85', noun: 'pause', head: 'Paused', day: 24, when: '24 Nov at 06:14', so: '71.20', fc: 86.40, aws: 28.40, cl: 14.62, off: [43.02, 85.90], bill: 84.10, st: ['error', 'Paused at £85', 'pause'], does: 'New optional paid work waits, and daily forecasts carry on.', back: 'so optional work is admitted at the next check.', none: 'Nothing is paused this month', noneSay: 'Every optional job is admitted. A pause would show here with its reason, the moment one starts.' }
   };
@@ -206,7 +207,7 @@
   }
   function overTop(ctx, k, o = {}) {
     const L = OVERS[k], s = ctx.state, draw = o.draw || (m => lad(m) + keyOf(m));
-    if (s === 'empty') return stateCard('check', L.none, L.noneSay, btn(o.to || 'See the thresholds', 'tinted'), chipOf(['fresh', 'Committed £27.84']));
+    if (s === 'empty') return stateCard(L.noneIcon || 'check', L.none, L.noneSay, btn(o.to || 'See the thresholds', 'tinted'), chipOf(['fresh', 'Committed £27.84']));
     const m = overOf(ctx, k), top = `<div class="cost-row"><span class="label">${dayOf(m)}</span>${illus()}</div>`;
     if (s === 'loading') return box(`${top}${sk('180px', 40)}${sk('100%', 12)}${sk('70%')}<div class="cost-status">${chipOf(['fresh', 'Refreshing · last good 22:15'])}<p class="small muted">Last good: £${m.so} committed, forecast ${m.fc}. This view reads saved figures, so refreshing never calls billing.</p></div>`);
     return box(`${top}<div class="cost-fig">${money(m.so, 40)}<span class="small muted">${m.word}</span></div><div class="cost-row"><span class="small muted">Forecast for the month</span><b>${m.fc}</b></div>${draw(m)}${statusOf(m)}`);
@@ -234,30 +235,30 @@
 
   /* ---------- does the month fit ---------- */
   const FIT = [
-    ['Ordinary', '£46.48', '£54.73'], ['Top-5 scan at its £5 cap', '£51.48', '£59.73'], ['Adverse rates', '£50.87', '£59.89'],
-    ['Apple fee month, whole', '£141.52', '£149.77'], ['Apple fee month, without the fee', '£46.48', '£54.73']
+    ['Ordinary', '£47.81', '£56.05'], ['Top-5 scan at its £5 cap', '£52.81', '£61.05'], ['Adverse rates', '£52.32', '£61.34'],
+    ['Apple fee month, whole', '£142.85', '£151.09'], ['Apple fee month, without the fee', '£47.81', '£56.05']
   ];
   const fitTable = () => `<div style="overflow-x:auto"><table class="ht"><thead><tr><th>A month</th><th class="r">Claude off</th><th class="r">Claude on</th></tr></thead><tbody>${FIT.map(r => `<tr data-mo="rise"><td style="white-space:normal">${r[0]}</td><td class="r">${r[1]}</td><td class="r"><b style="font-weight:600">${r[2]}</b></td></tr>`).join('')}</tbody></table></div>`;
   /* the same months as option B's log reads, one row each */
   const fitRows = () => list(FIT.map(([t, off, on]) => li('', t, `Claude off ${off}`, `Claude on ${on}`)));
-  const barTo = (v, c, t) => `<div class="cost-row"><span class="cost-mini" role="img" aria-label="${t}"><i data-mo="barx" style="--c:var(${c});width:${(v / 150) * 100}%"></i></span></div>`;
+  const barTo = (v, c, t) => `<div class="cost-row"><span class="cost-mini" role="img" aria-label="${t}"><i data-mo="barx" style="--c:var(${c});width:${(v / 160) * 100}%"></i></span></div>`;
   function apple(ctx) {
     if (ctx.state === 'loading') return skCard('Apple fee month', 3);
     return box(`${head('Apple fee month', chipOf(['', 'Not bought', 'ban']))}<p class="small muted">If you ever buy the Developer Program, its month is the one allowed month above £100, for this fee only.</p>
-      <div class="cost-row"><span class="small">Whole month, recorded</span><b>£149.77</b></div>${barTo(149.77, '--mark-in', 'Whole month £149.77 on a scale to £150')}
-      <div class="cost-row"><span class="small">Judged without the $99 fee</span><b>£54.73</b></div>${barTo(54.73, C.claude, 'Month without the fee £54.73 on a scale to £150')}
+      <div class="cost-row"><span class="small">Whole month, recorded</span><b>£151.09</b></div>${barTo(151.09, '--mark-in', 'Whole month £151.09 on a scale to £160')}
+      <div class="cost-row"><span class="small">Judged without the $99 fee</span><b>£56.05</b></div>${barTo(56.05, C.claude, 'Month without the fee £56.05 on a scale to £160')}
       <p class="small muted">Optional work runs while the month without the fee stays under £60, £75 and £85. The full month and its flags stay on record.</p>`);
   }
   function fitCard(ctx, months = fitTable) {
-    const s = ctx.state, terms = '<p class="small muted">The fit stays conditional on the Grow 55 checkout price, listing rights and the measured workload. £59.73 is 27p under the warning, and that margin leaves out about £0.15 of data transfer, Terraform state and the scan\'s compute and storage, which are not yet in the model.</p>';
+    const s = ctx.state, terms = '<p class="small muted">The fit stays conditional on the Grow 55 checkout price, listing rights and the measured workload. £61.05 is £1.05 over the warning, and that figure leaves out about £0.15 of data transfer, Terraform state and the scan\'s compute and storage, which are not yet in the model.</p>';
     if (s === 'loading') return skCard('Planned months', 5);
     if (s === 'empty') return stateCard('clock', 'Not measured yet', 'The full launch workload has not run on dev. These are the planned months, not measurements.', '', chipOf(['', 'Unmeasured', 'clock'])) + box(`${head('Planned months', illus())}${months()}${terms}`);
     const top = { error: banner('fall', 'The measurement failed.', 'The dev run stopped at 21:16. The planned months stay here, and nothing changes until it is re-run.', 'alert'),
       stale: banner('warn', 'Rates are old.', 'These months use the rates of 3 November. Prices or FX may have moved since.', 'clock'),
       offline: banner('', 'Offline.', 'Saved figures from 22:15.', 'wifi-off'),
-      disagreement: banner('warn', 'The measurement and the plan differ.', 'Measured £62.73 against a planned £59.73: past the £60 warning. The result and your options come to you, and nothing is cut silently.', 'split'),
+      disagreement: banner('warn', 'The measurement and the plan differ.', 'Measured £64.05 against a planned £61.05: past the £60 warning. The result and your options come to you, and nothing is cut silently.', 'split'),
       abstention: banner('', 'Conditional.', 'MP will not say the month fits until checkout confirms $29 for Grow 55, with its terms and the measured workload.', 'ban') }[s] || '';
-    return top + box(`${head('Planned months', illus())}${months()}<p class="small muted">Adverse rates with the scan at its cap reach £64.89, past the warning. Claude off with the scan is a cautious bound, because the scan needs Claude.</p>${terms}${s === 'default' || s === 'noModel' ? `<div class="cost-row"><span class="small">Full workload measured on dev</span>${chipOf(['', 'Not yet', 'clock'])}</div>` : ''}`);
+    return top + box(`${head('Planned months', illus())}${months()}<p class="small muted">Adverse rates with the scan at its cap reach £66.34, past the warning. Claude off with the scan is a cautious bound, because the scan needs Claude.</p>${terms}${s === 'default' || s === 'noModel' ? `<div class="cost-row"><span class="small">Full workload measured on dev</span>${chipOf(['', 'Not yet', 'clock'])}</div>` : ''}`);
   }
 
   /* ---------- home ---------- */
@@ -300,7 +301,7 @@
     const line = (arr) => arr.map(([d, y], i) => `${i ? 'L' : 'M'}${X(d).toFixed(1)} ${Y(y).toFixed(1)}`).join('');
     const billed = m.last || m.day - (s === 'stale' ? 2 : 1), known = pts.filter(p => p[0] <= billed), tail = pts.filter(p => p[0] >= billed);
     /* "up to" tops the band with the figure. A month past a line has a point forecast, so the line ends on it, inside its band. */
-    const last = pts[pts.length - 1], loTo = m.lo ?? (s === 'noModel' ? 46.48 : 54.73), hiTo = m.hi ?? m.to, medTo = m.lo === undefined ? loTo : m.to;
+    const last = pts[pts.length - 1], loTo = m.lo ?? (s === 'noModel' ? 47.81 : 56.05), hiTo = m.hi ?? m.to, medTo = m.lo === undefined ? loTo : m.to;
     const fan = s === 'abstention' ? '' : `<path class="b80" d="M${X(last[0]).toFixed(1)} ${Y(last[1]).toFixed(1)}L${X(30).toFixed(1)} ${Y(hiTo).toFixed(1)}L${X(30).toFixed(1)} ${Y(loTo).toFixed(1)}Z"/><path class="med" d="M${X(last[0]).toFixed(1)} ${Y(last[1]).toFixed(1)}L${X(30).toFixed(1)} ${Y(medTo).toFixed(1)}"/>`;
     const lines = [[60, '£60 Warn'], [75, '£75 Reduce'], [85, '£85 Pause'], [100, '£100 Ceiling']];
     return `<svg class="cx"${ctx.kind === 'ipad' ? ' data-snug' : ''} viewBox="0 0 ${W} ${Ht}" width="100%" role="img" aria-label="Spend by day this month: ${m.so} pounds on day ${last[0]}, heading ${m.fc} by day 30, against lines at £60, £75, £85 and £100. Illustrative.">
@@ -317,18 +318,18 @@
   const burnDraw = ctx => m => `${burn(ctx, wide(ctx) ? 460 : 326, wide(ctx) ? 250 : 220, m)}${burnKey()}`;
   function burnCard(ctx) {
     const m = month(ctx);
-    if (ctx.state === 'loading') return box(`<div class="cost-row"><span class="label">${dayOf(m)}</span>${illus()}</div>${sk('100%', 200)}<div class="cost-status">${chipOf(m.st)}<p class="small muted">Last good: £46.42 committed, forecast up to £59.73.</p></div>`);
+    if (ctx.state === 'loading') return box(`<div class="cost-row"><span class="label">${dayOf(m)}</span>${illus()}</div>${sk('100%', 200)}<div class="cost-status">${chipOf(m.st)}<p class="small muted">Last good: £47.22 committed, forecast up to £61.05.</p></div>`);
     return box(`<div class="cost-row"><span class="label">${dayOf(m)}</span>${illus()}</div><div class="cost-fig">${money(m.so, 34)}<span class="small muted">${m.word}, forecast ${m.fc}</span></div>${burnDraw(ctx)(m)}${statusOf(m)}${burnTable(m)}`);
   }
   function log(ctx) {
     const s = ctx.state;
     if (s === 'loading') return skCard('What happened', 4);
-    const noLine = t => ['check', 'No line reached', t, ''];
+    const noLine = t => ['check', 'No line reached', t, ''], warned = t => ['alert', 'Warned at £60', t, ''];
     const LINES = {
-      default: noLine('Forecast up to £59.73, 27p under the £60 warning'), stale: noLine('Forecast up to £59.73, 27p under the £60 warning, with billing 39 hours old'),
-      error: noLine('Estimated up to £59.73, 27p under the £60 warning'), offline: noLine('Saved at 22:15: 27p under the £60 warning'), noModel: noLine('Forecast £46.48, £13.52 under the £60 warning'),
-      disagreement: ['alert', 'Warned at £60', '18 Nov · the bill took the forecast to £60.04. A notice reached you', '£60.04'], abstention: ['ban', 'No line can be judged', 'The forecast is unknown, so the £60 warning is not known either', 'Unknown'],
-      empty: noLine('The plan is up to £59.73, 27p under the £60 warning')
+      default: warned('Forecast up to £61.05, £1.05 over the £60 warning'), stale: warned('Forecast up to £61.05, £1.05 over the £60 warning, with billing 39 hours old'),
+      error: warned('Estimated up to £61.05, £1.05 over the £60 warning'), offline: warned('Saved at 22:15: £1.05 over the £60 warning'), noModel: noLine('Forecast £47.81, £12.19 under the £60 warning'),
+      disagreement: ['alert', 'Warned at £60', '18 Nov · the bill took the forecast to £61.36. A notice reached you', '£61.36'], abstention: ['ban', 'No line can be judged', 'The forecast is unknown, so the £60 warning is not known either', 'Unknown'],
+      empty: warned('The plan is up to £61.05, £1.05 over the £60 warning')
     };
     if (s === 'empty') return box(`${head('What happened')}${list([li(...LINES.empty), li('check', 'Twelve Data invoice', 'Fixed. Due on the 1st', '£27.84')])}<p class="small muted">AWS and Claude start here at their first collection.</p>`);
     const extra = {
@@ -346,7 +347,7 @@
   }
   const limitTable = ctx => `<div style="overflow-x:auto"><table class="ht"><thead><tr><th>Line</th><th>What changes</th></tr></thead><tbody>${[
     ['£60 Warn', 'A notice reaches you. Nothing stops'], ['£75 Reduce', 'Backfills first, then challengers, then Claude jobs'], ['£85 Pause', 'Optional paid work pauses, with its reason. Daily forecasts carry on'],
-    ['£100 Ceiling', 'The limit. Not an instant AWS shut-off'], ['£5 Scan cap', 'A batch that could cross it is refused'], ['Claude off', '£46.48 a month. Chat and research unavailable'], ['Apple fee month', 'Whole month £149.77. Judged on £54.73']
+    ['£100 Ceiling', 'The limit. Not an instant AWS shut-off'], ['£5 Scan cap', 'A batch that could cross it is refused'], ['Claude off', '£47.81 a month. Chat and research unavailable'], ['Apple fee month', 'Whole month £151.09. Judged on £56.05']
   ].map(r => `<tr data-mo="rise"><td style="font-weight:600">${r[0]}</td><td style="white-space:normal">${r[1]}</td></tr>`).join('')}</tbody></table></div>`;
   const sheetOf = (ctx) => {
     const m = month(ctx);

@@ -544,8 +544,8 @@ table.t td:first-child { color: var(--ink); font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) { .bseg { animation: grow 1.4s cubic-bezier(.2, .8, .2, 1) both; } }
 .bseg span { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font: 600 12px/1 var(--body); color: #0B1329; white-space: nowrap; }
 .s-data { left: 0; width: 27.84%; background: var(--saffron-fill); border-radius: 12px 0 0 12px; }
-.s-cloud { left: 27.84%; width: 18.64%; background: var(--sky-fill); animation-delay: .25s; }
-.s-ai { left: 46.48%; width: 8.25%; background: var(--violet-fill); animation-delay: .5s; }
+.s-cloud { left: 27.84%; width: 19.97%; background: var(--sky-fill); animation-delay: .25s; }
+.s-ai { left: 47.81%; width: 8.24%; background: var(--violet-fill); animation-delay: .5s; }
 .mark { position: absolute; top: -10px; bottom: -10px; width: 2px; background: var(--ink-3); }
 .mark.cap { background: var(--rose); width: 3px; }
 .marks { position: relative; height: 38px; font: 500 11px/14px var(--mono); color: var(--ink-3); }
@@ -700,7 +700,7 @@ footer p + p { margin-top: 8px; }
           <div class="row"><dt>API</dt><dd><b>FastAPI on Lambda</b> under <code>/api/v1</code>; the starter runs on a laptop<span class="st i">STARTER</span></dd></div>
           <div class="row"><dt>Work</dt><dd><b>EventBridge Scheduler</b> · <b>SQS</b> with dead-letter queues · <b>Lambda Durable Functions</b> in Python, not Step Functions<span class="st s">SELECTED</span></dd></div>
           <div class="row"><dt>State</dt><dd><b>DynamoDB</b> and private <b>S3</b>; one controlled ledger writer; forecasts append-only<span class="st s">SELECTED</span></dd></div>
-          <div class="row"><dt>Models</dt><dd><b>SageMaker</b> CPU training, two capped campaigns a month, network-isolated · <b>Lambda</b> inference<span class="st s">SELECTED</span></dd></div>
+          <div class="row"><dt>Models</dt><dd><b>SageMaker</b> CPU training, four capped campaigns a month (owner, 30 Nov 2026), network-isolated · <b>Lambda</b> inference<span class="st s">SELECTED</span></dd></div>
           <div class="row"><dt>Claude</dt><dd><b>Haiku 5.5 · Opus 5.5 · Sonnet 5.5</b> through the Anthropic API; batch what can wait<span class="st s">SELECTED</span></dd></div>
           <div class="row"><dt>Ops</dt><dd><b>SSM Parameter Store</b> for secrets · <b>CloudWatch</b> and <b>X-Ray</b> through ADOT<span class="st p">PROPOSED</span></dd></div>
           <div class="row"><dt>Delivery</dt><dd><b>Terraform only</b> · GitHub OIDC · prod waits for the owner's approval in the GitHub production environment<span class="st s">SELECTED</span></dd></div>
@@ -1129,13 +1129,13 @@ footer p + p { margin-top: 8px; }
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">What it costs to run · MP-10, MP-29</p>
-      <h2 id="cost-h">About £55 a month, under a hard £100 ceiling</h2>
+      <h2 id="cost-h">About £56 a month, under a hard £100 ceiling</h2>
     </div>
     <div class="budget">
-      <div class="bigrow"><span class="big">£54.73</span><span class="muted">a typical month with Claude on (£46.48 with it off), all-in: market data, both AWS accounts and Claude.</span></div>
-      <div class="bar" role="img" aria-label="Bar out of £100: market data £27.84, AWS £18.64, Claude £8.25, total £54.73. Marks at £60 warn, £75 reduce, £85 pause optional work, and £100 the ceiling.">
+      <div class="bigrow"><span class="big">£56.05</span><span class="muted">a typical month with Claude on (£47.81 with it off), all-in: market data, both AWS accounts and Claude.</span></div>
+      <div class="bar" role="img" aria-label="Bar out of £100: market data £27.84, AWS £19.97, Claude £8.24, total £56.05. Marks at £60 warn, £75 reduce, £85 pause optional work, and £100 the ceiling.">
         <div class="bseg s-data"><span>Data £27.84</span></div>
-        <div class="bseg s-cloud"><span>AWS £18.64</span></div>
+        <div class="bseg s-cloud"><span>AWS £19.97</span></div>
         <div class="bseg s-ai"><span>Claude</span></div>
         <i class="mark" style="left:60%"></i><i class="mark" style="left:75%"></i><i class="mark" style="left:85%"></i><i class="mark cap" style="left:calc(100% - 3px)"></i>
       </div>
@@ -1245,7 +1245,7 @@ var N = {
          info:"The grader, the bounded calibrator, the challenger trainer, the data steward and the ops warden: deterministic code, never a Claude agent.",
          facts:["Limits: 5 points a week, 10% a month","Automatic rollback","4 weeks worse: reverts","POLICY-003 pause"]},
   sm:   {x:940, y:500, icon:"ml", cat:"ml", name:"SageMaker", sub:"CPU · isolated",
-         info:"Capped CPU training on ml.m5.large ($0.115 an hour), network-isolated, no VPC, no endpoint. At most two campaigns a month across dev and prod, each at most 96 fits and six instance-hours, admitted against the budget first.",
+         info:"Capped CPU training on ml.m5.large ($0.115 an hour), network-isolated, no VPC, no endpoint. At most four campaigns a month across dev and prod (owner, 30 Nov 2026), each at most 96 fits and six instance-hours, admitted against the budget first.",
          facts:["Writes artefacts/candidates/ only","Never promotes","ARC-04 OWNER-SELECTED"]},
   ddb:  {x:660, y:650, icon:"dynamo", cat:"db", name:"DynamoDB", sub:"ledger · forecasts · audit",
          info:"The ledger, market observations, append-only predictions, outcomes, model runs, research items, run records, audit and costs. A correction is a new version; history is never rewritten.",
@@ -1356,7 +1356,7 @@ var SCEN = [
   {p:["code_ddb"], hot:["ddb"], t:"An adjustment inside the band", d:"The calibrator makes a small calibration or weighting change inside the band the owner approved in advance, and puts it on probation.", c:"CalibratorVersion v+1 · Δ ≤ 5 points a week; weights ≤ 10% a month\nprobation: next scores watched"},
   {p:["code_ddb"], hot:["code"], f:1, t:"Scores worse: rolled back by itself", d:"The probation fails, so the adjustment reverts to the last good version on its own, and the audit records why.", c:"probation failed → rollback to vN · audit row"},
   {p:["-api_ddb","-apigw_api","-ios_apigw"], hot:["ios"], f:1, t:"Outside a band: it stops and asks", d:"Anything past a band, or an agreed alarm, pauses that scope under POLICY-003 and tells the owner. Only the owner restarts it.", c:"POLICY-003: pause scope · notify owner"},
-  {p:["wf_code","code_sm"], hot:["sm"], t:"A challenger, on a capped campaign", d:"The challenger trainer starts a SageMaker job on ml.m5.large with network isolation, admitted against the budget first.", c:"CreateTrainingJob ml.m5.large · network isolation\n≤ 96 fits · ≤ 6 instance-hours · ≤ 2 campaigns a month"},
+  {p:["wf_code","code_sm"], hot:["sm"], t:"A challenger, on a capped campaign", d:"The challenger trainer starts a SageMaker job on ml.m5.large with network isolation, admitted against the budget first.", c:"CreateTrainingJob ml.m5.large · network isolation\n≤ 96 fits · ≤ 6 instance-hours · ≤ 4 campaigns a month"},
   {p:["sm_s3"], hot:["s3"], t:"Candidates, never approved by the job", d:"The job writes only artefacts/candidates/. Walk-forward folds with purge and embargo, then a held-out final test.", c:"s3 PutObject artefacts/candidates/<sha256>"},
   {p:["wf_inf","inf_s3","inf_ddb"], hot:["inf"], t:"Shadow, beside the live model", d:"The candidate forecasts the same tasks, labelled in practice, for 8 weeks, and must beat both the base rate and the rules every week. For 3, 6 and 12 months the 8 weeks check clean running and calibration on what has matured; years of walk-forward history carry the accuracy evidence.", c:"Prediction { state: shadow, model_version: R2:hgb@v3 }\nlive trial: 8 weeks vs base rate and rules"},
   {p:["-api_ddb","-apigw_api","-ios_apigw"], hot:["ios"], t:"A promotion request", d:"Scores side by side, its interval, no subgroup worse, cost and undo. It expires in 7 days.", c:"card: promotion request · expires in 7 days"},

@@ -1,13 +1,13 @@
 {
  "slug": "rec-apple-testing",
  "page_id": "6291956",
- "version": 11,
- "sent_sha256": "e76aa5865895a561b6e516c5bc10a0be5825d3232d7b980b8d95fb1b64c0855b",
- "readback_sha256": "a40dbe1a3c3d95795cc60ac02b09e021b9d6d4bb917b43e6bcfea6b5f5598e6f",
- "canonical_sha256": "9fb2a9deda897b02c40136ead838873501fb7822d6553966a54db69c38cff43b",
+ "version": 12,
+ "sent_sha256": "452d5093f6d2153848fbc8aff3a508e5564ad013c84e5eeb9c4237dc27e9087d",
+ "readback_sha256": "ed3a8de74cdb5d2ba5afed973bebd971479c55f76a704d426b12239879c67f8e",
+ "canonical_sha256": "295fec5d2deeed9072ff6e9b7ffccfdff907f9feedb596b004e8b57994efe269",
  "parts": 793,
  "verdict": "match",
  "differences": [],
  "id_checked": true,
- "read_at": "2026-11-24T14:40:04Z"
+ "read_at": "2026-11-30T21:43:58Z"
 }

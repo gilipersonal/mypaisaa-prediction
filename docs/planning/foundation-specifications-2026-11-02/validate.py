@@ -164,14 +164,14 @@ assert {h['value'] for h in tasks['horizons'] if h['unit']=='valuation_session'}
 assert {h['value'] for h in tasks['horizons'] if h['unit']=='calendar_month'}=={3,6,12}
 assert all('FND-DEC-002' in h['convention_status'] for h in tasks['horizons'] if h['unit']=='calendar_month')
 protocol=read(BASE/'forecasting/evaluation-protocol.json');caps=protocol['search_caps'];resources=protocol['resource_caps_proposed']
-assert caps['max_learned_fits_per_campaign_including_all_stages']==96 and caps['max_learned_fits_per_month_across_dev_prod']==192
-assert caps['campaigns_per_month']==2
-assert resources['maximum_vcpu_hours_per_month']==24 and resources['max_billable_instance_hours_per_campaign']==6
+assert caps['max_learned_fits_per_campaign_including_all_stages']==96 and caps['max_learned_fits_per_month_across_dev_prod']==384
+assert caps['campaigns_per_month']==4  # owner, 30 Nov 2026 (MP-209)
+assert resources['maximum_vcpu_hours_per_month']==48 and resources['max_billable_instance_hours_per_month_across_dev_prod']==24 and resources['max_billable_instance_hours_per_campaign']==6
 assert resources['actual_billable_instance_memory_GiB']==8
 model=read(BASE/'costs/model.json');assert model['budget_verdict']['verdict']=='CONDITIONAL_UNPROVEN'
 assert model['assumptions']['unknown_shared_anthropic_credit_admissible_usd']==0
 assert model['assumptions']['free_tier_deduction']==0
-assert model['assumptions']['baseline_training_instance_hours_dev_plus_prod']==12
+assert model['assumptions']['baseline_training_instance_hours_dev_plus_prod']==24
 fixed=read(BASE/'fixed-policies.json')
 assert fixed['cost_collection']['billing_collection_hours']=={'AWS':24,'Anthropic':6}
 assert model['assumptions']['billing_collection_hours']==fixed['cost_collection']['billing_collection_hours']

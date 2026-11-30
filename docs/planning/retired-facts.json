@@ -3,7 +3,7 @@
  "facts": [
   {
    "pattern": "£\\s*19\\.84|£\\s*2\\.16\\b|\\$\\s*20\\.67|\\$\\s*21\\.15",
-   "why": "the AWS run rate before the domain line was removed (owner, 3 Nov 2026); it is £18.64 ($19.42) in Virginia, leaving £3.36",
+   "why": "the AWS run rate before the domain line was removed (owner, 3 Nov 2026); it is £19.97 ($20.80) in Virginia with 24 training hours a month (owner, 30 Nov 2026), leaving £2.03",
    "paths": [
     "README.md",
     "ARCHITECTURE.md",
@@ -231,6 +231,65 @@
     "docs/motion/build_motion.py",
     "docs/architecture-explainer/index.html",
     "docs/market-agent/index.html"
+   ]
+  },
+  {
+   "pattern": "£\\s*18\\.64|\\$\\s*19\\.42|£\\s*3\\.36\\b",
+   "why": "the AWS run rate with 12 training hours a month; the owner raised training to 24 instance-hours on 30 Nov 2026 (MP-209): it is £19.97 ($20.80) in Virginia, leaving £2.03 of the £22 AWS share",
+   "paths": [
+    "README.md",
+    "ARCHITECTURE.md",
+    "TECH-STACK.md",
+    "docs/confluence/build_pages.py",
+    "docs/diagrams/*/lucid_spec.py",
+    "docs/motion/build_motion.py",
+    "docs/market-agent/index.html",
+    "docs/architecture-explainer/index.html",
+    "docs/design/journeys/src/journeys/cost.js",
+    "docs/design/admin/src/journeys/costs.js",
+    "web/src/lib/home/home.ts"
+   ]
+  },
+  {
+   "pattern": "£\\s*59\\.73|27p\\s+(under|away|from)",
+   "why": "the worst ordinary month (Claude option A with the top-5 scan at its cap) with 12 training hours; with 24 (owner, 30 Nov 2026, MP-209) it is £61.05, £1.05 past the £60 warning, which the owner accepted",
+   "paths": [
+    "README.md",
+    "ARCHITECTURE.md",
+    "docs/confluence/build_pages.py",
+    "docs/diagrams/*/lucid_spec.py",
+    "docs/motion/build_motion.py",
+    "docs/market-agent/index.html",
+    "docs/architecture-explainer/index.html",
+    "docs/design/journeys/src/journeys/cost.js",
+    "docs/design/journeys/src/journeys/approvals.js",
+    "docs/design/journeys/src/journeys/privacy.js",
+    "docs/design/journeys/src/shell.js",
+    "docs/design/admin/src/journeys/costs.js",
+    "docs/design/prism/index.html",
+    "web/src/lib/home/home.ts",
+    "web/src/lib/privacy-centre.ts"
+   ]
+  },
+  {
+   "pattern": "(at\\s+most|within|Max)\\s+(two|2)\\s+(shared\\s+)?(experiment\\s+|capped\\s+|bounded\\s+)?(model-experiment\\s+)?campaigns|\\b(two|2)\\s+(capped\\s+)?campaigns\\s+(a|per)\\s+month|two-campaign\\s+(monthly\\s+)?(ceiling|limit|cap)|\\b2\\s*campaigns/month|within\\s+two\\s+a\\s+month",
+   "why": "the owner raised the training ceiling to four campaigns a month for all campaigns, 384 fits and 24 instance-hours a month (30 Nov 2026, MP-209, IND-OD-07), replacing POLICY-008's two",
+   "paths": [
+    "README.md",
+    "ARCHITECTURE.md",
+    "TECH-STACK.md",
+    "docs/confluence/build_pages.py",
+    "docs/diagrams/*/lucid_spec.py",
+    "docs/motion/build_motion.py",
+    "docs/market-agent/index.html",
+    "docs/architecture-explainer/index.html",
+    "docs/planning/foundation-specifications-2026-11-02/forecasting/forecasting-specification.md",
+    "docs/planning/foundation-specifications-2026-11-02/forecasting/model-catalogue.json",
+    "docs/planning/foundation-specifications-2026-11-02/forecasting/evaluation-protocol.json",
+    "docs/planning/foundation-specifications-2026-11-02/policy-evidence-register.md",
+    "docs/planning/foundation-specifications-2026-11-02/costs/specification.md",
+    "docs/planning/story-readiness-2026-11-03/stories/PH-04.json",
+    "docs/design/admin/src/journeys/models.js"
    ]
   }
  ]

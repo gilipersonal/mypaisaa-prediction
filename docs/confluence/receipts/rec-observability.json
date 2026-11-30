@@ -1,13 +1,13 @@
 {
  "slug": "rec-observability",
  "page_id": "6357075",
- "version": 7,
- "sent_sha256": "338babe7f246f65921c6532b5acd6f6471149a420b69c3ce459a95739746fbf7",
- "readback_sha256": "431000ec1115f947689e77fe502fdc4a8887037a3df20ad1d51ae73430cfc14b",
- "canonical_sha256": "9e158b03ddbab136e618fe5683baf088bd6173002f7dba2a1dd7145169957315",
+ "version": 8,
+ "sent_sha256": "19362a8ed6199ba78dd33e434a99cf0696d6cb2730888a7170c860a0481ec5c1",
+ "readback_sha256": "83e121ccd8fee175dc6ae4188b5807af01b06f5640c06e5305f8a64e6bfcdef4",
+ "canonical_sha256": "dfbb5795ee29f789bbc8500419c3187339ba5a1283aa3452eadeaea9d0cfc0ee",
  "parts": 1194,
  "verdict": "match",
  "differences": [],
  "id_checked": true,
- "read_at": "2026-11-24T14:43:41Z"
+ "read_at": "2026-11-30T21:44:10Z"
 }

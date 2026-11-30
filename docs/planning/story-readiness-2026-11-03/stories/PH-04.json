@@ -610,7 +610,7 @@
      "Folds are chronological, expanding-origin, on common UTC date blocks across assets, and every transform, imputer, selector and calibrator is fitted inside its training or calibration partition (SCI-05).",
      "Purge removes any earlier label whose interval or outcome_known_at crosses a boundary; the embargo is the task horizon plus one eligible session, calendar-aware for month tasks.",
      "The partition manifest records the fit, calibration and validation boundaries and every exclusion; the trial registry records every configuration, seed, failed job and test access.",
-     "Campaigns stay within two a month across dev and prod, each at most 96 fits and six training-instance hours (POLICY-008), as capped SageMaker CPU jobs (ARC-04)."
+     "Campaigns stay within four a month across dev and prod (owner, 30 Nov 2026, MP-209, raised from two), each at most 96 fits and six training-instance hours, 24 a month in all (POLICY-008 as raised), as capped SageMaker CPU jobs (ARC-04)."
     ],
     "negative": [
      "A random split, a full-dataset scaler, a test-selected model or a fixed 20-row gap for a 12-month label is rejected (SCI-05-AC01).",

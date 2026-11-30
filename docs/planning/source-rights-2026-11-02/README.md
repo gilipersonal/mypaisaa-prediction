@@ -85,14 +85,17 @@ owner and vendor questions about the shared USD 12 allowance and a payment metho
 again. MP203-11, 24 November 2026 (MP-203): the owner picked "Build and unit tests in CI" (pressed on the page). The option read: "Each pull request that touches the Apple app builds it and runs XCTest on a free macOS runner. Maestro journeys and real-device builds stay on your Mac." Those macOS minutes cost nothing while the repository is public, and about £5.95 per 100 minutes if it
 went private again. The evidence below stands as checked on 2 November.
 
+Restated 30 November 2026 (MP-209): AWS training rose from 12 to 24 instance-hours a month at the owner's word, so
+`cost_months.py` was rerun and every month below rose by about £1.32.
+
 | The owner's selection: Virginia, Basic in dev, no domain line, no Apple fee | Every month, 1 to 12 | Result |
 | --- | ---: | --- |
-| Grow 55, Claude blocked | £46.48 | Under £70 and the £60 warning every month |
-| Grow 55, Claude option A at ARC-06b volume | £54.73 | Under £70 and the £60 warning every month |
-| Grow 55, the Apple fee month if the owner buys it (the one allowed exception) | £141.52 (Claude blocked), £149.77 (option A) | Over £100 for this fee only; the rest of that month is £46.48 or £54.73 |
-| Grow 79, Claude blocked (not chosen) | £94.48 | Under £100; past the £85 pause line all year |
-| Grow 79, Claude option A (not chosen) | £102.73 | Over £100 every month |
-| Any annual data plan paid up front (not chosen) | £296 to £774 in month 1 | Month 1 far over £100 |
+| Grow 55, Claude blocked | £47.81 | Under £70 and the £60 warning every month |
+| Grow 55, Claude option A at ARC-06b volume | £56.05 | Under £70 and the £60 warning every month; with the top-5 scan at its £5 cap, £61.05, past the warning |
+| Grow 55, the Apple fee month if the owner buys it (the one allowed exception) | £142.85 (Claude blocked), £151.09 (option A) | Over £100 for this fee only; the rest of that month is £47.81 or £56.05 |
+| Grow 79, Claude blocked (not chosen) | £95.81 | Under £100; past the £85 pause line all year |
+| Grow 79, Claude option A (not chosen) | £104.05 | Over £100 every month |
+| Any annual data plan paid up front (not chosen) | £297 to £775 in month 1 | Month 1 far over £100 |
 
 *Superseded (owner, 3 Nov 2026):* the table below, as first written on 2 Nov, priced a domain bought in month 1. Its
 "Month 1 (domain renews)" column (£61.84 or £55.12, £70.09 or £63.37, £109.84, £118.09, and £311 to £789 for an
@@ -107,7 +110,7 @@ equals months 2 to 12. The "Months 2 to 12" figures are unchanged.
 | Grow 79, Claude option A | £118.09 | £102.73 | Over £100 every month |
 | Any annual data plan paid up front | £311 to £789 | | Month 1 far over £100 |
 
-- **The biggest lever is the data tier.** Grow 79 to Grow 55 saves £48 a month, more than all of AWS (£18.64) and
+- **The biggest lever is the data tier.** Grow 79 to Grow 55 saves £48 a month, more than all of AWS (£19.97) and
   Claude option A (£8.24) together.
 - **The Apple Developer Program fee cannot fit any month as things stand.** It is $99, or £95.04 with tax, and the
   month it is paid breaches £100 even with only dev running (£101.36). No month has room for it. It needs an owner

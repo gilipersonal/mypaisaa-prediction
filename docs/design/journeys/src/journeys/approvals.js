@@ -273,22 +273,22 @@
 
   /* ---------- a budget raise code drafted (OWN-35, "Code may draft one", not the Recommended option) ----------
      When a line is close, code drafts an exact raise for your queue, with its cost and rollback, and you approve it with a fresh
-     sign-in. It must fit under £100. Drawn on the cost month's own clock, day 18 of 30, when the forecast is up to £59.73, 27p under
-     the £60 warning: the line the cost journey shows close, and the line admin works as its example. £65 is the first whole pound
-     above the adverse month on record, £64.89. How code sizes a raise is not recorded, so that part is labelled */
+     sign-in. It must fit under £100. Drawn on the cost month's own clock, day 18 of 30, when the forecast is up to £61.05, £1.05 over
+     the £60 warning: the line the cost journey shows reached, and the line admin works as its example. £67 is the first whole pound
+     above the adverse month on record, £66.34. How code sizes a raise is not recorded, so that part is labelled */
   const RAISE_DAY = 'cost month, day 18 of 30';
   const RAISE_SIZE = `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center" data-mo="rise">${proposed('CT-13')}<span class="small muted">How code sizes a raise is not recorded. This one clears the adverse month.</span></div>`;
-  const budHead = (chip = expiry('Expires tomorrow 18:00') + KIND) => headCard(lead('target'), 'Raise the warning line', `£60 to £65 · code drafted this · ${RAISE_DAY}`, chip);
-  const BUD_ROWS = [['Warn line', '£60', '£65', 'A notice reaches you when the forecast passes £65, not £60.'], ['Budgets version', 'v2', 'v3']];
+  const budHead = (chip = expiry('Expires tomorrow 18:00') + KIND) => headCard(lead('target'), 'Raise the warning line', `£60 to £67 · code drafted this · ${RAISE_DAY}`, chip);
+  const BUD_ROWS = [['Warn line', '£60', '£67', 'A notice reaches you when the forecast passes £67, not £60.'], ['Budgets version', 'v2', 'v3']];
   const BUD_WHY = [
-    ['Why now', '', '27p from the line', 'The forecast for the month is up to £59.73, 27p under the £60 warning.'],
-    ['Why £65', '', 'Clears the adverse month', 'Adverse rates with the scan at its cap reach £64.89, past £60. £65 is the first whole pound above it.'],
-    ['Against the month', '', '£5.27 under it', 'Up to £59.73 sits £5.27 under £65.'],
+    ['Why now', '', '£1.05 past the line', 'The forecast for the month is up to £61.05, £1.05 over the £60 warning.'],
+    ['Why £67', '', 'Clears the adverse month', 'Adverse rates with the scan at its cap reach £66.34, past £60. £67 is the first whole pound above it.'],
+    ['Against the month', '', '£5.95 under it', 'Up to £61.05 sits £5.95 under £67.'],
     ['Against £100 and the plan', '', 'Unchanged', 'The £100 ceiling, the £70 plan, the £30 reserve, £75, £85 and the £15 kept above £85 stay as they are.'],
     ['Cost a month', '', '£0', 'A warning stops nothing, so raising it spends nothing by itself. Reduce at £75 and pause at £85 still apply.'],
     ['How to roll it back', '', 'A new version', 'A rollback makes v4 equal to v2, with its own record. Nothing is overwritten.']
   ];
-  const BUD_BIND = [['Owner', 'You'], ['Environment', 'Production'], ['Line', 'Warn line'], ['Value', '£65'], ['Current version', 'Budgets v2'], ['Evidence', 'Forecast up to £59.73, saved to 22:15'], ['Expires', 'Tomorrow, 18:00']];
+  const BUD_BIND = [['Owner', 'You'], ['Environment', 'Production'], ['Line', 'Warn line'], ['Value', '£67'], ['Current version', 'Budgets v2'], ['Evidence', 'Forecast up to £61.05, saved to 22:15'], ['Expires', 'Tomorrow, 18:00']];
   const budBound = (title = 'This approval is bound to') => box(`${lbl(title)}<div style="margin-top:8px">${kv(BUD_BIND)}</div><div style="margin-top:8px">${KIND}</div>`);
   const budRail = ctx => (['default', 'offline'].includes(ctx.state) ? budBound() + limits('This raises one line, inside the £100 ceiling.') : ['error', 'stale', 'disagreement'].includes(ctx.state) ? budBound('What this proposed') : '');
   const budgetCore = ctx => {
@@ -309,9 +309,9 @@
     if (ctx.state === 'offline') return { yes: 'Approve', foot: 'Bound to Budgets v2 · expires tomorrow 18:00 · approving needs a connection and a fresh sign-in', o: { off: true, tag: KIND } };
     return ctx.state === 'default' ? { yes: 'Approve', foot: 'Bound to Budgets v2 · expires tomorrow 18:00 · needs a fresh sign-in', o: { tag: KIND } } : null;
   };
-  const STEP_BUD = [['Action', 'Raise a budget line'], ['Drafted by', 'Code'], ['Owner', 'You'], ['Environment', 'Production'], ['Line', 'Warn line'], ['Change', '£60 to £65'], ['Current version', 'Budgets v2'], ['Payload hash', '9d41…b2c7'], ['Expires', 'Tomorrow, 18:00']];
+  const STEP_BUD = [['Action', 'Raise a budget line'], ['Drafted by', 'Code'], ['Owner', 'You'], ['Environment', 'Production'], ['Line', 'Warn line'], ['Change', '£60 to £67'], ['Current version', 'Budgets v2'], ['Payload hash', '9d41…b2c7'], ['Expires', 'Tomorrow, 18:00']];
   const naBudget = { noModel: 'A cost line involves no forecasting model, so none can be missing from this proposal.' };
-  const BUD_NOTE = 'The owner picked "Code may draft one" (OWN-35), not the Recommended option: when a line is close, code drafts an exact raise for your queue, with cost and rollback, and you approve it with a fresh sign-in. It must fit under £100. Drawn on the cost month\'s own clock, day 18 of 30, when the £60 warning is 27p away. The queue here is Wed 4 Nov, when no line is close, so the raise is not in its count.';
+  const BUD_NOTE = 'The owner picked "Code may draft one" (OWN-35), not the Recommended option: when a line is close, code drafts an exact raise for your queue, with cost and rollback, and you approve it with a fresh sign-in. It must fit under £100. Drawn on the cost month\'s own clock, day 18 of 30, when the forecast is £1.05 past the £60 warning. The queue here is Wed 4 Nov, when no line is close, so the raise is not in its count.';
 
   /* ---------- switching forward and restarting (MP-159, owner answers 6 and 15): only your yes does either ---------- */
   /* that it waits for your yes is settled (MP-159, owner answers 6 and 15), and so is that it stays open with no expiry of its own: none for a restart ("By kind, as drawn", OWN-08), and a scope you keep paused stays, undated ("It stays, undated", OWN-29) */

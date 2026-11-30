@@ -247,7 +247,7 @@ def page_forecast() -> dict:
     s += [band("bandA", 60, ay, 2340, 300, "amber"), band("bandB", 60, by, 2340, 300, "purple"), band("bandC", 60, cy, 2340, 280, "teal")]
     s += [
         text("bandA_t", 80, ay + 20, 210, 110, f'<p style="font-size:16px;color:{AMBER}"><b>Every trading day</b><br><span style="font-size:12px;color:{MUTED}">the daily path, from the market close</span></p>'),
-        text("bandB_t", 80, by + 20, 210, 130, f'<p style="font-size:16px;color:{PURPLE}"><b>Training</b><br><span style="font-size:12px;color:{MUTED}">at most two campaigns a month; 96 fits and 6 instance-hours each</span></p>'),
+        text("bandB_t", 80, by + 20, 210, 130, f'<p style="font-size:16px;color:{PURPLE}"><b>Training</b><br><span style="font-size:12px;color:{MUTED}">at most four campaigns a month; 96 fits and 6 instance-hours each</span></p>'),
         text("bandC_t", 80, cy + 20, 210, 110, f'<p style="font-size:16px;color:{TEAL}"><b>After the horizon</b><br><span style="font-size:12px;color:{MUTED}">grade, never rewrite</span></p>'),
     ]
     a_iy, b_iy, c_iy = ay + 100, by + 100, cy + 100

@@ -158,7 +158,7 @@
 
   /* ---------- notices ---------- */
   const NOTICES = [
-    ['alert', 'Cost close to the £60 warning', 'Forecast up to £59.73 · 08:12', 1],
+    ['alert', 'Cost passed the £60 warning', 'Forecast up to £61.05 · 08:12', 1],
     ['clock', 'HSBC price is late', 'Last price 14:10 · 16:50', 1, 'OWN-07'],
     ['fan', 'Morning brief', '3 items · 07:30', 0],
     ['check', 'Forecast run finished', '21 runs · yesterday 21:30', 0]

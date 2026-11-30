@@ -20,7 +20,7 @@ const sha = (p) => createHash('sha256').update(readFileSync(join(REPO, p))).dige
 const M = {
   // OWN-35, "Code may draft one"
   '35-sentence': ['MP190-own35', 'J', [["It grants no tool, source or permission, and code refuses any change that would. ${BUDGET}`, 'shield');", "It grants no tool, source, budget or permission, and code refuses any change that would.`, 'shield');", 1]]],
-  '35-margin': ['MP190-own35', 'J', [["['Against the month', '', '£5.27 under it', 'Up to £59.73 sits £5.27 under £65.']", "['Against the month', '', '£5.00 under it', 'Up to £59.73 sits £5.00 under £65.']", 1]]],
+  '35-margin': ['MP190-own35', 'J', [["['Against the month', '', '£5.95 under it', 'Up to £61.05 sits £5.95 under £67.']", "['Against the month', '', '£5.00 under it', 'Up to £61.05 sits £5.00 under £67.']", 1]]],
   // MP-192 moved the raise's sheet label from CT2 to KIND ("By kind, as drawn", OWN-08), so the proof undoes the sheet at its new text
   '35-sheet': ['MP190-own35', 'J', [["sheet: stepFor(ctx, STEP_BUD, KIND) })", "sheet: '' })", 2]]],
   '35-decide': ['MP190-own35', 'J', [["return ctx.state === 'default' ? { yes: 'Approve', foot: 'Bound to Budgets v2", "return false ? { yes: 'Approve', foot: 'Bound to Budgets v2", 1]]],

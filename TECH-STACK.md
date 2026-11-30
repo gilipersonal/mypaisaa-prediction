@@ -60,7 +60,7 @@ feature exists.
 | --- | --- | --- | --- |
 | Arrays and frames | NumPy, pandas | Standard, fast enough on CPU | In the optional `ml` extra, unused |
 | Models | scikit-learn-style pipelines: ridge, logistic, histogram gradient boosting, quantile | Strong baselines that run on CPU and explain themselves | Owner-selected (ARC-05) |
-| Training | SageMaker CPU jobs, at most 2 campaigns a month, 96 fits and 6 instance-hours each | Bursty training without an always-on server | Owner-selected (ARC-04) |
+| Training | SageMaker CPU jobs, at most 4 campaigns a month, 96 fits and 6 instance-hours each, 24 instance-hours a month (owner, 30 November 2026, MP-209) | Bursty training without an always-on server | Owner-selected (ARC-04) |
 | Serving | Approved artefacts run in a Lambda; forecasts stored daily | No endpoint to pay for between runs | Owner-selected (ARC-04) |
 | Validation | Walk-forward with purge and embargo, fold-local fitting, calibration | Time series never split at random | Specified |
 | Calendars | pandas-market-calendars, exchange-calendars | Correct sessions for US, UK and India | Used by the synthetic fixtures |
@@ -156,7 +156,7 @@ Not in the plan without a costed ADR: NAT Gateway, load balancers, RDS, GPUs, al
 
 <div align="center">
 
-<img src="docs/motion/budget.gif" width="860" alt="Animation: a £100 bar fills with data £30, AWS £22, Claude £15 and £3 for uncertainty, with a £30 reserve; warn, reduce and pause marks at £60, £75 and £85; three bars show the selected months: £46.48 with Claude off, £59.73 with Claude option A and the top-5 scan at its cap, and the Apple fee month of £141.52, the one allowed exception">
+<img src="docs/motion/budget.gif" width="860" alt="Animation: a £100 bar fills with data £30, AWS £22, Claude £15 and £3 for uncertainty, with a £30 reserve; warn, reduce and pause marks at £60, £75 and £85; three bars show the selected months: £47.81 with Claude off, £61.05 with Claude option A and the top-5 scan at its cap, just past the £60 warning, and the Apple fee month of £142.85, the one allowed exception">
 
 <sub>The ceiling, the plan and the selected months. <a href="docs/motion/budget.png">Still image</a>.</sub>
 
@@ -182,10 +182,14 @@ with Twelve Data Grow 55 at $29 and the owner's existing domain, mypaisapp.com, 
 
 | Month | Cash in the month |
 | --- | --- |
-| An ordinary month, Claude off | £46.48 |
-| An ordinary month, Claude option A | £54.73 |
-| Either, with the top-5 scan at its £5 cap | £51.48 or £59.73 |
-| The Apple fee month, only if the owner joins (the one allowed exception) | about £141.52 or £149.77 |
+| An ordinary month, Claude off | £47.81 |
+| An ordinary month, Claude option A | £56.05 |
+| Either, with the top-5 scan at its £5 cap | £52.81 or £61.05 |
+| The Apple fee month, only if the owner joins (the one allowed exception) | about £142.85 or £151.09 |
+
+These include 24 AWS training instance-hours a month (owner, 30 November 2026, MP-209), up from 12, which adds about
+$1.38 (£1.32) to every month. Claude option A with the scan at its cap now passes the £60 warning by £1.05; the owner
+accepted that. The month stays inside the £70 plan and below the £75 reduce mark.
 
 The earlier drafts (Grow at $79: £94.48 a month, £108.88 in a domain month; Grow 55 in a domain month: £60.88) are
 superseded by those choices. The fit stays conditional on the Grow 55 checkout price, listing rights and the measured
@@ -201,10 +205,12 @@ workload ([cost specification](docs/planning/foundation-specifications-2026-11-0
   left for forecast and price uncertainty); a scan overrun stops at the Claude cap. Paid use at launch: OWN-04
   "Approve paid Claude at launch" (5 November 2026, MP-184), whose cost read "£54.73 an ordinary month, £59.73 with the
   top-5 scan at its £5 cap. That is inside the £70 plan, but only 27p under the £60 warning, and £64.89 at adverse
-  rates." Picking it does not turn Claude on: paid calls still need the owner's explicit word when the time comes.
+  rates." Those figures predate 30 November 2026: with 24 training hours a month they are £56.05, £61.05 (£1.05 over
+  the warning) and £66.34. Picking it does not turn Claude on: paid calls still need the owner's explicit word when the time comes.
 - **Streaming.** One held SSE connection for a month costs about $21.60 of Lambda time before requests; design for
   short streams and re-reads.
-- **Training.** Capped by campaign, fit count and instance-hours, and admitted against the budget before it starts.
+- **Training.** Capped at four campaigns, 384 fits and 24 instance-hours a month (about $2.76 in Virginia), and
+  admitted against the budget before it starts.
 
 ### Guard rails
 

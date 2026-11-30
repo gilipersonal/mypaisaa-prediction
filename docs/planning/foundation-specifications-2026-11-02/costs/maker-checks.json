@@ -73,26 +73,26 @@
       },
       "mutations_rejected": 40,
       "virginia_known_answers_gbp": {
-        "grow79_ordinary": "94.48",
-        "grow79_apple_exception_month": "189.52",
-        "grow55_ordinary": "46.48",
-        "grow55_apple_exception_month": "141.52"
+        "grow79_ordinary": "95.81",
+        "grow79_apple_exception_month": "190.85",
+        "grow55_ordinary": "47.81",
+        "grow55_apple_exception_month": "142.85"
       },
       "expected_months_central_gbp": {
-        "claude_off": "46.48",
-        "claude_off_with_scan_cap": "51.48",
-        "claude_option_a": "54.73",
-        "claude_option_a_with_scan_cap": "59.73",
-        "apple_month_claude_off": "141.52",
-        "apple_month_claude_option_a": "149.77"
+        "claude_off": "47.81",
+        "claude_off_with_scan_cap": "52.81",
+        "claude_option_a": "56.05",
+        "claude_option_a_with_scan_cap": "61.05",
+        "apple_month_claude_off": "142.85",
+        "apple_month_claude_option_a": "151.09"
       },
       "superseded_mp20_round2": {
         "mutations_rejected": 25,
         "reason": "MP-20 round 2 fixes (3 Nov 2026) added four remainder mutations."
       },
       "apple_month_remainder_central_gbp": {
-        "apple_month_claude_off": "46.48",
-        "apple_month_claude_option_a": "54.73",
+        "apple_month_claude_off": "47.81",
+        "apple_month_claude_option_a": "56.05",
         "full_month_flags_kept": "R1-C1"
       },
       "superseded_mp20_owner_cost_answers": {
@@ -104,6 +104,27 @@
         "central_claude_off_full_month_thresholds": "warn, reduce and pause reached (recorded, R1-C1)",
         "central_claude_off_admission_thresholds": "none reached",
         "decision": "COST-Q4, owner 3 Nov 2026"
+      },
+      "superseded_mp209_training_hours": {
+        "virginia_known_answers_gbp": {
+          "grow79_ordinary": "94.48",
+          "grow79_apple_exception_month": "189.52",
+          "grow55_ordinary": "46.48",
+          "grow55_apple_exception_month": "141.52"
+        },
+        "expected_months_central_gbp": {
+          "claude_off": "46.48",
+          "claude_off_with_scan_cap": "51.48",
+          "claude_option_a": "54.73",
+          "claude_option_a_with_scan_cap": "59.73",
+          "apple_month_claude_off": "141.52",
+          "apple_month_claude_option_a": "149.77"
+        },
+        "apple_month_remainder_central_gbp": {
+          "apple_month_claude_off": "46.48",
+          "apple_month_claude_option_a": "54.73"
+        },
+        "reason": "Owner, 30 Nov 2026 (MP-209): AWS training raised from 12 to 24 instance-hours a month; every figure below recomputed from the model's lines."
       }
     },
     {

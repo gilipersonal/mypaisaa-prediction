@@ -9,7 +9,7 @@
   ];
   const PLACE_LINE = {
     files: '8 originals kept · 1 draft waiting', audit: 'Lineage complete · digest only', runs: 'US run Tue 21:15 · succeeded', agents: '7 routes · 5 code workers',
-    models: 'R2-HGB v4 waits on you · US tech 12 months paused', approvals: 'Settings v9 · catalogue v14', costs: '£46.42 committed · day 18 of 30', incidents: '1 not resolved · last restore passed', identity: '2 usable paths · passkey waits on the Developer Program'
+    models: 'R2-HGB v4 waits on you · US tech 12 months paused', approvals: 'Settings v9 · catalogue v14', costs: '£47.22 committed · day 18 of 30', incidents: '1 not resolved · last restore passed', identity: '2 usable paths · passkey waits on the Developer Program'
   };
   /* each state changes what a place can say, so no line claims more than the records know */
   const suffix = t => Object.fromEntries(Object.entries(PLACE_LINE).map(([k, v]) => [k, `${v} · ${t}`]));

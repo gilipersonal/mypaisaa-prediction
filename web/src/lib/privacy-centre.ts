@@ -78,7 +78,7 @@ export const LESS: ReadonlyArray<readonly [string, string]> = [
 
 /** The design's NOTICES, the three the centre lists: [icon, title, detail, unread, settled by]. */
 export const NOTICES: ReadonlyArray<readonly [string, string, string, boolean, string]> = [
-  ['alert', 'Cost close to the £60 warning', 'Forecast up to £59.73 · 08:12', true, ''],
+  ['alert', 'Cost passed the £60 warning', 'Forecast up to £61.05 · 08:12', true, ''],
   ['clock', 'HSBC price is late', 'Last price 14:10 · 16:50', true, 'OWN-07'],
   ['fan', 'Morning brief', '3 items · 07:30', false, '']
 ];

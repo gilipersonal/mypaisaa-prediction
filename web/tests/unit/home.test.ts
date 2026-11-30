@@ -57,7 +57,7 @@ describe('the cost pill is the design\'s, state by state, word for word', () => 
   it('masks the pounds and keeps the bar when amounts are hidden', () => {
     expect(pillOf('default', true).parts[0]!.t).toBe('£•• of £100');
     expect(pillOf('loading', true).parts[0]!.t).toBe('Last good £••');
-    expect(pillOf('default', true).fill).toBe(46.42);
+    expect(pillOf('default', true).fill).toBe(47.22);
   });
 });
 

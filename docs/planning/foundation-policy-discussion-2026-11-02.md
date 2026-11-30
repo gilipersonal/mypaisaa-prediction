@@ -15,7 +15,7 @@ This journal captures owner answers after Foundation Pack 1 commit `6e15f25a9fad
 | 005 | Allow explicitly approved complete transaction groups within imports | Fresh proposal; dependent entries stay together; unresolved entries remain pending |
 | 006 | Require all three components for the combined recommendation score | Preserve growth/protection/opportunity weights 35/40/25; no missing-as-zero or silent reweighting |
 | 007 | Trade-date holdings, separate cash settlement | Preserve source dates; no guessed settlement or double-counted cash |
-| 008 | At most two shared experiment campaigns/month | 96 fits and 6 instance-hours each; cost/resource admission can allow less |
+| 008 | At most four shared experiment campaigns/month (raised from two by the owner, 30 Nov 2026, MP-209) | 96 fits and 6 instance-hours each, 384 fits and 24 instance-hours a month; cost/resource admission can allow less |
 | 009 | Labelled analytical FIFO fallback when history supports it | Preserve broker figures; separate from tax basis; no invented history |
 | 010 | Account-lifetime core financial/decision evidence | Deletion and permissions apply; original files and operational telemetry remain separate |
 | 011 | One-hour private export download authorization | New authenticated request after expiry; separate from stored-export retention and financial approvals |
@@ -144,6 +144,8 @@ Source: `call_2f0fe9f7c5d149ab9a23dc07c50aee2a`, answer **“Two bounded campaig
 - Qualification of different scopes is staged. Two campaigns do not promise that every required horizon or market is retrained or qualified every month. The agreed forecast horizons remain requirements.
 - Approved models may continue daily inference independently of retraining, with separate 30-minute quote/risk monitoring where eligible.
 - Cost admission, permitted data use and resource checks may allow less than these ceilings. The £100 all-in envelope, £70 operation/£30 reserve policy, no-uncovered-Claude-call rule and owner model-promotion approval remain in force.
+
+**Raised 30 November 2026 (MP-209).** IND-OD-07, 30 November 2026 (MP-209): the owner picked "Raise to four a month", then "All campaigns (Recommended)". The option read: "One rule: four campaigns a month, up to 96 fits each, 384 fits a month across dev and prod. It replaces the two-campaign ceiling (POLICY-008) everywhere, and the pass bar is tightened for the extra tries." The owner then picked "Raise AWS to 24 hours", whose option read "All four campaigns can run on AWS. The training line doubles to about $2.76 to $3.19 a month, and every total and share measured against it is recomputed across the records.", and "Go to 24, accept the warning", accepting that Claude option A with the top-5 scan at its cap then passes the £60 warning (about £61.05). What is superseded: only the monthly limits above, two campaigns, 192 runs and 12 training-instance hours, which become four, 384 and 24. The per-campaign 96 runs and six instance-hours, and every other bullet, stand. The record above is kept as the owner's 2 November answer. A pick's option text is not the owner's own reasoning (lesson 42).
 - This confirms the campaign, fit and compute ceilings within `SCI-D04`; it does not approve all model/feature choices or authorise experiments, paid calls, jobs, UX or implementation. Round 2 remains paused.
 
 Integration targets: [SCI-D04](foundation-specifications-2026-11-02/forecasting/open-decisions.json) and [evaluation resource protocol](foundation-specifications-2026-11-02/forecasting/evaluation-protocol.json).

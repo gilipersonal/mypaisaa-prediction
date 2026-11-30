@@ -1,13 +1,13 @@
 {
  "slug": "rec-forecast",
  "page_id": "6127742",
- "version": 5,
- "sent_sha256": "4013b730a723369fb4b62d2b9f3c2c0c7fb505148aaf39b51f08c43f29a7afef",
- "readback_sha256": "08c33641c1698834f32cc28b5e789215774267191b40d42b59a306a0cdb26024",
- "canonical_sha256": "c1021dfdb46eeae8b4f4243eada172297b279d8f409b13e79960b1f3c67afdcf",
+ "version": 6,
+ "sent_sha256": "b14363f7bdc1b3a8ed88a6131cec36dfc16295b57f885c7c163ccd537f8951c6",
+ "readback_sha256": "15a37f562cf7478073e30cf578f72cd5c7df1700ef68e7d5bf2eb5b896939bd9",
+ "canonical_sha256": "c7f81cd094b42b443fdbbd8659ece8c2589af6a00c26d5d0057768b99926b354",
  "parts": 156,
  "verdict": "match",
  "differences": [],
  "id_checked": true,
- "read_at": "2026-11-24T14:44:23Z"
+ "read_at": "2026-11-30T21:41:49Z"
 }

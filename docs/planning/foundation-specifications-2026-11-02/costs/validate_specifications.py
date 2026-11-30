@@ -142,7 +142,7 @@ def main() -> None:
             assert (cash <= 100) == variant["run_rate_within_100_reference"]
             variants += 1
         hours = sum(D(line["quantity"]) for record in result["environment_costs"].values() for line in record["line_items"] if line["name"] == "training_instance_hour")
-        assert hours == (12 if result["scenario"] == "baseline" else 56)
+        assert hours == (24 if result["scenario"] == "baseline" else 56)  # 24 since owner, 30 Nov 2026 (MP-209)
     reservation = read("costs", "reservation-contract.json")
     boundary = reservation["credit_proof_boundary"]
     assert boundary["current_admissible_credit_usd"] == 0
@@ -173,9 +173,9 @@ def main() -> None:
     assert {d["id"] for d in model["data_options"] if d["owner_selected"]} == {"Grow55_support_candidate", "Basic_dev"}
     expected_months = {(m["claude"], m["scan"]): m["cash_gbp"] for m in model["expected_months_owner_selection"]["months"]
                        if m["fx_scenario"] == "central" and m["timing"] == "ordinary_month"}
-    assert expected_months == {("claude_off", "without_scan"): "46.48", ("claude_off", "with_scan_allowance_cap"): "51.48",
-                               ("claude_option_a", "without_scan"): "54.73", ("claude_option_a", "with_scan_allowance_cap"): "59.73"}
-    print(json.dumps({"status": "passed", "json_files": len(files), "schema_instances": instance_counts, "negative_shapes_rejected": 5, "run_rate_variants": variants, "cash_variants": timing_counts["cash_variants"], "region_workload_scenarios": len(model["results"]), "expected_months_central_gbp": {"claude_off": "46.48", "claude_off_with_scan_cap": "51.48", "claude_option_a": "54.73", "claude_option_a_with_scan_cap": "59.73"}, "independent_review": False, "network_or_service_calls": False}, indent=2))
+    assert expected_months == {("claude_off", "without_scan"): "47.81", ("claude_off", "with_scan_allowance_cap"): "52.81",
+                               ("claude_option_a", "without_scan"): "56.05", ("claude_option_a", "with_scan_allowance_cap"): "61.05"}
+    print(json.dumps({"status": "passed", "json_files": len(files), "schema_instances": instance_counts, "negative_shapes_rejected": 5, "run_rate_variants": variants, "cash_variants": timing_counts["cash_variants"], "region_workload_scenarios": len(model["results"]), "expected_months_central_gbp": {"claude_off": "47.81", "claude_off_with_scan_cap": "52.81", "claude_option_a": "56.05", "claude_option_a_with_scan_cap": "61.05"}, "independent_review": False, "network_or_service_calls": False}, indent=2))
 
 
 if __name__ == "__main__":
