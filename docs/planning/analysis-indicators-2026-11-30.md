@@ -1,8 +1,9 @@
 # Analysis-only indicators at no extra cost
 
 **Status: proposed specification, maker checked, unreviewed (MP-209, epic MP-208, 30 November 2026).** This card
-authorises no build, training, data source, spending or publication. Only the owner's words quoted below are
-decisions; everything else is proposed and waits for the owner's answers in [Open decisions](#open-decisions).
+authorises no build, training, data source, spending or publication. The owner answered IND-OD-01 to IND-OD-08 on
+30 November 2026 ([Owner answers](#owner-answers-30-november-2026)); those answers and the owner's words quoted below
+are decisions. Every method, threshold and figure not settled by an answer stays proposed.
 
 ## What the owner asked
 
@@ -24,27 +25,32 @@ system. MP executes no trade, submits no order, holds no broker credential and f
 - Ceiling: £100 a month all-in, £70 planned and £30 reserve.
 - Models: R0 simple baselines, R1 regularised linear models, R2 bounded boosted trees, and modules F1 to F8
   ([forecasting specification](foundation-specifications-2026-11-02/forecasting/forecasting-specification.md), SCI-04).
-- Qualification: purged walk-forward folds (ADR-0003), at most two campaigns a month of at most 96 learned fits each,
-  192 a month in all; a candidate must beat the strongest simple baseline, then pass 8 scored weeks in shadow before
-  the owner can promote it (SCI-05 to SCI-07).
+- Qualification: purged walk-forward folds (ADR-0003); a candidate must beat the strongest simple baseline, then pass
+  8 scored weeks in shadow before the owner can promote it (SCI-05 to SCI-07). The campaign ceiling is the one part
+  this card changes: see Cost and capacity.
 - Indicators already specified in the CAP-02 rules engine: EMA 20/50/200, Wilder RSI-14, MACD 12/26/9, TRIX-15,
   Bollinger 20/2 with %B, ATR-14, realised and EWMA volatility with its percentile, one-year drawdown and 12-1
   momentum; F8 adds the 20/60 moving-average cross and the 20-session breakout, with ADX, stochastic, on-balance
   volume, Ichimoku, Donchian and Keltner as retained extensions (MP-120).
 
-## The proposal in one rule
+## Readings, experimental predictions and qualified forecasts
 
-Each indicator below is shown in one of two ways (proposed):
+The owner chose to show predictions early, marked experimental, on the Indicators screens only (IND-OD-01 and its
+scope question, below). So each indicator shows in one of three ways:
 
-1. **Descriptive, shown at once.** A measured fact as of the data cutoff: an RSI value, a spread's width in standard
-   deviations, a set of what-if weights, an order's share of average volume. It carries its as-of time, its data
-   freshness and, where it has one, its past track record with the case count. It is never worded as a probability.
-2. **Forecast, shown only after qualification.** Any claim about what happens next ("likely to revert", a return
-   range, an event probability) is a forecast. It goes through the existing qualification protocol and the trial
-   budget, and shows as a forecast only after the owner promotes it. Until then it is labelled heuristic.
+1. **Reading.** A measured fact as of the data cutoff: an RSI value, a spread's width in standard deviations, a set of
+   what-if weights, an order's share of average volume. It carries its as-of time, its data freshness and, where it
+   has one, its past track record with the case count. It is never worded as a probability.
+2. **Experimental prediction.** A claim about what happens next ("likely to revert", a return range, an event
+   probability) from a method that has not yet qualified. It appears only on the Indicators screens, labelled
+   Experimental, and is scored in a separate experimental record. It stays out of the top-5 ranking, alerts,
+   briefings and the official track record.
+3. **Qualified forecast.** The same claim after it has beaten the strongest simple baseline and passed 8 scored weeks
+   in shadow, and the owner has promoted it. The 8-week rule still decides promotion; showing a prediction as
+   experimental is not promotion.
 
-This lets the screens show useful analysis early without spending the trial budget, and keeps MP's rule that no
-forecast appears before it has earned its place.
+Proposed, not the owner's words: an experimental prediction shows its method, the date it started, its experimental
+score so far with the matured count, and the baseline it must beat.
 
 ## The indicator families (proposed)
 
@@ -52,15 +58,17 @@ Module ids F9 to F11 and family R3 are proposed names, chosen to sit beside F1 t
 
 ### F9 Relative value: pairs (MP-210)
 
-- **Inputs:** daily closes already planned. Pairs are named in advance, each within one segment, one market and one
-  currency; no search across every possible pair, so the multiple-testing problem stays small.
+- **Inputs:** daily closes already planned. A rule proposes candidate pairs and the owner confirms each (IND-OD-02).
+  Proposed rule: same segment, market and currency, ranked by how closely the two prices moved together, at most 20
+  proposed. Choosing pairs by past fit makes a test on the same history look better than it is, so (proposed) the
+  rule picks on an earlier window and the test and track record use only the later one.
 - **Method:** hedge ratio by least squares on the fit region only; Engle-Granger cointegration test; spread z-score on
   a declared trailing window; half-life from an AR(1) fit on the spread.
 - **Shown:** the spread's width in standard deviations, the half-life, the test's p-value and how many pairs were
   tested, and the past cases at a similar width with what followed them and the case count. Overlapping windows are
   grouped as F4 groups them. A pair that fails the test shows as "not related", never as a signal.
-- **Forecast form (later):** the probability that the spread narrows within 5, 10 or 20 sessions, qualified as an
-  event classifier.
+- **Prediction form:** the probability that the spread narrows within 5, 10 or 20 sessions, shown as experimental
+  until it qualifies as an event classifier.
 
 ### Mean reversion from RSI and Bollinger (MP-211)
 
@@ -68,9 +76,9 @@ Module ids F9 to F11 and family R3 are proposed names, chosen to sit beside F1 t
 - **Method:** readings declared before scoring (proposed: RSI-14 below 30 or above 70; %B below 0 or above 1). For
   each, the past outcome over 5, 10 and 20 sessions for the same listing, compared with that listing's unconditional
   base rate over the same horizon.
-- **Shown:** the reading, the past hit rate beside the base rate, and the case count. Labelled heuristic until a
-  qualified probability mapping exists; only an independently qualified mapping may turn a rule output into a
-  probability (SCI-04).
+- **Shown:** the reading, the past hit rate beside the base rate, and the case count. Any probability drawn from it is
+  an experimental prediction until a qualified mapping exists; only an independently qualified mapping may turn a rule
+  output into a qualified probability (SCI-04).
 
 ### F10 Portfolio what-if (MP-212)
 
@@ -82,8 +90,8 @@ Module ids F9 to F11 and family R3 are proposed names, chosen to sit beside F1 t
 - **Shown:** for each mix, volatility, worst drawdown, concentration and the turnover from the current mix. Figures
   are shown twice: on the history the weights were fitted on, which flatters them and says so, and walk-forward, where
   each period's weights use only earlier data.
-- **Framing:** a comparison, never an instruction to hold a weight. Every screen carries "Analysis only. MP places no
-  orders." Whether this sits inside F7 (contribution experimentation) or as its own module is an open decision.
+- **Framing:** a side-by-side comparison, never an instruction to hold a weight (IND-OD-04). Every screen carries
+  "Analysis only. MP places no orders." It is its own module, F10, reusing F7's matched comparisons (IND-OD-03).
 
 ### Low-volatility factor from prices (MP-213)
 
@@ -94,23 +102,25 @@ Module ids F9 to F11 and family R3 are proposed names, chosen to sit beside F1 t
 
 ### R3 Deep-learning challengers on CPU (MP-214)
 
-- **Candidates (proposed, not selected):** a small LSTM on lagged daily features, trained on CPU, and a pretrained
-  time-series foundation model used without training (Amazon's Chronos and Google's TimesFM are examples to check;
-  licence, version and CPU fit to be confirmed in the ADR). A pretrained model's quantiles can fill the existing
-  q10/q50/q90 contract.
+- **Candidates:** both, one small LSTM on lagged daily features trained on CPU and one pretrained time-series model
+  used without training (IND-OD-05). Which pretrained model is proposed, not selected: Amazon's Chronos and Google's
+  TimesFM are examples to check, with licence, version and CPU fit confirmed in the ADR. A pretrained model's
+  quantiles can fill the existing q10/q50/q90 contract.
 - **Qualification:** exactly as R1 and R2: each configuration counts against the trial budget and must beat the
   strongest simple baseline, then pass shadow.
 - **Contamination:** a pretrained model may have seen the test years during its pretraining. Its outputs default to
   prospective-only, as the LLM factors do, unless a bounded contamination study supports a narrower claim.
-- **Compute:** CPU only, no GPU and no new paid service. Where training runs (the owner's Mac, Lambda, or ARC-04's
-  selective SageMaker training) is decided in a new ADR before any training.
+- **Compute:** CPU only, no GPU and no new paid service. Where it runs, in the owner's words (IND-OD-05b): "Locally on
+  MAC if AWS is costly for this, then later live on AWS (we can decide later based on expected monthly pricing". The
+  ADR, written before any training, prices the AWS option per month so the owner can make that later call; until
+  then, campaigns run on the owner's Mac with the code, data hash and versions recorded (proposed).
 
 ### F11 Execution helpers from end-of-day data (MP-215)
 
 - **Inputs:** daily volume and close; volume only where reliable (SCI-03). A listing without reliable volume, such as
   a fund priced by NAV, shows "not applicable".
 - **Method:** average daily volume and value traded over 20 and 60 sessions; the planned order as a share of it; when
-  the share passes a declared threshold (10% proposed), a split across days that keeps each day under it.
+  the share passes 10% of average daily volume (IND-OD-06), a split across days that keeps each day under it.
 - **Shown:** those figures, with no promise of a fill price. A form that records a planned order says in one sentence
   that MP places no order (lesson 33).
 
@@ -121,9 +131,10 @@ value, factors, events and sentiment, model forecasts, portfolio what-if, and ex
 volatility and events reuse indicators already specified; the screens group them, they do not redefine them.
 
 Every card shows the reading, its as-of time and data freshness, its track record with the case count where it has
-one, whether it is descriptive or a qualified forecast, and "Analysis only. MP places no orders." Options are drawn on
-Prism through `mp-design-first` and the owner picks before any build. The build starts on synthetic data after the
-local read API step, like the read-only screens; real figures arrive with PH-03's market data.
+one, whether it is a reading, an experimental prediction or a qualified forecast, and "Analysis only. MP places no
+orders." Options are drawn on Prism through `mp-design-first` and the owner picks before any build. The screens'
+design comes first (IND-OD-08). The build starts on synthetic data after the local read API step, like the read-only
+screens; real figures arrive with PH-03's market data.
 
 ## Excluded, and why
 
@@ -137,29 +148,50 @@ local read API step, like the read-only screens; real figures arrive with PH-03'
 
 ## Cost and capacity
 
-- **Money:** no new data source or paid service. Every calculation runs on CPU on daily data. The expected marginal
-  cost is about nil, to be confirmed against the cost model in the R3 ADR before any training.
-- **Trial budget, the real limit:** descriptive indicators spend none. Each forecast form spends campaigns: the pairs
-  reversion classifier, the mean-reversion mapping and the two R3 challengers are four new learned families. If each
-  needed one campaign per market for the US, UK and India, that is twelve campaigns, six months at two a month,
-  queued behind the R1 and R2 baselines and the seven event kinds already waiting. This is an illustration of the
-  arithmetic, not a schedule.
+- **Money:** no new data source or paid service. Every calculation runs on CPU on daily data, and campaigns run on
+  the owner's Mac until the owner decides on AWS.
+- **Campaigns:** the owner raised the limit to four campaigns a month for all campaigns (IND-OD-07 and its scope
+  question): up to 96 fits each, 384 fits a month across dev and prod. This replaces POLICY-008's two campaigns and
+  192 fits. Proposed, not the owner's words: each campaign keeps its six training instance-hours, so the monthly
+  bound becomes 24 instance-hours instead of 12. At the cost specification's ml.m5.large range of $0.115 to $0.133
+  an hour, 12 extra hours add $1.38 to $1.60 a month if they run on AWS, and nothing on the Mac.
+- **The pass bar:** the option the owner picked says the bar is tightened for the extra tries. How is proposed: the
+  2% hurdle and the paired 95% block interval stay, and a campaign's comparison accounts for every alternative tried
+  across the month, not only within the campaign.
+- **Queue:** readings spend no campaigns. The pairs reversion classifier, the mean-reversion mapping and the two R3
+  challengers are four new learned families. If each needed one campaign per market for the US, UK and India, that is
+  twelve campaigns, three months at four a month, sharing the queue with the R1 and R2 baselines and the seven event
+  kinds. This is an illustration of the arithmetic, not a schedule.
 
-## Open decisions
+## Owner answers, 30 November 2026
 
-| Id | Question | Proposed answer |
-| --- | --- | --- |
-| IND-OD-01 | Is the descriptive-now, forecast-after-qualification split right? | Yes |
-| IND-OD-02 | Who names the pairs, and how many? | The owner names them, at most 20, each within one segment |
-| IND-OD-03 | Does the portfolio what-if sit inside F7 or as its own module F10? | Its own module, reusing F7's matched comparators |
-| IND-OD-04 | Do what-if weights stay on the right side of "no personalised advice" when framed as a comparison? | Yes, as a comparison with no instruction |
-| IND-OD-05 | Which R3 candidates, and where does training run? | One small LSTM and one pretrained model; where it runs in the ADR |
-| IND-OD-06 | Execution helper threshold for suggesting a split | 10% of average daily volume |
-| IND-OD-07 | Keep two campaigns a month, so the new families queue, or raise the budget? | Keep two; descriptive indicators fill the screens meanwhile |
-| IND-OD-08 | Build order | Screens design first (MP-216), then MP-211, MP-210, MP-212, MP-213, MP-215; MP-214 last |
+Asked on question cards in chat. A pick's option text is not the owner's own reasoning (lesson 42). Six picks are the
+Recommended option; the owner chose otherwise on IND-OD-01, IND-OD-02 and IND-OD-07, and wrote an own answer on
+IND-OD-05b.
+
+- IND-OD-01, 30 November 2026 (MP-209): the owner picked "Predictions early, marked experimental". The option read: "Unqualified predictions also show, labelled experimental. Faster to see, but you would be reading claims MP has not tested."
+- IND-OD-01 scope, 30 November 2026 (MP-209): the owner picked "Indicators screens only (Recommended)". The option read: "They appear only on the Indicators screens, labelled Experimental, and are scored in a separate experimental record. They stay out of the top-5 ranking, alerts, briefings and the official track record. The 8-week rule still decides promotion."
+- IND-OD-02, 30 November 2026 (MP-209): the owner picked "A rule proposes, I confirm". The option read: "MP suggests pairs from the same segment with the closest past price relationship; you approve each. Picking by past fit makes the test look better than it is, so the results are discounted for it."
+- IND-OD-03, 30 November 2026 (MP-209): the owner picked "Its own module, F10 (Recommended)". The option read: "A separate module that reuses F7's matched comparisons. Keeps F7 about contribution policies and lets the what-if change on its own."
+- IND-OD-04, 30 November 2026 (MP-209): the owner picked "Side-by-side comparison (Recommended)". The option read: "Shows each mix's weights with its volatility, worst drawdown, concentration and turnover from your mix. Never says 'hold X%'. Stays inside the current rule."
+- IND-OD-05, 30 November 2026 (MP-209): the owner picked "Both: small LSTM + pretrained (Recommended)". The option read: "One small LSTM trained on daily data, and one pretrained time-series model (such as Chronos or TimesFM) used without training. Two families, so double the test budget."
+- IND-OD-05b, 30 November 2026 (MP-209): the owner wrote "Locally on MAC if AWS is costly for this, then later live on AWS (we can decide later based on expected monthly pricing".
+- IND-OD-06, 30 November 2026 (MP-209): the owner picked "Above 10% of daily volume (Recommended)". The option read: "Above this share an order starts to move the price noticeably. MP suggests a split that keeps each day under 10%."
+- IND-OD-07, 30 November 2026 (MP-209): the owner picked "Raise to four a month". The option read: "Doubles test throughput, so new families qualify sooner. More fits means more chances of a lucky pass, so the bar must account for it, and compute use doubles."
+- IND-OD-07 scope, 30 November 2026 (MP-209): the owner picked "All campaigns (Recommended)". The option read: "One rule: four campaigns a month, up to 96 fits each, 384 fits a month across dev and prod. It replaces the two-campaign ceiling (POLICY-008) everywhere, and the pass bar is tightened for the extra tries."
+- IND-OD-08, 30 November 2026 (MP-209): the owner picked "Screens design first (Recommended)". The option read: "Design the Indicators screens (MP-216) and you pick one. Then mean reversion (MP-211), pairs (MP-210), portfolio what-if (MP-212), low-volatility (MP-213) and execution helpers (MP-215). Deep learning (MP-214) comes last. This follows MP's design-before-build order."
 
 ## Records this touches
 
 The epic and stories are in Jira (MP-208 to MP-216) and in `trace.json`. The [decision log](ma-reconciliation-2026-11-02/decision-log.md)
-records the owner's words. The forecasting specification, the phase-story baseline and the Confluence pages are not
-changed by this card: they follow through `mp-plan-sync`, with the owner's yes, once the open decisions are answered.
+records the owner's words.
+
+IND-OD-07 changes a standing rule, POLICY-008, so every record that states the two-campaign ceiling must change with
+it (lesson 4), and "two campaigns a month" becomes a retired fact (lesson 21). Those records are not changed on this
+branch: they follow through `mp-plan-sync`, with the owner's yes. They are the root documents (`ARCHITECTURE.md`,
+`TECH-STACK.md`), the forecasting specification with its model catalogue, open decisions and acceptance cases, the
+cost specification and cost model, the policy discussion, the PH-04 and PH-09 story records, the Confluence generator
+and its PH-04, PH-09 and forecasting pages, the Lucid architecture drawing, the architecture explainer, the Market
+Agent page and the admin design's models journey. The signed baseline sign-off pack stays frozen, and the MP-64 review
+records stay as history. IND-OD-01's experimental display also lands in the evaluation protocol's live display
+policies through the same sync.
