@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "notes": [
+    "The crew plugin's overlay for mypaisaa-prediction (MP-219). It holds no rules of its own: it points at this repo's rules and gates. Check it with /crew:init --check.",
+    "A change's checks come from python3 scripts/review_checks.py --base <base> [--run], which maps changed paths to checks (.claude/rules/mp-workflow.md). Checks in the broader tier (web, site, synthetic-data, synthetic-imports, design-walk) are deferred unless --broader or --all is given.",
+    "Two areas overlap on purpose: design's docs/design/** and docs/market-agent/** sit inside records' docs/**, and data's three synthetic scripts sit inside tooling's scripts/**. The more specific area owns those files, so each file has one owner when lanes are cut."
+  ],
+  "areas": {
+    "backend": {
+      "paths": [
+        "backend/**"
+      ],
+      "agent": "backend",
+      "rules": [
+        "AGENTS.md",
+        "README.md"
+      ],
+      "gate": "backend",
+      "checks": [
+        "uv run --project backend --frozen --extra dev ruff check backend",
+        "uv run --project backend --frozen --extra dev pytest backend/tests -q"
+      ],
+      "notes": [
+        "The commands are review_checks.py's backend check and README.md's Checks section. Python 3.12+, typed FastAPI, API paths versioned under /api/v1, Pydantic schemas at the boundary (AGENTS.md, Backend conventions).",
+        "Today it is the FastAPI starter: /api/v1/health and a sample SSE stream (README.md, Where it stands)."
+      ]
+    },
+    "web": {
+      "paths": [
+        "web/**"
+      ],
+      "agent": "frontend",
+      "rules": [
+        "AGENTS.md",
+        ".claude/rules/design-sync.md",
+        ".claude/skills/mp-design-first/SKILL.md"
+      ],
+      "checks": [
+        "npm --prefix web run check",
+        "npm --prefix web test"
+      ],
+      "notes": [
+        "No gate in .claude/jira-flow.json covers web/. Its whole check is review_checks.py's web check (broader tier): npm ci, check, test, build, e2e, then the design parity gate. Run it with python3 scripts/review_checks.py --base <base> --run --broader.",
+        "web/src/lib/data/sample.generated.json and web/src/lib/prism/design.generated.css are written by npm --prefix web run assets, never by hand.",
+        "The app is a static SvelteKit PWA on Prism, on sample data only (README.md, What is in the repository). Build only the picked and approved design (.claude/skills/mp-design-first/SKILL.md)."
+      ]
+    },
+    "site": {
+      "paths": [
+        "site/**"
+      ],
+      "agent": "frontend",
+      "rules": [
+        "AGENTS.md",
+        "site/README.md",
+        ".claude/rules/design-sync.md"
+      ],
+      "checks": [
+        "npm --prefix site run build",
+        "npm --prefix site run check"
+      ],
+      "notes": [
+        "A static concept and architecture presentation: documentation, not the product app (README.md).",
+        "site/dist/ is tracked and rewritten by the build; keep site/.openai/hosting.json intact (AGENTS.md, .claude/skills/autoship/SKILL.md).",
+        "New designs do not go to site/ (.claude/rules/design-sync.md)."
+      ]
+    },
+    "design": {
+      "paths": [
+        "docs/design/**",
+        "docs/market-agent/**"
+      ],
+      "agent": "designer",
+      "rules": [
+        ".claude/rules/design-sync.md",
+        ".claude/skills/mp-design-first/SKILL.md"
+      ],
+      "checks": [
+        "python3 scripts/design_sync.py check",
+        "python3 scripts/design_tokens.py check",
+        "python3 scripts/design_gates.py check"
+      ],
+      "notes": [
+        "Every design starts from Prism (docs/design/prism/). tokens.css and PrismTokens.swift are generated from tokens.json by python3 scripts/design_tokens.py build, never edited by hand (.claude/rules/design-sync.md).",
+        "docs/design/journeys/index.html and docs/design/admin/index.html are built by their build.py; --check fails while they are stale.",
+        "Each round is drawn under docs/design/reviews/MP-<n>/ with 2 or 3 options, one marked (Recommended); the lead publishes it as a private Claude HTML artifact and records it with python3 scripts/design_sync.py record (.claude/rules/design-sync.md, rules 2 and 4)."
+      ]
+    },
+    "records": {
+      "paths": [
+        "README.md",
+        "ARCHITECTURE.md",
+        "TECH-STACK.md",
+        "docs/**"
+      ],
+      "agent": "scribe",
+      "rules": [
+        ".claude/rules/plan-sync.md",
+        "AGENTS.md"
+      ],
+      "checks": [
+        "python3 docs/readme/check_readme.py",
+        "python3 scripts/check_retired_facts.py"
+      ],
+      "notes": [
+        "The owner's recorded answers come first; the root docs (README.md, ARCHITECTURE.md, TECH-STACK.md) follow them and win over every other record (.claude/rules/plan-sync.md, rule 1).",
+        "Generated, never edited by hand: docs/confluence/pages/** (python3 docs/confluence/build_pages.py write).",
+        "A fact the owner retires goes into docs/planning/retired-facts.json the same day (.claude/rules/independent-review.md, lesson 21).",
+        "Publishing Confluence and writing Jira descriptions are the lead's acts, each scope on its own yes (.claude/rules/jira-flow.md, the ship gate table; the mp-plan-sync skill)."
+      ]
+    },
+    "data": {
+      "paths": [
+        "fixtures/**",
+        "scripts/synthetic_data.py",
+        "scripts/validate_synthetic_data.py",
+        "scripts/synthetic_import_samples.py"
+      ],
+      "agent": "data",
+      "rules": [
+        "AGENTS.md",
+        "docs/synthetic-test-data.md",
+        "docs/synthetic-import-samples.md"
+      ],
+      "checks": [
+        "python3 scripts/review_checks.py --base origin/main --run --broader"
+      ],
+      "notes": [
+        "review_checks.py selects synthetic-data for fixtures/ and the synthetic scripts, and synthetic-imports for scripts/synthetic_import_samples.py; both are broader tier, so --broader runs them.",
+        "Never use random train/test splitting for time-series predictions; fit transformations, imputers, feature selection and calibration only within each training fold (AGENTS.md, Quantitative and research rules).",
+        "Illustrative data only: real instrument identities from fixtures/synthetic/instruments.json, simulated prices, never the owner's real holdings (.claude/skills/mp-design-first/SKILL.md)."
+      ]
+    },
+    "tooling": {
+      "paths": [
+        "scripts/**",
+        "tests/**",
+        "review/**",
+        ".claude/rules/**",
+        ".claude/skills/**"
+      ],
+      "agent": "backend",
+      "rules": [
+        ".claude/rules/independent-review.md",
+        ".claude/rules/mp-workflow.md"
+      ],
+      "checks": [
+        "python3 scripts/review_checks.py --base origin/main --run"
+      ],
+      "notes": [
+        "When a new kind of file appears, add its mapping to scripts/review_checks.py rather than skipping its checks (.claude/rules/mp-workflow.md).",
+        "A gate fails closed and its selftest proves it bites; a selftest proves the gate, not its harness; a rewritten check keeps every refusal the old one made (.claude/rules/independent-review.md, lessons 8 to 10).",
+        "A ledger check is never deleted; it is retired with a recorded reason (.claude/rules/independent-review.md, lesson 13)."
+      ]
+    },
+    "ci": {
+      "paths": [
+        ".github/**"
+      ],
+      "agent": "cicd",
+      "rules": [
+        ".claude/rules/jira-flow.md"
+      ],
+      "checks": [
+        "python3 scripts/check_agent_config.py",
+        "actionlint -color .github/workflows/jira-key.yml .github/workflows/verify.yml"
+      ],
+      "notes": [
+        "check_agent_config.py holds .github/main-protection.json to exactly the CI checks the workflows define. A merge waits for every check listed there, CodeQL included (.claude/rules/jira-flow.md, Merge and close; .claude/skills/autoship/SKILL.md)."
+      ]
+    }
+  },
+  "gates": {
+    "from": ".claude/jira-flow.json"
+  },
+  "flows": {
+    "start": "Know the issue from the branch (MP-<n>-<slug>), else /jira-flow:status; read the issue and its acceptance criteria; move it from To Do to In Progress at the first edit, through a transition looked up on that issue (.claude/rules/jira-flow.md, habits 1 and 2)",
+    "design": "mp-design-first (.claude/skills/mp-design-first/SKILL.md): architecture sign-off and UX authority first; 2 or 3 options drawn locally on Prism, one marked (Recommended); the owner picks and the pick is the spec; each design synced to a private Claude HTML artifact (.claude/rules/design-sync.md)",
+    "track": "/jira-flow:track before a change is reported as done: the files changed, the gates and their results, what was verified, anything left open (.claude/rules/jira-flow.md, habit 3)",
+    "ship": "autoship (.claude/skills/autoship/SKILL.md): release gates, commit and push the issue branch, then one question naming every act; a PR, a merge and closing the issue each only when the running prompt asks",
+    "review": "mp-independent-review (.claude/skills/mp-independent-review/SKILL.md), a yes per round: gates first, then at most four blind crew:reviewer lanes in one message (p, s, c, d, b), briefed from .claude/skills/autoship/review-brief.md; the ledger and state are review/MP-<n>/ (.claude/rules/independent-review.md)",
+    "regression": "mp-review-regression (.claude/skills/mp-review-regression/SKILL.md): the fixed-findings ledger on its own, on its own yes naming the ledger",
+    "plan": "mp-plan-sync (.claude/skills/mp-plan-sync/SKILL.md): a yes to the exact scope, check-only by default; each external write scope (Confluence, Jira, Lucid) on its own yes",
+    "diagrams": "mp-architecture-diagrams (.claude/skills/mp-architecture-diagrams/SKILL.md): Lucid, native AWS shapes, a manifest; sharing and publication on their own yes"
+  },
+  "shared": [
+    {
+      "path": "docs/planning/trace.json",
+      "owner": "lead",
+      "why": "the offline Jira mirror; each issue's code paths, checked by plan_sync.py (.claude/rules/plan-sync.md)"
+    },
+    {
+      "path": "docs/confluence/confluence.json",
+      "owner": "lead",
+      "why": "page ids and versions, recorded after a publish the lead makes"
+    },
+    {
+      "path": "docs/design/artifacts.json",
+      "owner": "lead",
+      "why": "recorded by python3 scripts/design_sync.py record after every artifact publish (.claude/rules/design-sync.md, rule 4)"
+    },
+    {
+      "path": "docs/planning/retired-facts.json",
+      "owner": "records",
+      "why": "read by scripts/check_retired_facts.py across the root docs, the generators, diagrams and site pages"
+    },
+    {
+      "path": "docs/design/prism/tokens.json",
+      "owner": "design",
+      "why": "the one source for tokens.css and PrismTokens.swift, and an input to the web check"
+    },
+    {
+      "path": "scripts/review_checks.py",
+      "owner": "tooling",
+      "why": "every lane's checks come from its path map; one lane changes it at a time"
+    },
+    {
+      "path": ".github/main-protection.json",
+      "owner": "ci",
+      "why": "names the required checks; check_agent_config.py holds it equal to the workflows"
+    },
+    {
+      "path": "backend/uv.lock",
+      "owner": "backend",
+      "why": "one lane changes Python dependencies at a time; an input to the python-errors check"
+    },
+    {
+      "path": "web/package-lock.json",
+      "owner": "web",
+      "why": "one lane changes the web app's dependencies at a time"
+    },
+    {
+      "path": "site/package-lock.json",
+      "owner": "site",
+      "why": "one lane changes the site's dependencies at a time"
+    }
+  ],
+  "limits": [
+    "Every branch is MP-<n>-<slug>, every commit subject MP-<n>: <subject>, every PR title [MP-<n>] <title>; the lead commits, at the join (.claude/rules/jira-flow.md).",
+    "A pull request, a merge and closing an issue each need the owner's word in the prompt that is running; MP never inherits mypaisa-agent's exceptions (.claude/rules/jira-flow.md, the ship gate).",
+    "Every independent review round needs its own yes; a no or any other answer means the work is reported as unreviewed (.claude/rules/independent-review.md).",
+    "At most five agents run at once, including the coordinator (.claude/rules/mp-workflow.md): so at most four crew agents, and at most four reviewers (.claude/rules/independent-review.md).",
+    "Publishing or syncing Confluence, Jira descriptions, Lucid or the site needs a yes, each scope separately (.claude/rules/jira-flow.md, the ship gate table).",
+    "Plan-sync and the security scan run only on Arun's yes, asked once at the end of the work, in the same question as the review and any ship question (~/.claude/CLAUDE.md, \"Plan-sync and the security scan: ask me first\").",
+    "Codex keeps its own files in .codex/ and .agents/; Claude work does not edit them, because two of them are digest-pinned by tests (.claude/rules/mp-workflow.md).",
+    "Codex and other agents may be working in the same checkout: preserve every change you did not make (.claude/skills/autoship/SKILL.md).",
+    "Every crew agent runs on Opus 5.5; Fable 5.2 runs only on Arun's yes, asked in words first, and only for innovative research or a high-level conceptual design (Arun, 1 Dec 2026, MA-368; the crew plugin's route skill and its fable_gate.py hook, Crew 0.3.1).",
+    "It cannot trade: MP holds no broker login, submits no order and gives no personalised financial advice (AGENTS.md; README.md, The four rules).",
+    "IaC is plan-only here: never apply, deploy or make a paid-service call unless the owner asks in the running prompt; every AWS change goes through Terraform in infra/ (.claude/rules/aws-changes.md).",
+    "AWS is read only through the AWS MCP, read-only calls; nobody reads a secret value, and nothing runs get-parameter with --with-decryption (.claude/rules/aws-changes.md).",
+    "Anything that costs money is asked first, with its monthly price, against the £100 all-in ceiling (.claude/rules/aws-changes.md, AGENTS.md).",
+    "Keep credentials out of git, logs, fixtures, screenshots and error messages (AGENTS.md).",
+    "No product screen is designed or built out of MP's order: architecture sign-off, full UX design, UX approval, permission to build; then only the picked and approved design is built (.claude/skills/mp-design-first/SKILL.md).",
+    "mobile/ and infra/ are reserved and empty: the owner's 24 November permission covers web screens and a local API only (README.md, What is in the repository).",
+    "Every design is an HTML file in the repo, started from Prism, and synced one way to a private Claude HTML artifact; never edit the artifact by hand (.claude/rules/design-sync.md).",
+    "Change one, change all, in one PR; a disagreement the root docs do not settle is an open question for the owner, not a guess (.claude/rules/plan-sync.md, rules 2 and 3).",
+    "A branch changes only product files its own issue claims in docs/planning/trace.json's code (.claude/rules/plan-sync.md, rule 4).",
+    "A missing gate is never a pass: name it as unavailable or deferred (.claude/rules/jira-flow.md, Gates).",
+    "No em dashes in Jira summaries and descriptions, or in AWS resource names, tags and descriptions (.claude/rules/jira-flow.md, .claude/rules/aws-changes.md)."
+  ],
+  "ask": {
+    "end": "MP-<n> is ready on `MP-<n>-<slug>` at `<sha>`, gates green (<names>). Run review round 1 (lanes <the lanes the change touches>; each later round asked first), raise the PR, merge it once every required check passes, and close MP-<n>?"
+  },
+  "concurrency": {
+    "max": 4,
+    "per_agent": {
+      "reviewer": 4
+    },
+    "per_model": {
+      "fable": 1
+    }
+  }
+}
